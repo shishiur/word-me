@@ -2,7 +2,7 @@
   "source": "Google Scholar via SerpApi",
   "author_id": "TPRfbZ8AAAAJ",
   "status": "ok",
-  "last_updated_utc": "2026-12-13T11:17:21.342916Z",
+  "last_updated_utc": "2026-12-20T03:18:04.496658Z",
   "profile": {
     "name": "Md Shishir Bhuyian",
     "affiliations": "Student",
@@ -24,8 +24,8 @@
   },
   "metrics": {
     "works": 6,
-    "citations": 69,
-    "citations_display": "69",
+    "citations": 68,
+    "citations_display": "68",
     "h_index": 4,
     "i10_index": 3
   },
@@ -37,7 +37,7 @@
       "authors": "AR Sunny, SA Sazzad, MS Bhuyian, MN Hasan, MF Miah, ...",
       "publication": "Limnological Review 25 (2), 20, 2025",
       "year": 2025,
-      "citations": 23,
+      "citations": 24,
       "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10196931434354707640"
     },
     {
@@ -71,16 +71,6 @@
       "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=8180683771563700789"
     },
     {
-      "title": "Hilsa (Tenualosa ilisha) Genetic Diversity and Conservation Strategies for Sustainable Wetland Management in Northeastern Bangladesh",
-      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TPRfbZ8AAAAJ&pagesize=100&citation_for_view=TPRfbZ8AAAAJ:9yKSN-GCB0IC",
-      "citation_id": "TPRfbZ8AAAAJ:9yKSN-GCB0IC",
-      "authors": "SHP Atiqur Rahman Sunny, Md. Arifur Rahman, Md. Nazmul Hasan, Md Shishir ...",
-      "publication": "Egyptian Journal of Aquatic Biology & Fisheries 29 (1), 1089 – 1105, 2025",
-      "year": 2025,
-      "citations": 2,
-      "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10062248799432888228"
-    },
-    {
       "title": "Nexus of Ecosystem Services and Hilsa (Tenualosa ilisha) Genetic Diversity to Strengthen Wetland Conservation Policy Within the SDG Framework",
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TPRfbZ8AAAAJ&pagesize=100&citation_for_view=TPRfbZ8AAAAJ:qjMakFHDy7sC",
       "citation_id": "TPRfbZ8AAAAJ:qjMakFHDy7sC",
@@ -89,6 +79,16 @@
       "year": 2026,
       "citations": 1,
       "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5427737326215056520"
+    },
+    {
+      "title": "Hilsa (Tenualosa ilisha) Genetic Diversity and Conservation Strategies for Sustainable Wetland Management in Northeastern Bangladesh",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TPRfbZ8AAAAJ&pagesize=100&citation_for_view=TPRfbZ8AAAAJ:9yKSN-GCB0IC",
+      "citation_id": "TPRfbZ8AAAAJ:9yKSN-GCB0IC",
+      "authors": "SHP Atiqur Rahman Sunny, Md. Arifur Rahman, Md. Nazmul Hasan, Md Shishir ...",
+      "publication": "Egyptian Journal of Aquatic Biology & Fisheries 29 (1), 1089 – 1105, 2025",
+      "year": 2025,
+      "citations": null,
+      "cited_by_link": null
     }
   ]
 }
