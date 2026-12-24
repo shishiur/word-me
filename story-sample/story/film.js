@@ -108,7 +108,7 @@ const cityN=age=>{const n=STILL?11:clamp(Math.floor((age-1.6)/.95)+1,0,11),e=MK.
 const pins=(l,k)=>(q,age,at)=>l.forEach(n=>{const p=at(PIN[n]);q.fillStyle=C.sand;q.strokeStyle="#fff";q.lineWidth=2.5;q.beginPath();q.arc(p[0],p[1],7,0,7);q.fill();q.stroke()});
 
 const wp=(p,c)=>()=>{const s=B.h/c[2];return[B.x+c[3]*B.w+(p[0]-c[0])*s,B.y+c[4]*B.h+(p[1]-c[1])*s]};
-const geo=(q,age,at)=>{const z=narrow?11:15;q.save();q.globalAlpha*=clamp((age-1)/.8,0,1);mapText(q,"Bay of Bengal",at([400,1215]),z,C.sea);mapText(q,"India",at([10,300]),z,C.nb);mapText(q,"Myanmar",at([1015,1130]),z,C.nb);q.restore()};
+const geo=(q,age,at)=>{const z=narrow?11:15;q.save();q.globalAlpha*=clamp((age-1)/.8,0,1);mapText(q,"Bay of Bengal",at([800,1238]),z,C.sea);mapText(q,"India",at([10,300]),z,C.nb);mapText(q,"Myanmar",at([1015,1130]),z,C.nb);q.restore()};
 const nearText=(s,dx,dy,p)=>(q,age,at)=>{q.save();q.globalAlpha*=clamp((age-1.2)/.8,0,1);mapText(q,s,at([p[0]+dx,p[1]+dy]),narrow?11:16,s==="India"?C.nb:C.sea);q.restore()};
 // a household on its raised yard, for livelihood support
 const home=(q,x,y,r)=>{const P=(c,l,p,w)=>{q.beginPath();p.forEach(a=>q.lineTo(x+a[0]*r,y+a[1]*r));q.closePath();q.fillStyle=c;q.fill();if(l){q.strokeStyle=l;q.lineWidth=(w||.014)*r;q.lineJoin="round";q.stroke()}};let gr=q.createLinearGradient(0,y-r,0,y+r*.5);gr.addColorStop(0,"#fbf0cf");gr.addColorStop(1,"#e3efdf");q.fillStyle=gr;q.fillRect(x-r,y-r,2*r,2*r);
