@@ -75,19 +75,26 @@ new IntersectionObserver(e=>{if(e[0].isIntersecting)load7()},{rootMargin:"1400px
 const rates=[rateB,rate7];rates.forEach(b=>b.onclick=()=>{rate={1:1.5,1.5:2,2:1}[rate];rates.forEach(x=>{x.textContent=rate+"x";x.setAttribute("aria-label","Playing speed "+rate+"x");x.classList.toggle("fast",rate>1)})});
 if(STILL){play7.hidden=true;start7.hidden=true;rate7.hidden=true}
 
-/* eight stages: one panel at a time, and the box is as tall as the panel in it */
-const pans=$(".panels"),tall=()=>{const e=$(".panel.on");if(e)pans.style.height=e.offsetHeight+"px"},st=$$(".stages [role=tab]"),pick=(k,f)=>{st.forEach((b,j)=>{b.setAttribute("aria-selected",j===k);b.tabIndex=j===k?0:-1;const e=$("#"+b.getAttribute("aria-controls"));e.classList.toggle("on",j===k);e.inert=j!==k});tall();if(f)st[k].focus()};
-st.forEach((b,k)=>{b.onclick=()=>pick(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((k+d+8)%8,1)}}});pick(0);new ResizeObserver(tall).observe(pans);
+/* eight stages: one thread. Every stage reads as it stands; the detail opens in place, for one stage or for all eight */
+const th=$("#thread"),sts=[...th.children],oa=$("#openall"),allOpen=()=>sts.every(x=>x.classList.contains("open"));
+const unfold=(li,on)=>{li.classList.toggle("open",on);const b=li.querySelector(".tog");b.setAttribute("aria-expanded",on);b.firstElementChild.textContent=on?"Show less":"Read more";oa.textContent=allOpen()?"Back to the short version":"Read all eight in full"};
+sts.forEach(li=>li.querySelector(".tog").onclick=()=>unfold(li,!li.classList.contains("open")));
+oa.onclick=()=>{const on=!allOpen();sts.forEach(li=>unfold(li,on))};
+/* the line fills and each picture takes its colour as the reader reaches it */
+if(STILL)sts.forEach(li=>{li.classList.add("lit");li.style.setProperty("--f",1)});else{let due=0;
+ const reach=()=>{due=0;const r=th.getBoundingClientRect();if(r.bottom<-300||r.top>innerHeight+300)return;const m=sts[0].firstElementChild.firstElementChild.offsetHeight,y0=sts[0].offsetTop,p=innerHeight*.72-r.top;
+  sts.forEach((li,k)=>{const t=li.offsetTop-y0,n=sts[k+1];li.classList.toggle("lit",p>=t+m/2);if(n)li.style.setProperty("--f",Math.max(0,Math.min(1,(p-t-m)/(n.offsetTop-y0-t-m))).toFixed(3))})};
+ addEventListener("scroll",()=>{if(!due)due=requestAnimationFrame(reach)},{passive:true});addEventListener("resize",reach);new ResizeObserver(reach).observe(th);reach()}
 /* methods: cards of different heights pack into columns, so no card is stretched to match its neighbour */
 const tl=$(".tools");let tw=0;
 const pack=()=>{const w=tl.clientWidth;if(w===tw)return;tw=w;const cards=[...tl.children];tl.classList.remove("m");cards.forEach(a=>a.style.gridRowEnd="");
  const cs=getComputedStyle(tl);if(cs.gridTemplateColumns.split(" ").length<2)return;const g=parseFloat(cs.columnGap)||20;tl.classList.add("m");
  cards.map(a=>a.offsetHeight).forEach((hh,i)=>cards[i].style.gridRowEnd="span "+Math.ceil(hh+g))};
-pack();new ResizeObserver(pack).observe(tl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{tw=0;pack()});addEventListener("load",tall);
+pack();new ResizeObserver(pack).observe(tl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{tw=0;pack()});
 
 /* one quiet entrance for headings, cards and pictures */
 if(!STILL){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -9% 0px"});
-$$(".about>*,.study>*,.sec .head,.stages .row,.panels,.strands>div,.join>*,.now,.p7,.work,.paper>*,.species>*,.course>*,.jobs li,.tools>*,.pubs li,#publications .tally,.help>*,.contact .grid>*").forEach(e=>{e.classList.add("rise");const k=[...e.parentNode.children].indexOf(e);if(e.matches(".study>*,.tools>*,.about>*,.paper>*,.course>*,.contact .grid>*,.strands>div"))e.style.setProperty("--w",(k%3)*110+"ms");io.observe(e)})}
+$$(".about>*,.study>*,.sec .head,.thread>li,.strands>div,.join>*,.now,.p7,.work,.paper>*,.species>*,.course>*,.jobs li,.tools>*,.pubs li,#publications .tally,.help>*,.contact .grid>*").forEach(e=>{e.classList.add("rise");const k=[...e.parentNode.children].indexOf(e);if(e.matches(".study>*,.tools>*,.about>*,.paper>*,.course>*,.contact .grid>*,.strands>div"))e.style.setProperty("--w",(k%3)*110+"ms");io.observe(e)})}
 
 /* copy the address */
 $("#copy").onclick=async()=>{let t="Address copied.";try{await navigator.clipboard.writeText("shishirbhuyian@gmail.com")}catch(e){t="Copying is blocked here. The address is written above."}$("#copied").textContent=t};
