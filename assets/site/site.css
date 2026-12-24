@@ -206,3 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 .fig img{width:100%;height:auto;border-radius:8px}
 .fig figcaption{font-size:.84rem;color:var(--silt-dim);line-height:1.5;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line-soft)}
 .fig-wide{margin:clamp(1.6rem,3vw,2.4rem) 0 0}
+
+.col-shot{margin:0}
+.col-shot img{width:100%;height:clamp(300px,34vw,430px);object-fit:cover;border-radius:16px;border:1px solid var(--line-soft)}
+.col-shot figcaption{font-size:.82rem;color:var(--silt-dim);margin-top:.7rem;line-height:1.5}
