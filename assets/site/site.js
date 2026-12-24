@@ -13,7 +13,7 @@ const skin = {
   }
 };
 let saved = null; try { saved = localStorage.getItem('skin'); } catch (e) {}
-skin.set(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night'));
+skin.set(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'));
 $('#skin')?.addEventListener('click', () => {
   const v = document.documentElement.dataset.skin === 'day' ? 'night' : 'day';
   skin.set(v, true); track('theme_toggle', { skin: v });

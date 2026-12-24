@@ -200,3 +200,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 .model-band{margin:0 0 clamp(2rem,4vw,3.2rem)}
 .band-stage{height:clamp(320px,40vw,460px)}
 .model-band .steps{margin-top:1rem}
+
+/* ---------- scientific figures ---------- */
+.fig{margin:0;background:#fff;border:1px solid var(--line-soft);border-radius:16px;padding:clamp(.8rem,1.6vw,1.4rem)}
+.fig img{width:100%;height:auto;border-radius:8px}
+.fig figcaption{font-size:.84rem;color:var(--silt-dim);line-height:1.5;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line-soft)}
+.fig-wide{margin:clamp(1.6rem,3vw,2.4rem) 0 0}
