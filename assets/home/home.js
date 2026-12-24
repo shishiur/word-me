@@ -10,7 +10,7 @@ menu.onclick=()=>open(!nav.classList.contains("open"));$$(".links a").forEach(a=
 addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){open(false);menu.focus()}});addEventListener("scroll",where,{passive:true});where();
 
 /* The story. One clock runs the pictures and the words. Scrolling moves the clock, and play moves the scroll. */
-const film=$("#film"),track=$(".track"),view=$(".view"),beats=$$(".beat"),parts=$$(".part"),tabs=$$(".rail a"),bars=tabs.map(t=>t.firstChild),playB=$("#play"),startB=$("#start");
+const film=$("#film"),track=$(".track"),view=$(".view"),beats=$$(".beat"),parts=$$(".part"),tabs=$$(".rail a"),bars=tabs.map(t=>t.firstChild),playB=$("#play"),startB=$("#start"),rateB=$("#rate");let rate=1;
 const tell=m=>film.contentWindow&&film.contentWindow.postMessage({film:1,...m},"*"),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),soft=u=>(u=clamp(u,0,1),u*u*u*(u*(u*6-15)+10));
 const GUESS=6,words=beats.map(b=>{const l=[];b.querySelectorAll("p").forEach(p=>{const w=document.createTreeWalker(p,4),t=[];while(w.nextNode())t.push(w.currentNode);t.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(x=>{if(!x.trim()){f.append(x);return}const e=document.createElement("span");e.className="w";e.textContent=x;l.push(e);f.append(e)});n.replaceWith(f)})});return l});
 let ST=[],T0=[],X=[],K=[],KT=[],KY=[],total=0,VH=0,tau=0,vel=0,playing=false,want=false,ready=false,near=false,raf=0,then=0,on=-1,part=-1,said=-1,fresh=-1,off0=0,offT=0,offD=1,lastY=0,loWas=0,wait=0,sent="",Y=0;
@@ -32,7 +32,7 @@ function show(cut){const k=beatAt(tau),a=tau-ST[k],p=idx(T0,Math.min(tau,total-.
  if(playing){const l=words[p],n=Math.min(l.length,Math.floor(((tau-T0[p])-1.1)*2.8));for(;said<n-1;)l[++said].classList.add("said")}
  let q=0;parts.forEach((e,j)=>{const m=e.querySelectorAll(".beat").length,a=T0[q],z=T0[q+m];q+=m;bars[j].style.setProperty("--p",clamp((tau-a)/(z-a),0,1).toFixed(4))});playB.style.setProperty("--q",(tau/total).toFixed(4));startB.classList.toggle("off",playing||tau>T0[1]||scrollY>X[1])}
 function frame(n){raf=0;const dt=Math.min(.05,(n-then)/1000||.016);then=n;let cut=false;
- if(playing){vel+=(1-vel)*(1-Math.exp(-dt*4));tau=Math.min(total,tau+dt*vel);offT+=dt;const y=yAt(tau)+off0*(1-soft(offT/offD));if(Math.abs(scrollY-lastY)>4)return stop();scrollTo({top:y,behavior:"instant"});lastY=scrollY;if(tau>=total)stop()}
+ if(playing){vel+=(rate-vel)*(1-Math.exp(-dt*4));tau=Math.min(total,tau+dt*vel);offT+=dt;const y=yAt(tau)+off0*(1-soft(offT/offD));if(Math.abs(scrollY-lastY)>4)return stop();scrollTo({top:y,behavior:"instant"});lastY=scrollY;if(tau>=total)stop()}
  else if(ready){const y=scrollY,p=passage(y),hi=T0[p+1]-.002,lo=clamp(tAt(y),T0[p],hi),rush=Math.abs(lo-loWas)/dt;loWas=lo;
   if(STILL){const k=beatAt(Math.min(lo,hi));tau=ST[k]}
   else if(lo-tau>9||tau-hi>9||fresh>=0&&tau<ST[fresh]+.02&&hi<ST[fresh]){wait+=dt;if(rush<20||wait>.4){const k=beatAt(Math.min(lo,hi));tau=Math.max(ST[k]+.3,Math.min(lo,ST[k]+.3));fresh=k;cut=true;vel=1;wait=0}}
@@ -42,11 +42,13 @@ const wake=()=>{if(!raf){then=performance.now();raf=requestAnimationFrame(frame)
 const face=()=>{const d=tau>=total-.01;[playB,startB].forEach(b=>{b.classList.toggle("playing",playing);b.setAttribute("aria-label",playing?"Pause the story":d?"Play the story again":"Play the story")});track.classList.toggle("telling",playing)};
 function play(){if(playing)return;if(!ready){want=true;track.scrollIntoView({behavior:"smooth"});return}measure();const y=scrollY;if(tau>=total-.05||y<X[0]-innerHeight*.5)tau=0;else if(y>X[X.length-1]+innerHeight*.5)tau=0;if(tau===0){fresh=0;vel=1}off0=y-yAt(tau);offT=0;offD=clamp(Math.abs(off0)/1100,.7,2);lastY=y;playing=true;said=-1;face();wake()}
 function stop(){if(!playing)return;playing=false;vel=1;loWas=tAt(scrollY);face();show();wake()}
+/* speed: the film, the scroll and the words all follow the same clock, so one number changes all three */
+rateB.onclick=()=>{rate={1:1.5,1.5:2,2:1}[rate];rateB.textContent=rate+"x";rateB.setAttribute("aria-label","Playing speed "+rate+"x");rateB.classList.toggle("fast",rate>1)};
 const flip=()=>playing?stop():play();playB.onclick=startB.onclick=flip;$$("[data-play]").forEach(a=>a.addEventListener("click",e=>{if(STILL)return;e.preventDefault();play()}));
 ["wheel","touchmove"].forEach(k=>addEventListener(k,()=>stop(),{passive:true}));addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"].includes(e.key))stop()});$$("a[href^='#']").forEach(a=>{if(!a.hasAttribute("data-play"))a.addEventListener("click",()=>stop())});
 const greet=()=>{sent="";tell({theme:root.dataset.theme||"light",stage:fit()});measure();show()};
 addEventListener("message",e=>{const m=e.data;if(e.source!==film.contentWindow||!m||!m.film)return;if(m.ready){clock(m.dur);ready=true;greet();wake();if(want){want=false;play()}}if(m.tap)flip();if(m.user)stop()});
-if(STILL){playB.hidden=true;startB.hidden=true}fit();measure();show();
+if(STILL){playB.hidden=true;startB.hidden=true;rateB.hidden=true}fit();measure();show();
 let ww=innerWidth,wh=innerHeight;addEventListener("resize",()=>{const phone=innerWidth<=820&&innerWidth===ww&&Math.abs(innerHeight-wh)<140;if(phone)return;ww=innerWidth;wh=innerHeight;greet()});
 new ResizeObserver(()=>{if(!playing)measure()}).observe(document.body);new IntersectionObserver(e=>{near=e[0].isIntersecting;if(near)wake()}).observe(track);
 
