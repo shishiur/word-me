@@ -52,28 +52,34 @@
 <main id="main">
 
 <!-- ================= hero ================= -->
-<section class="hero" style="border-top:0">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Sylhet Agricultural University</p>
-      <h1>Fish genetics, read where the water meets the market.</h1>
-      <p class="lede">I work on fish conservation genetics and wetland conservation in Bangladesh — hilsa stock structure, fish genetic resources across three contrasting basins — with complementary work in aquatic microbiology and antimicrobial resistance along the fish chain.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="thesis/">Walk through the thesis</a>
-        <a class="btn" href="academic-cv.html" data-ev="cv_click">Academic CV</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=TPRfbZ8AAAAJ" rel="noopener" data-ev="scholar_click">Google Scholar</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b id="mWorks">6</b><span>peer-reviewed articles</span></div>
-        <div class="stat"><b id="mCites">68</b><span>citations</span></div>
-        <div class="stat"><b>165</b><span>fish species inventoried</span></div>
-        <div class="stat"><b>154</b><span>samples in the thesis</span></div>
+<section class="hero">
+  <div class="hero-bleed">
+    <img src="assets/photos/haor-boat.webp" width="1700" height="1406" fetchpriority="high" alt="A flooded haor under a wide blue sky. Hijol and koroch trees stand in still water with their reflections below them; two people work a wooden boat between them, and the Meghalaya hills run along the horizon.">
+    <div class="hero-type">
+      <div class="wrap">
+        <p class="eyebrow">Sylhet Agricultural University</p>
+        <h1>Fish genetics,<br>read where the water<br>meets the market.</h1>
+        <p class="place">Tanguar Haor, Tahirpur &#183; November 2026</p>
       </div>
     </div>
-    <figure class="hero-shot">
-      <img src="assets/photos/haor-boat.webp" width="1700" height="1406" fetchpriority="high" alt="A flooded haor under a wide blue sky. Hijol and koroch trees stand in still water with their reflections below them; two people work a wooden boat between them, and the Meghalaya hills run along the horizon.">
-      <figcaption>Tanguar Haor, Tahirpur, November 2026. In the monsoon this is a fishery; by the dry season most of it is rice.</figcaption>
-    </figure>
+  </div>
+
+  <div class="wrap hero-under">
+    <p class="lede">I work on fish conservation genetics and wetland conservation in Bangladesh &#8212; hilsa stock structure, fish genetic resources across three contrasting basins &#8212; with complementary work in aquatic microbiology and antimicrobial resistance along the fish chain.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="thesis/">Walk through the thesis</a>
+      <a class="btn" href="academic-cv.html" data-ev="cv_click">Academic CV</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=TPRfbZ8AAAAJ" rel="noopener" data-ev="scholar_click">Google Scholar</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="mWorks">6</b><span>peer-reviewed<br>articles</span></div>
+      <div class="stat"><b id="mCites">68</b><span>citations</span></div>
+      <div class="stat"><b>165</b><span>fish species<br>inventoried</span></div>
+      <div class="stat"><b>154</b><span>samples in<br>the thesis</span></div>
+    </div>
   </div>
 </section>
 
@@ -156,9 +162,9 @@
 
     <!-- thesis -->
     <article class="project">
-      <figure class="fig">
-        <img src="assets/figures/fig-station.webp" width="1600" height="833" loading="lazy" alt="A labelled diagram of a wet-market fish cutting station. A fish lies on a round wooden board; a bare hand steadies it and a knife rests beside it. Leader lines number seven sampled surfaces: fish skin, cut flesh, knife blade, handler's hand, bowl or tray, washing water and viscera basket.">
-        <figcaption>The seven surfaces, one cutting event. 154 samples came from 22 of these events across 11 markets.</figcaption>
+      <figure class="col-shot">
+        <img src="assets/photos/tsi-rack.webp" width="1600" height="1200" loading="lazy" alt="A steel rack of triple sugar iron slants backlit by a laboratory window. One uninoculated tube is bright red; the rest show a red slant over a yellow butt with heavy black hydrogen sulphide, and masking-tape labels read F1SGU2, F1SS2 and F1SB1.">
+        <figcaption>Red slant, yellow butt, black H<sub>2</sub>S. The phenotype that kept 40 of 62 isolates in.</figcaption>
       </figure>
       <div>
         <p class="kicker">Undergraduate thesis · 2026</p>
@@ -174,6 +180,28 @@
         <p class="links"><a href="thesis/">Open the full walkthrough →</a></p>
       </div>
     </article>
+
+    <figure class="fig fig-wide surface-fig">
+      <div class="surface-map" id="surfaceMap">
+        <img src="assets/figures/fig-station.webp" width="1600" height="833" loading="lazy" alt="A labelled diagram of a wet-market fish cutting station. A fish lies on a round wooden board; a bare hand steadies it and a knife rests beside it. Leader lines number seven sampled surfaces: fish skin, cut flesh, knife blade, handler's hand, bowl or tray, washing water and viscera basket.">
+      <button type="button" class="spot" style="--x:41.5%;--y:43%;--d:80.9px"
+        data-n="Fish skin" data-rate="40.9" data-count="9" aria-label="Fish skin, 40.9 per cent of samples positive, 9 of 22"><i>41%</i></button>
+      <button type="button" class="spot" style="--x:50.8%;--y:36.5%;--d:53.6px"
+        data-n="Cut flesh" data-rate="13.6" data-count="3" aria-label="Cut flesh, 13.6 per cent of samples positive, 3 of 22"><i>14%</i></button>
+      <button type="button" class="spot" style="--x:68.7%;--y:38.9%;--d:67.3px"
+        data-n="Knife blade" data-rate="27.3" data-count="6" aria-label="Knife blade, 27.3 per cent of samples positive, 6 of 22"><i>27%</i></button>
+      <button type="button" class="spot" style="--x:29.6%;--y:31.2%;--d:49.1px"
+        data-n="Handler's hand" data-rate="9.1" data-count="2" aria-label="Handler's hand, 9.1 per cent of samples positive, 2 of 22"><i>9%</i></button>
+      <button type="button" class="spot" style="--x:77.0%;--y:28.0%;--d:62.7px"
+        data-n="Bowl or tray" data-rate="22.7" data-count="5" aria-label="Bowl or tray, 22.7 per cent of samples positive, 5 of 22"><i>23%</i></button>
+      <button type="button" class="spot" style="--x:28.2%;--y:80.0%;--d:71.8px"
+        data-n="Washing water" data-rate="31.8" data-count="7" aria-label="Washing water, 31.8 per cent of samples positive, 7 of 22"><i>32%</i></button>
+      <button type="button" class="spot" style="--x:73.2%;--y:79.5%;--d:76.4px"
+        data-n="Viscera basket" data-rate="36.4" data-count="8" aria-label="Viscera basket, 36.4 per cent of samples positive, 8 of 22"><i>36%</i></button>
+      </div>
+      <p class="surface-read" id="surfaceRead" aria-live="polite"><b>Each ring is sized by recovery.</b> Point at one, or tab through them.</p>
+      <figcaption>Seven surfaces, one cutting event, 22 events across 11 markets. The fish carried <i>Salmonella</i> less often than the basket it was thrown into.</figcaption>
+    </figure>
 
     <figure class="fig fig-wide">
       <img src="assets/figures/fig-workflow.webp" width="1900" height="604" loading="lazy" decoding="async" alt="A five-step workflow with numbered circles and arrows: surface swab, enrichment broth, XLD agar with black-centred colonies, a triple sugar iron slant with a red top and black butt, and an agarose gel with a band labelled invA 284 bp.">

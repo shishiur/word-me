@@ -115,34 +115,26 @@
 <circle cx="128.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="128.0" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">1</text>
 <text x="128.0" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Fish skin</text>
-<text x="128.0" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">40.9%</text>
 <circle cx="285.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="285.4" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">2</text>
 <text x="285.4" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Cut flesh</text>
-<text x="285.4" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">13.6%</text>
 <circle cx="442.8" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="442.8" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">3</text>
 <text x="442.8" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Knife blade</text>
-<text x="442.8" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">27.3%</text>
 <circle cx="600.2" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="600.2" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">4</text>
 <text x="600.2" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Handler's hand</text>
-<text x="600.2" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">9.1%</text>
 <circle cx="757.6" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="757.6" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">5</text>
 <text x="757.6" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Bowl or tray</text>
-<text x="757.6" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">22.7%</text>
 <circle cx="915.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="915.0" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">6</text>
 <text x="915.0" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Washing water</text>
-<text x="915.0" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">31.8%</text>
 <circle cx="1072.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
 <text x="1072.4" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">7</text>
 <text x="1072.4" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Viscera basket</text>
-<text x="1072.4" y="432" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#4e6b76">36.4%</text>
 <path d="M98.0 452 v10 H1102.4 v-10" fill="none" stroke="#33454f" stroke-width="1.2" opacity=".5"/>
 <text x="600" y="484" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1d2b34">7 linked surfaces sampled at each event</text>
-<text x="600" y="506" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#5f7681">percentages are the share of samples from that surface that yielded a confirmed isolate</text>
 <line x1="60" y1="524" x2="1140" y2="524" stroke="#33454f" stroke-width="1" opacity=".22"/>
 <text x="600" y="547" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#4e6b76">22 events &#215; 7 surfaces = 154 samples</text>
 </svg>

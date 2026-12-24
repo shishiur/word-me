@@ -80,3 +80,30 @@ $('#motion')?.addEventListener('click', () => {
 });
 
 if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 }); else addEventListener('load', boot);
+
+/* ---- surface recovery map ---- */
+(() => {
+  const map = document.getElementById('surfaceMap');
+  const read = document.getElementById('surfaceRead');
+  if (!map || !read) return;
+  const base = read.innerHTML;
+  const spots = [...map.querySelectorAll('.spot')];
+  const show = (b) => {
+    spots.forEach(s => s.classList.toggle('on', s === b));
+    map.classList.add('lit');
+    read.innerHTML = `<b>${b.dataset.n}</b> <span class="pct">${b.dataset.rate}%</span>
+      <span>of the 22 samples from this surface yielded a confirmed isolate &#183; ${b.dataset.count} of 22</span>`;
+  };
+  const clear = () => {
+    spots.forEach(s => s.classList.remove('on'));
+    map.classList.remove('lit');
+    read.innerHTML = base;
+  };
+  spots.forEach(b => {
+    b.addEventListener('mouseenter', () => show(b));
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', () => { b.classList.contains('on') ? clear() : show(b); track('surface_click', { surface: b.dataset.n }); });
+  });
+  map.addEventListener('mouseleave', clear);
+  map.addEventListener('focusout', (e) => { if (!map.contains(e.relatedTarget)) clear(); });
+})();
