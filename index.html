@@ -230,6 +230,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
  box-shadow:0 0 14px -5px rgba(61,201,190,.85)}
 .ev-key{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:4px}
 .ev-key span{display:flex;align-items:center;gap:8px;font-size:.81rem;color:var(--muted,#8fa3a8)}
+.ev-key em{font-style:normal}
 .ev-key i{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);
  background:rgba(244,247,246,.04)}
 .ev-key i.h{border-color:rgba(61,201,190,.5);background:rgba(61,201,190,.13)}
@@ -349,11 +350,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       <p class="mini-label">Research profile</p>
       <div class="profile-metrics">
         <div class="metric"><svg class="icon"><use href="#i-book"></use></svg><strong id="scholarWorks">6</strong><span>Scholarly works</span></div>
-        <div class="metric"><svg class="icon"><use href="#i-cite"></use></svg><strong id="scholarCitations">67</strong><span>Google Scholar citations</span></div>
+        <div class="metric"><svg class="icon"><use href="#i-cite"></use></svg><strong id="scholarCitations">68</strong><span>Google Scholar citations</span></div>
         <div class="metric"><svg class="icon"><use href="#i-chart"></use></svg><strong id="scholarHIndex">4</strong><span>h-index</span></div>
         <div class="metric"><svg class="icon"><use href="#i-users"></use></svg><strong>60+</strong><span>Students instructed</span></div>
       </div>
-      <p class="metric-note" id="scholarMetricNote">Scholar metrics synced 1 Nov 2026. i10-index 3.</p>
+      <p class="metric-note" id="scholarMetricNote">Google Scholar metrics synced Dec 20, 2026. i10-index 3.</p>
     </aside>
   </div>
   <a class="scroll-cue" href="#focus" aria-label="Scroll to research focus"><span></span></a>
@@ -881,27 +882,28 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     <a class="inline-link scholar-link" href="https://scholar.google.com/citations?user=TPRfbZ8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile <svg class="inline-icon"><use href="#i-arrow"></use></svg></a>
   </div>
 
-  <div class="shell ev" id="evPubs" aria-label="How the six works carry sixty-eight citations">
+  <div class="shell ev" id="evPubs" aria-label="What the Scholar indices say about the six works">
     <div class="ev-head">
-      <h3>Six works, sixty-eight citations.</h3>
-      <p class="ev-sub">Google Scholar &#183; synced 20 Dec 2026</p>
+      <h3>What the indices actually say.</h3>
+      <p class="ev-sub" id="evPubSync">Google Scholar</p>
     </div>
     <div class="ev-steps">
-      <div><strong>6</strong><span>Scholarly works</span></div>
-      <div><strong>68</strong><span>Citations</span></div>
-      <div><strong>4</strong><span>h-index</span></div>
-      <div><strong>3</strong><span>i10-index</span></div>
+      <div><strong id="evPubWorks">6</strong><span>Scholarly works</span></div>
+      <div><strong id="evPubCites">68</strong><span>Citations</span></div>
+      <div><strong id="evPubH">4</strong><span>h-index</span></div>
+      <div><strong id="evPubI10">3</strong><span>i10-index</span></div>
     </div>
     <div class="ev-works" id="evWorks"></div>
     <div class="ev-key">
-      <span><i class="i10"></i>at least 10 citations (3 works)</span>
-      <span><i class="h"></i>at least 4 citations (4 works, the three above included)</span>
+      <span><i class="i10"></i><em id="evKeyI10">at least 10 citations</em></span>
+      <span><i class="h"></i><em id="evKeyH">at least as many citations as the h-index</em></span>
       <span><i></i>the remaining works</span>
     </div>
-    <p class="ev-note">An h-index of 4 means four of the six works have at least four citations each. An
-      i10-index of 3 means three have at least ten. Those two numbers are what Scholar publishes, so the
-      blocks are ordered by what the indices imply, not labelled with individual papers: the per-paper
-      counts are not in the synced data. The 68 citations are the profile total.</p>
+    <p class="ev-note">The h-index is the number of works carrying at least that many citations each; the
+      i10-index counts the works with at least ten. Scholar publishes only those two figures, so the blocks
+      are shaded by what the indices imply rather than labelled with individual papers: the per-paper counts
+      are not in the synced data. Every number here is read from the same synced file as the profile panel
+      at the top of the page.</p>
   </div>
 </section>
 
@@ -1062,7 +1064,7 @@ updateJourneyRail();
 (function(){
   const fallback = {
     works: document.getElementById('scholarWorks')?.textContent || '6',
-    citations: document.getElementById('scholarCitations')?.textContent || '67',
+    citations: document.getElementById('scholarCitations')?.textContent || '68',
     hIndex: document.getElementById('scholarHIndex')?.textContent || '4'
   };
 
@@ -1097,6 +1099,14 @@ updateJourneyRail();
         if (i10 !== null && i10 !== undefined) parts.push(`i10-index ${i10}`);
         note.textContent = `${parts.join('. ')}.`;
       }
+
+      const set = (id, v) => { const n = document.getElementById(id);
+        if (n && v !== null && v !== undefined && v !== '') n.textContent = v; };
+      set('evPubWorks', works); set('evPubCites', citations);
+      set('evPubH', hIndex); set('evPubI10', i10);
+      const pubSync = document.getElementById('evPubSync');
+      if (pubSync && dateLabel) pubSync.textContent = `Google Scholar \u00b7 synced ${dateLabel}`;
+      if (typeof window.drawScholarWorks === 'function') window.drawScholarWorks(works, hIndex, i10);
 
       const summary = document.getElementById('scholarPublicationSummary');
       if (summary && works !== null && works !== undefined) {
@@ -1155,10 +1165,23 @@ updateJourneyRail();
 <script>
 (function(){
   var d=0, h=function(id){return document.getElementById(id);};
-  var w=h('evWorks');
-  if(w) w.innerHTML=[1,2,3,4,5,6].map(function(n,i){
-    var c = i<3 ? ' i10' : (i<4 ? ' h' : '');
-    return '<div class="ev-w'+c+'" style="--d:'+(i*60)+'ms">0'+n+'</div>';}).join('');
+  window.drawScholarWorks=function(works,hi,i10){
+    var w=h('evWorks'); if(!w) return;
+    works=Number(works)||0; hi=Number(hi)||0; i10=Number(i10)||0;
+    var out='',i;
+    for(i=0;i<works;i++){
+      var c = i<i10 ? ' i10' : (i<hi ? ' h' : '');
+      out+='<div class="ev-w'+c+'" style="--d:'+(i*60)+'ms">'+(i<9?'0':'')+(i+1)+'</div>';
+    }
+    w.innerHTML=out;
+    var ki=h('evKeyI10'), kh=h('evKeyH');
+    if(ki) ki.textContent='at least 10 citations ('+i10+(i10===1?' work':' works')+')';
+    if(kh) kh.textContent='at least '+hi+' citations ('+hi+(hi===1?' work':' works')+
+      (i10?', the '+i10+' above included':'')+')';
+  };
+  window.drawScholarWorks(h('evPubWorks')&&h('evPubWorks').textContent,
+                          h('evPubH')&&h('evPubH').textContent,
+                          h('evPubI10')&&h('evPubI10').textContent);
 
   var MET=[
    ['Wet lab &amp; AMR',['Fish and environmental sampling','Selective culture',
