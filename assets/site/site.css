@@ -102,7 +102,7 @@ p{max-width:66ch}
 .stat b{display:block;font-family:var(--display);font-size:clamp(1.5rem,2.5vw,2rem);color:var(--chalk);font-weight:600;line-height:1}
 .stat span{font-size:.76rem;color:var(--silt-dim);display:block;margin-top:.35rem;line-height:1.3}
 .hero-stage{height:clamp(330px,42vw,470px)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stage{height:300px;order:-1}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stage{height:300px;order:-1}.hero-shot{order:-1}.hero-shot img{height:260px}.band-stage{height:300px}.stats{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- section scaffolding ---------- */
 section{padding:clamp(3rem,6vw,5.4rem) 0;border-top:1px solid var(--line-soft)}
@@ -187,3 +187,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 .evidence img{width:100%;height:clamp(210px,23vw,300px);object-fit:contain;border-radius:14px;border:1px solid var(--line-soft);background:var(--panel-2);padding:6px}
 .evidence figcaption{font-size:.85rem;color:var(--silt-dim);margin-top:.7rem;line-height:1.5}
 .evidence .credit{font-size:.78rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line-soft)}
+
+/* ---------- photographs ---------- */
+.hero-shot{margin:0}
+.hero-shot img{width:100%;height:clamp(300px,42vw,520px);object-fit:cover;object-position:50% 58%;border-radius:18px;display:block}
+.hero-shot figcaption,.inline-shot figcaption,.card-shot figcaption,.model-band figcaption{font-size:.84rem;color:var(--silt-dim);line-height:1.5;margin-top:.7rem}
+.inline-shot{margin:1.4rem 0 0}
+.inline-shot img{width:100%;height:clamp(200px,24vw,300px);object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line-soft)}
+.card-shot{margin:1.1rem 0 0}
+.card-shot img{width:100%;height:170px;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line-soft)}
+.card-shot figcaption{font-size:.78rem}
+.model-band{margin:0 0 clamp(2rem,4vw,3.2rem)}
+.band-stage{height:clamp(320px,40vw,460px)}
+.model-band .steps{margin-top:1rem}

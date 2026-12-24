@@ -48,7 +48,7 @@ export function river(scene) {
   const bugs = [[0.1, 0.22, C.red, 0.3], [-0.45, -0.3, C.mint, 1.1], [0.5, -0.35, C.violet, -0.5], [-0.42, 0.52, C.turmeric, 2.3], [0.55, 0.6, C.mint, -0.9]].map(([x, y, c, a], i) => { const e = M.rod(lens, [x, y, -0.04], c, { rz: a, s: i ? 0.62 : 0.88 }); return [e, x, y, a, i]; });
   const thread = add(g, tube([[2.4, 0.6, 1.8], [2.1, 0.1, 1.95], [2.1, -0.7, 2.08]], 0.018, 24), C.turmeric);
   return {
-    steps: [cam([0, -0.55, 0], 17.8, -0.42, 1.12), cam([0.4, -1, 1.2], 9, 0.1, 1.42), cam([3.2, 1.6, 1.7], 7.4, 0.16, 1.4), cam([1.2, 0.75, -1.7], 8.6, -0.2, 1.22)],
+    steps: [cam([0, -0.35, 0], 14.6, -0.34, 1.12), cam([0.4, -1, 1.2], 9, 0.1, 1.42), cam([3.2, 1.6, 1.7], 7.4, 0.16, 1.4), cam([1.2, 0.75, -1.7], 8.6, -0.2, 1.22)],
     update(t) { M.tick(t); school.update(t); bub(t); b.position.y = 0.02 + Math.sin(t * 1.2) * 0.035; b.rotation.z = Math.sin(t * 0.9) * 0.03; b.position.x = -2.1 + Math.sin(t * 0.18) * 0.7; bugs.forEach(([e, x, y, a, i]) => { e.position.set(x + Math.sin(t * 0.7 + i) * 0.07, y + Math.cos(t * 0.6 + i * 2) * 0.07, -0.04); e.rotation.z = a + Math.sin(t * 0.5 + i) * 0.35; }); weed.forEach((w, i) => { w.rotation.z = Math.sin(t * 1.1 + i) * 0.12; }); lens.position.y = 1.75 + Math.sin(t * 0.8) * 0.06; }
   };
 }
