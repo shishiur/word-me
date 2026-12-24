@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3575Q63XFZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3575Q63XFZ', { send_page_view: true });
+</script>
+<title>Seven surfaces at one cutting station | Md Shishir Bhuyian</title>
+<meta name="description" content="An interactive walk through my undergraduate thesis: Salmonella and antimicrobial resistance across seven surfaces in the wet markets of Sylhet City, Bangladesh.">
+<meta name="theme-color" content="#0b1517">
+<link rel="canonical" href="https://shishiur.github.io/word-me/thesis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Seven surfaces at one cutting station">
+<meta property="og:description" content="Salmonella and antimicrobial resistance in the wet markets of Sylhet City. An interactive walk through Md Shishir Bhuyian's undergraduate thesis.">
+<meta property="og:url" content="https://shishiur.github.io/word-me/thesis/">
+<meta property="og:image" content="https://shishiur.github.io/word-me/thesis/assets/station-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="assets/newsreader-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="thesis.css">
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the results</a>
+<header class="bar">
+  <a href="../index.html">Md Shishir Bhuyian</a>
+  <a href="../academic-cv.html">Academic CV</a>
+</header>
+<main>
+<section class="stage" id="station" aria-labelledby="title">
+  <div class="world">
+    <img src="assets/station-2048.webp" srcset="assets/station-1280.webp 1280w, assets/station-2048.webp 2048w" sizes="max(100vw, 178vh)" width="2048" height="1152" fetchpriority="high" alt="A fish-cutting station on a wet market floor at night. A cutter's hand steadies a carp on a wooden block, between a bowl of water and an upright curved blade. A bamboo basket holds the entrails.">
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="intro">
+    <h1 id="title">Seven surfaces at one cutting station</h1>
+    <p>For my thesis I sampled the fish, the water, the handlers, the tools and the surfaces they touch: 22 processing events, 11 wet markets, 154 samples. Choose a surface to see what was found there.</p>
+  </div>
+  <div class="tags" role="group" aria-label="Sampled surfaces"></div>
+  <div class="panel" role="region" aria-label="Selected surface" tabindex="-1" hidden></div>
+</section>
+<p class="credit">AI-generated scene, made to show how a station is laid out. It is not a photograph of a study site.</p>
+<noscript><div class="wrap plain"><p>Processing events with a presumptive positive, out of 22: fish skin 9, viscera-associated basket surface 8, cut flesh 3. Water, handlers, tools and the processing surface were also sampled at every event.</p></div></noscript>
+
+<section class="bench" id="lab" aria-labelledby="lab-h">
+  <div class="wrap split">
+    <figure class="plate">
+      <img id="xld" src="assets/xld-plate.svg" width="700" height="700" alt="Drawing of a red XLD agar plate with red, black-centred, yellow and plain red colonies.">
+      <figcaption>Drawn illustration, not a plate from the study.</figcaption>
+    </figure>
+    <div>
+      <h2 id="lab-h">154 samples became 40 isolates</h2>
+      <p>Each sample was cultured on XLD agar, where <em>Salmonella</em> usually grows as red colonies with black centres. Other bacteria can look the same, so biochemical tests came next.</p>
+      <div class="keys" role="group" aria-label="Find a colony type on the plate">
+        <button type="button" data-colony="h2s" aria-pressed="false"><i class="c-h2s"></i>Red, black centre</button>
+        <button type="button" data-colony="yel" aria-pressed="false"><i class="c-yel"></i>Yellow</button>
+        <button type="button" data-colony="red" aria-pressed="false"><i class="c-red"></i>Plain red</button>
+      </div>
+      <p class="answer" id="colony" aria-live="polite">Pick a colony type to find it on the plate.</p>
+      <div class="sieve">
+        <div class="steps" role="group" aria-label="Follow the samples through the laboratory">
+          <button type="button" data-step="0" aria-pressed="false"><b>154</b> samples</button>
+          <button type="button" data-step="1" aria-pressed="false"><b>62</b> culture candidates</button>
+          <button type="button" data-step="2" aria-pressed="true"><b>40</b> isolates kept</button>
+        </div>
+        <div class="dots d154" id="sieve" aria-hidden="true"></div>
+        <p class="small" id="sieve-note" aria-live="polite">40 were biochemically compatible with <em>Salmonella</em> and were kept for PCR and susceptibility testing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gene" aria-labelledby="gene-h">
+  <div class="wrap">
+    <h2 id="gene-h">All 40 isolates carried <em>invA</em></h2>
+    <p class="lead">Conventional PCR for the <em>invA</em> gene, read on an agarose gel, confirmed every retained isolate in my thesis. The gene helps <em>Salmonella</em> invade host cells and is a long-established target for detecting it.<a class="ref" href="#ref-1" aria-label="Reference 1">1</a></p>
+    <div class="limits">
+      <div><h3>What this supports</h3><p>Identifying the 40 isolates as <em>Salmonella</em>, so the resistance results below describe <em>Salmonella</em> and not a look-alike.</p></div>
+      <div><h3>What it cannot show</h3><p>Whether any two isolates are related, or how bacteria moved between fish, hands, tools and water. That needs strain typing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bench" id="resistance" aria-labelledby="ast-h">
+  <div class="wrap split flip">
+    <div>
+      <h2 id="ast-h">More than a third of the isolates were multidrug resistant</h2>
+      <p>In disc diffusion, bacteria are spread over a plate and paper discs release an antibiotic into the agar. A clear ring means the drug stopped growth. Growth up to the disc means resistance.</p>
+      <div class="keys" role="group" aria-label="Choose a resistance result">
+        <button type="button" data-ast="AMP" aria-pressed="true">Ampicillin</button>
+        <button type="button" data-ast="TE" aria-pressed="false">Tetracycline</button>
+        <button type="button" data-ast="MDR" aria-pressed="false">Multidrug resistant</button>
+      </div>
+      <p class="figure" id="ast-n" aria-live="polite"><b>24</b> of 40 isolates resisted ampicillin (60%).</p>
+      <div class="dots d40" id="ast" aria-hidden="true"></div>
+      <p class="small">Dots show counts only, so the same dot is not the same isolate in each view. The mean multiple antibiotic resistance index was 0.267. An index above 0.2 is commonly read as a sign of high-risk contamination sources.<a class="ref" href="#ref-2" aria-label="Reference 2">2</a></p>
+    </div>
+    <figure class="plate">
+      <img id="mh" src="assets/mh-plate.svg" width="700" height="700" loading="lazy" alt="Drawing of an agar plate covered in bacterial growth, with an ampicillin disc and a tetracycline disc.">
+      <figcaption>Drawn illustration, not to scale and not a plate from the study.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <div class="wrap">
+    <h2 id="end-h">About the study</h2>
+    <p class="lead"><cite>Occurrence and Antimicrobial Susceptibility Profiles of <em>Salmonella</em> Isolates from Fish and Fish-Processing Environments in Wet Markets of Sylhet City.</cite> Undergraduate thesis, Sylhet Agricultural University, defended 31 August 2026. The figures on this page come from the thesis.</p>
+    <p class="go"><a class="button" href="../index.html#current">See the thesis summary</a> <a href="../index.html#contact">Contact me about this work</a></p>
+    <ol class="refs">
+      <li id="ref-1">Rahn K, et al. Amplification of an <em>invA</em> gene sequence of <em>Salmonella typhimurium</em> by polymerase chain reaction as a specific method of detection of <em>Salmonella</em>. Mol Cell Probes. 1992;6:271–279. <a href="https://pubmed.ncbi.nlm.nih.gov/1528198/">PubMed</a></li>
+      <li id="ref-2">Krumperman PH. Multiple antibiotic resistance indexing of <em>Escherichia coli</em> to identify high-risk sources of fecal contamination of foods. Appl Environ Microbiol. 1983;46:165–170. <a href="https://pubmed.ncbi.nlm.nih.gov/6351743/">PubMed</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script src="thesis.js"></script>
+</body>
+</html>
