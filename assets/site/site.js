@@ -127,3 +127,42 @@ if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 }
   }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.5, 1] });
   steps.forEach(s => io.observe(s));
 })();
+
+/* ---- research evolution figure ---- */
+(() => {
+  const fig = document.getElementById('evoFig');
+  if (!fig) return;
+  document.documentElement.classList.add('has-js');
+  const svg = fig.querySelector('.evo');
+  const nodes = [...svg.querySelectorAll('.node')];
+  const rungs = [...document.querySelectorAll('.rung[data-k]')];
+  svg.querySelectorAll('.strand').forEach(p => {
+    p.style.setProperty('--len', p.getTotalLength());
+    p.style.strokeDasharray = p.getTotalLength();
+  });
+  new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { fig.classList.add('is-in'); o.disconnect(); }
+  }, { rootMargin: '-10% 0px -10% 0px' }).observe(fig);
+
+  const pick = (k) => {
+    svg.classList.toggle('dimmed', !!k);
+    nodes.forEach(n => n.classList.toggle('on', n.dataset.k === k));
+    rungs.forEach(r => r.classList.toggle('on', r.dataset.k === k));
+  };
+  const clear = () => pick(null);
+  rungs.forEach(r => {
+    r.addEventListener('mouseenter', () => pick(r.dataset.k));
+    r.addEventListener('focus', () => pick(r.dataset.k));
+    r.addEventListener('click', () => { r.classList.contains('on') ? clear() : pick(r.dataset.k); track('journey_step', { step: r.dataset.k }); });
+  });
+  nodes.forEach(n => {
+    n.addEventListener('mouseenter', () => pick(n.dataset.k));
+    n.addEventListener('click', () => {
+      pick(n.dataset.k);
+      const r = rungs.find(x => x.dataset.k === n.dataset.k);
+      if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  });
+  document.querySelector('.strands').addEventListener('mouseleave', clear);
+  svg.addEventListener('mouseleave', clear);
+})();

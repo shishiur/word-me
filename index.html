@@ -288,29 +288,117 @@
 </section>
 
 <!-- ================= journey ================= -->
-<section id="journey">
+<section id="journey" aria-labelledby="jh">
   <div class="wrap">
     <div class="head">
       <span class="tag">The path so far</span>
       <div>
-        <h2>From a docking screen to a river, by way of a fish market.</h2>
-        <p>Eight stages, each one a thing I actually did. Pick one and the model climbs to it.</p>
+        <h2 id="jh">Two lines of work, leaving the same door.</h2>
+        <p>One runs through the bench: docking, then markers in hilsa, then <i>Salmonella</i> along the fish chain, then isolates in pabda. The other runs through the water and the people in it: a species inventory, survey rounds, then sitting with the households who fish. I am looking for the place where they are one problem.</p>
       </div>
     </div>
-    <div class="journey">
-      <div class="stage journey-stage" data-scene="path" data-step="0" data-steps="pathSteps">
-        <div class="fallback"><p>Eight platforms on a rising path.</p></div>
-        <span class="hint">Drag to turn</span>
+    <figure class="evo-fig" id="evoFig">
+      <svg class="evo" viewBox="0 0 1100 500" role="img" aria-labelledby="evoT evoD" preserveAspectRatio="xMidYMid meet">
+      <title id="evoT">Two strands of research from one degree</title>
+      <desc id="evoD">A diagram with four horizontal lanes labelled Desk, Bench, Field and People, and periods running left to right from 2022 to ongoing. Two curved strands leave a single origin at the Biotechnology and Genetic Engineering degree. One strand runs through molecular docking, hilsa stock genetics, the wet-market thesis and pabda screening. The other runs through the three-basin species survey, the field survey rounds and interviews with fishers.</desc>
+      <line x1="140" y1="110" x2="1060" y2="110" stroke="#c9d6da" stroke-width="1" stroke-dasharray="2 5"/>
+      <text class="lane" x="128" y="107" text-anchor="end">Desk</text>
+      <text class="lanesub" x="128" y="122" text-anchor="end">computational</text>
+      <line x1="140" y1="210" x2="1060" y2="210" stroke="#c9d6da" stroke-width="1" stroke-dasharray="2 5"/>
+      <text class="lane" x="128" y="207" text-anchor="end">Bench</text>
+      <text class="lanesub" x="128" y="222" text-anchor="end">molecular</text>
+      <line x1="140" y1="310" x2="1060" y2="310" stroke="#c9d6da" stroke-width="1" stroke-dasharray="2 5"/>
+      <text class="lane" x="128" y="307" text-anchor="end">Field</text>
+      <text class="lanesub" x="128" y="322" text-anchor="end">ecological</text>
+      <line x1="140" y1="410" x2="1060" y2="410" stroke="#c9d6da" stroke-width="1" stroke-dasharray="2 5"/>
+      <text class="lane" x="128" y="407" text-anchor="end">People</text>
+      <text class="lanesub" x="128" y="422" text-anchor="end">social</text>
+      <text class="per" x="180" y="46" text-anchor="middle">2022 →</text>
+      <text class="per" x="340" y="46" text-anchor="middle">2025</text>
+      <text class="per" x="520" y="46" text-anchor="middle">2025–26</text>
+      <text class="per" x="700" y="46" text-anchor="middle">2026</text>
+      <text class="per" x="900" y="46" text-anchor="middle">Ongoing</text>
+      <path class="strand" id="strandA" d="M 180 260 C 260.0 260 260.0 110 340 110 C 430.0 110 430.0 210 520 210 C 610.0 210 610.0 210 700 210 C 800.0 210 800.0 210 900 210" stroke="#2f6470" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <path class="strand" id="strandB" d="M 180 260 C 260.0 260 260.0 310 340 310 C 430.0 310 430.0 310 520 310 C 710.0 310 710.0 410 900 410" stroke="#6d9a5c" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <g class="node" data-k="deg" style="--d:0ms">
+      <circle class="halo" cx="180" cy="260" r="30" fill="#1d2b34" opacity="0"/>
+      <circle class="disc" cx="180" cy="260" r="22" fill="#fff" stroke="#1d2b34" stroke-width="2.2"/>
+      <g class="ico" stroke="#1d2b34" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M169 258 L180 252 L191 258 L180 264 Z"/><path d="M187 260 v6"/></g>
+      <text class="nl" x="180" y="300" text-anchor="middle">BGE, SAU</text>
+      <text class="nl2" x="180" y="314" text-anchor="middle">four years</text>
+      </g>
+      <g class="node" data-k="dock" style="--d:110ms">
+      <circle class="halo" cx="340" cy="110" r="30" fill="#2f6470" opacity="0"/>
+      <circle class="disc" cx="340" cy="110" r="22" fill="#fff" stroke="#2f6470" stroke-width="2.2"/>
+      <g class="ico" stroke="#2f6470" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="329" y="101" width="22" height="15" rx="2"/><path d="M336 116 v4 M344 116 v4"/><circle cx="337" cy="108" r="2.4" fill="#2f6470" stroke="none"/><circle cx="344" cy="111" r="2" fill="#2f6470" stroke="none"/><path d="M337 108 L344 111"/></g>
+      <text class="nl" x="340" y="150" text-anchor="middle">Molecular</text>
+      <text class="nl2" x="340" y="164" text-anchor="middle">docking</text>
+      </g>
+      <g class="node" data-k="fgr" style="--d:220ms">
+      <circle class="halo" cx="340" cy="310" r="30" fill="#6d9a5c" opacity="0"/>
+      <circle class="disc" cx="340" cy="310" r="22" fill="#fff" stroke="#6d9a5c" stroke-width="2.2"/>
+      <g class="ico" stroke="#6d9a5c" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M329 310 c5 -7 14 -7 19 0 c-5 7 -14 7 -19 0 Z"/><path d="M348 310 l5 -5 v10 Z"/><circle cx="336" cy="309" r="1.3" fill="#6d9a5c" stroke="none"/></g>
+      <text class="nl" x="340" y="350" text-anchor="middle">Three basins</text>
+      <text class="nl2" x="340" y="364" text-anchor="middle">165 species</text>
+      </g>
+      <g class="node" data-k="hilsa" style="--d:330ms">
+      <circle class="halo" cx="520" cy="210" r="30" fill="#2f6470" opacity="0"/>
+      <circle class="disc" cx="520" cy="210" r="22" fill="#fff" stroke="#2f6470" stroke-width="2.2"/>
+      <g class="ico" stroke="#2f6470" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M513 200 c10 6 -10 14 0 20"/><path d="M527 200 c-10 6 10 14 0 20"/><path d="M514 205 h12 M513 210 h14 M514 215 h12"/></g>
+      <text class="nl" x="520" y="250" text-anchor="middle">Hilsa stock</text>
+      <text class="nl2" x="520" y="264" text-anchor="middle">cytochrome b</text>
+      </g>
+      <g class="node" data-k="surv" style="--d:440ms">
+      <circle class="halo" cx="520" cy="310" r="30" fill="#6d9a5c" opacity="0"/>
+      <circle class="disc" cx="520" cy="310" r="22" fill="#fff" stroke="#6d9a5c" stroke-width="2.2"/>
+      <g class="ico" stroke="#6d9a5c" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M520 319 c0 0 -8 -8 -8 -13 a8 8 0 0 1 16 0 c0 5 -8 13 -8 13 Z"/><circle cx="520" cy="306" r="2.6"/></g>
+      <text class="nl" x="520" y="350" text-anchor="middle">Field survey</text>
+      <text class="nl2" x="520" y="364" text-anchor="middle">rounds</text>
+      </g>
+      <g class="node" data-k="thesis" style="--d:550ms">
+      <circle class="halo" cx="700" cy="210" r="30" fill="#2f6470" opacity="0"/>
+      <circle class="disc" cx="700" cy="210" r="22" fill="#fff" stroke="#2f6470" stroke-width="2.2"/>
+      <g class="ico" stroke="#2f6470" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="700" cy="210" r="10"/><circle cx="697" cy="207" r="2" fill="#2f6470" stroke="none"/><circle cx="704" cy="211" r="2.4" fill="#2f6470" stroke="none"/><circle cx="698" cy="214" r="1.6" fill="#2f6470" stroke="none"/></g>
+      <text class="nl" x="700" y="250" text-anchor="middle">Wet-market</text>
+      <text class="nl2" x="700" y="264" text-anchor="middle">thesis</text>
+      </g>
+      <g class="node" data-k="pabda" style="--d:660ms">
+      <circle class="halo" cx="900" cy="210" r="30" fill="#2f6470" opacity="0"/>
+      <circle class="disc" cx="900" cy="210" r="22" fill="#fff" stroke="#2f6470" stroke-width="2.2"/>
+      <g class="ico" stroke="#2f6470" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M896 201 v6 l-6 10 a3 3 0 0 0 3 4 h14 a3 3 0 0 0 3 -4 l-6 -10 v-6 Z"/><path d="M894 201 h12"/><path d="M894 213 h12"/></g>
+      <text class="nl" x="900" y="250" text-anchor="middle">Pabda</text>
+      <text class="nl2" x="900" y="264" text-anchor="middle">screening</text>
+      </g>
+      <g class="node" data-k="people" style="--d:770ms">
+      <circle class="halo" cx="900" cy="410" r="30" fill="#6d9a5c" opacity="0"/>
+      <circle class="disc" cx="900" cy="410" r="22" fill="#fff" stroke="#6d9a5c" stroke-width="2.2"/>
+      <g class="ico" stroke="#6d9a5c" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="895" cy="405" r="3.4"/><path d="M889 417 a6 6 0 0 1 12 0"/><circle cx="906" cy="407" r="3"/><path d="M901 417 a5.5 5.5 0 0 1 11 0"/></g>
+      <text class="nl" x="900" y="450" text-anchor="middle">Asking the</text>
+      <text class="nl2" x="900" y="464" text-anchor="middle">fishers</text>
+      </g>
+      <text class="key" x="1060" y="70" text-anchor="end"><tspan fill="#2f6470">●</tspan> bench line   <tspan fill="#6d9a5c">●</tspan> field and social line</text>
+      </svg>
+    </figure>
+    <div class="origin">
+      <button type="button" class="rung rung-origin" data-k="deg"><em>2022 &#8594;</em><strong>Biotechnology and Genetic Engineering, SAU</strong><small>Four years, CGPA 3.361/4.00. Fisheries biotechnology, fish breeding and genetics, genomics and bioinformatics. Both lines start here.</small></button>
+    </div>
+    <div class="strands">
+      <div class="strand-col" data-s="A">
+        <h3 class="strand-h">Bench line<small>molecular, microbiological</small></h3>
+        <ul class="rungs">
+          <li><button type="button" class="rung" data-k="dock"><em>2025</em><strong>Molecular docking</strong><small>Plant metabolites against rice blast effector proteins. First paper where I ran part of the computational pipeline myself.</small></button></li>
+          <li><button type="button" class="rung" data-k="hilsa"><em>2025 – 2026</em><strong>Hilsa population genetics</strong><small>Cytochrome <i>b</i> and 16S rRNA from inland hilsa; two papers on stock structure and conservation policy.</small></button></li>
+          <li><button type="button" class="rung" data-k="thesis"><em>2026</em><strong>The wet-market thesis</strong><small>154 samples, seven linked surfaces, 40 confirmed isolates and a resistance profile for each.</small></button></li>
+          <li><button type="button" class="rung" data-k="pabda"><em>Ongoing</em><strong>Probiotic screening in pabda</strong><small>Candidate isolates through gastric acid and bile, scored by OD600 and viable counts. Screening only, so far.</small></button></li>
+        </ul>
       </div>
-      <div class="rungs" id="pathSteps">
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2025</em><strong>Molecular docking</strong><small>Plant metabolites against rice blast effector proteins. First paper where I ran part of the computational pipeline myself.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2022 →</em><strong>Biotechnology and Genetic Engineering, SAU</strong><small>Four years, CGPA 3.361/4.00. Fisheries biotechnology, fish breeding and genetics, genomics and bioinformatics.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2025 – 2026</em><strong>Hilsa population genetics</strong><small>Cytochrome <i>b</i> and 16S rRNA from inland hilsa; two papers on stock structure and conservation policy.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>Ongoing</em><strong>Asking the people who fish</strong><small>Focus groups and key-informant interviews, so the genetics sits beside what the fishers say is changing.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2025 – 2026</em><strong>Field survey rounds</strong><small>An endline production and marketing study in the coastal districts, then Tanguar Haor with Team Hijol on the ephemeral commons.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2025</em><strong>Fish genetic resources, three basins</strong><small>165 species across the Sundarbans, the Meghna basin and the Sylhet floodplain, with conservation status for each.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>Ongoing</em><strong>Probiotic screening in pabda</strong><small>Candidate isolates through gastric acid and bile, scored by OD600 and viable counts. Screening only, so far.</small></span></button>
-        <button type="button" class="rung"><i class="dot"></i><span class="rb"><em>2026</em><strong>The wet-market thesis</strong><small>154 samples, seven linked surfaces, 40 confirmed isolates and a resistance profile for each.</small></span></button>
+      <div class="strand-col" data-s="B">
+        <h3 class="strand-h">Field and social line<small>ecological, community</small></h3>
+        <ul class="rungs">
+          <li><button type="button" class="rung" data-k="fgr"><em>2025</em><strong>Fish genetic resources, three basins</strong><small>165 species across the Sundarbans, the Meghna basin and the Sylhet floodplain, with conservation status for each.</small></button></li>
+          <li><button type="button" class="rung" data-k="surv"><em>2025 – 2026</em><strong>Field survey rounds</strong><small>An endline production and marketing study in the coastal districts, then Tanguar Haor with Team Hijol on the ephemeral commons.</small></button></li>
+          <li><button type="button" class="rung" data-k="people"><em>Ongoing</em><strong>Asking the people who fish</strong><small>Focus groups and key-informant interviews, so the genetics sits beside what the fishers say is changing.</small></button></li>
+        </ul>
       </div>
     </div>
   </div>
