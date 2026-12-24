@@ -274,6 +274,42 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
  .js .ev-w,.js .ev-chip{opacity:1;transform:none}.js .ev-tl-fill{transform:none}
  .js .ev.in .ev-w,.js .ev.in .ev-chip,.js .ev.in .ev-tl-fill{transition:none}}
 
+
+/* ===== selected work figures ===== */
+.ev-sp{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 20px}
+.ev-s{width:12px;height:12px;border-radius:2.5px;background:rgba(244,247,246,.085)}
+.ev-s.th{background:var(--sand);box-shadow:0 0 9px -3px rgba(224,184,120,.9)}
+.ev-basin{display:grid;gap:0}
+.ev-basin>div{display:grid;grid-template-columns:200px 1fr 86px;gap:22px;align-items:center;
+ padding:12px 0;border-top:1px solid var(--line)}
+.ev-basin .ev-nm small{display:block;color:var(--muted,#8fa3a8);font-size:.78rem;margin-top:3px}
+.ev-bbar{height:13px;border-radius:7px;background:rgba(244,247,246,.05);overflow:hidden}
+.ev-bbar i{display:block;height:100%;border-radius:7px;background:var(--teal);width:var(--w)}
+.ev-basin b{font-family:var(--mono);font-size:.95rem;font-weight:500}
+.ev-basin span.ev-u{font-family:var(--mono);font-size:.72rem;color:var(--muted,#8fa3a8)}
+.ev-hap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:6px 0 20px}
+.ev-hcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ev-hcard strong{display:block;font-family:var(--display);font-size:1.45rem;font-weight:700;
+ letter-spacing:-.03em;line-height:1}
+.ev-hcard span{display:block;margin-top:8px;font-size:.82rem;line-height:1.5;color:var(--muted,#8fa3a8)}
+.ev-dots{display:flex;gap:9px;margin-top:13px;align-items:center}
+.ev-dots i{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--teal);
+ background:rgba(61,201,190,.22)}
+.ev-dots u{flex:1;height:1.5px;background:rgba(61,201,190,.4);text-decoration:none;max-width:22px}
+.ev-cred{display:grid;gap:0}
+.ev-cred>article{display:grid;grid-template-columns:238px 1fr;gap:26px;
+ padding:18px 0;border-top:1px solid var(--line)}
+.ev-cred h4{margin:0;font-family:var(--display);font-size:.96rem;font-weight:600;line-height:1.35}
+.ev-cred .ev-meta{display:block;margin-top:6px;font-family:var(--mono);font-size:.71rem;
+ letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.js .ev-s{opacity:0}
+.js .ev.in .ev-s{opacity:1;transition:opacity .3s ease var(--d)}
+.js .ev-bbar i{transform:scaleX(0);transform-origin:left}
+.js .ev.in .ev-bbar i{transform:none;transition:transform .8s cubic-bezier(.3,0,.2,1) var(--d)}
+@media(max-width:900px){.ev-basin>div,.ev-cred>article{grid-template-columns:1fr;gap:9px}}
+@media(prefers-reduced-motion:reduce){.js .ev-s{opacity:1}.js .ev-bbar i{transform:none}
+ .js .ev.in .ev-s,.js .ev.in .ev-bbar i{transition:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -712,6 +748,52 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
         <a class="inline-link" href="https://doi.org/10.1371/journal.pone.0307352" target="_blank" rel="noopener">View paper <svg class="inline-icon"><use href="#i-arrow"></use></svg></a>
       </div>
     </article>
+  </div>
+
+  <div class="shell ev" id="evSpecies" aria-label="Fish species recorded across three wetland systems">
+    <div class="ev-head">
+      <h3>Every mark is one fish species.</h3>
+      <p class="ev-sub">165 species &#183; 35 threatened</p>
+    </div>
+    <div class="ev-sp" id="evSpMarks" role="img"
+         aria-label="165 marks, 35 of them shaded for threatened species"></div>
+    <div class="ev-basin" id="evBasins"></div>
+    <p class="ev-note">A shaded mark is a species carrying a threatened IUCN status. The three systems do
+      not add up to 165: many species occur in more than one of them, so each bar is that system's own
+      count and the total is the species recorded anywhere. Counts come from the comparative wetland study
+      in <i>Limnological Review</i>, 2025.</p>
+  </div>
+
+  <div class="shell ev" id="evHilsa" aria-label="What the hilsa genetic work measured">
+    <div class="ev-head">
+      <h3>One marker, four haplotypes, two waters.</h3>
+      <p class="ev-sub">Oceans, 2026</p>
+    </div>
+    <div class="ev-hap">
+      <div class="ev-hcard"><strong>1,114 bp</strong>
+        <span>of mitochondrial cytochrome <i>b</i> in <i>Tenualosa ilisha</i>, the marker the diversity analysis was read from.</span></div>
+      <div class="ev-hcard"><strong>4</strong>
+        <span>haplotypes recovered, resolving as one connected population rather than separate stocks.</span>
+        <div class="ev-dots"><i></i><u></u><i></i><u></u><i></i><u></u><i></i></div></div>
+      <div class="ev-hcard"><strong>2</strong>
+        <span>sampling waters: the Hakaluki Haor and the Surma River.</span></div>
+    </div>
+    <p class="ev-note">The four circles are drawn the same size on purpose. In a haplotype network the
+      size of a circle means how often that haplotype was found, and those frequencies, along with the
+      number of fish sampled at each site, are not reported here. Drawing them unequal would assert
+      something nobody measured. From the ecosystem services and hilsa genetics study in
+      <i>Oceans</i>, 2026.</p>
+  </div>
+
+  <div class="shell ev" id="evCredit" aria-label="What the contribution was on each paper">
+    <div class="ev-head">
+      <h3>What the contribution actually was.</h3>
+      <p class="ev-sub">three papers, as listed</p>
+    </div>
+    <div class="ev-cred" id="evCredRows"></div>
+    <p class="ev-note">Each paper's roles are reproduced as they are listed above, in the authors' own
+      wording. The two wetland papers describe similar work in different terms, so nothing has been
+      renamed to make the rows line up.</p>
   </div>
 </section>
 
@@ -1234,6 +1316,45 @@ updateJourneyRail();
     {rootMargin:'-8% 0px -8% 0px'});
   ['evPubs','evMethods','evExp','evTracks'].forEach(function(id){
     var el=h(id); if(el) io.observe(el);});
+})();
+</script>
+
+
+<script>
+(function(){
+  var h=function(i){return document.getElementById(i);};
+  var TOTAL=165, THREAT=35, sp=h('evSpMarks'), o='', i;
+  if(sp){ for(i=0;i<TOTAL;i++) o+='<i class="ev-s'+(i<THREAT?' th':'')+'" style="--d:'+(i*4)+'ms"></i>';
+    sp.innerHTML=o; }
+
+  var BAS=[['Sundarbans','mangrove delta',104],['Meghna basin','river basin',95],
+           ['Sylhet haors','seasonal floodplain',81]], MAX=104, bw=h('evBasins');
+  if(bw) bw.innerHTML=BAS.map(function(b,j){
+    return '<div><span class="ev-nm">'+b[0]+'<small>'+b[1]+'</small></span>'+
+      '<span class="ev-bbar"><i style="--w:'+(b[2]/MAX*100).toFixed(1)+'%;--d:'+(j*130)+'ms"></i></span>'+
+      '<span><b>'+b[2]+'</b> <span class="ev-u">species</span></span></div>';}).join('');
+
+  var PAP=[
+   ['Nexus of Ecosystem Services and Hilsa Genetic Diversity to Strengthen Wetland Conservation Policy',
+    'Oceans, 2026 &#183; second author',
+    ['Methodology','Validation','Formal analysis','Data curation','Review and editing','Visualization']],
+   ['Fish Genetic Resources and Wetland Conservation in Bangladesh',
+    'Limnological Review, 2025 &#183; third author',
+    ['Research design','Methodology validation','Formal analysis','Data analysis','Reviewing','Editing']],
+   ['Exploring Effector Protein Dynamics and Natural Fungicidal Potential in <i>Magnaporthe oryzae</i>',
+    'PLOS ONE, 2025 &#183; equal contributing coauthor',
+    ['Methodology','Resources','Visualization','Original draft','Review and editing']]];
+  var cr=h('evCredRows'), c=0;
+  if(cr) cr.innerHTML=PAP.map(function(x){
+    var chips=x[2].map(function(r){
+      return '<span class="ev-chip" style="--d:'+((c++)*45)+'ms">'+r+'</span>';}).join('');
+    return '<article><div><h4>'+x[0]+'</h4><span class="ev-meta">'+x[1]+'</span></div>'+
+      '<div class="ev-chips">'+chips+'</div></article>';}).join('');
+
+  var io=new IntersectionObserver(function(es,ob){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target);}});},
+    {rootMargin:'-8% 0px -8% 0px'});
+  ['evSpecies','evHilsa','evCredit'].forEach(function(id){var e=h(id); if(e) io.observe(e);});
 })();
 </script>
 
