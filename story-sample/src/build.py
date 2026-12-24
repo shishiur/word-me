@@ -20,7 +20,7 @@ body{{margin:0;background:#071116;color:#b6c4c5;font:400 16px/1.6 Inter,system-u
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px)}}
 .panel{{margin:0;min-width:0}}.view{{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:966/990;isolation:isolate}}
 .bg{{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}}
-.fish{{position:absolute;width:63%;aspect-ratio:900/356;top:57%}}.river .fish{{left:28%}}.haor .fish{{left:4%;top:56%}}
+.fish{{position:absolute;width:34%;aspect-ratio:900/356;top:62%}}.river .fish{{left:44%}}.haor .fish{{left:19%;top:60%}}
 .fish img,.fish canvas{{position:absolute;inset:0;width:100%;height:100%}}.fish canvas{{display:none}}.live .fish img{{visibility:hidden}}.live .fish canvas{{display:block}}
 .rays{{position:absolute;left:0;right:0;top:46%;bottom:0;opacity:.35;mix-blend-mode:soft-light;background:repeating-linear-gradient(104deg,transparent 0 7%,rgba(255,255,255,.75) 10%,transparent 14% 21%);-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}}
 .bub{{position:absolute;left:52%;bottom:14%;width:1.5%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.2);opacity:0}}
@@ -49,7 +49,7 @@ figcaption{{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin-t
  function draw(f){{ var g=f.g,x=W,s=W/N,T=t*3.1+f.p; g.clearRect(0,0,W,H);
   for(var i=N-1;i>=0;i--){{ var u=1-(i+.5)/N,a=Math.pow(Math.max(0,(u-.28)/.72),1.5),ph=T-u*3.2,w=s*(1-a*.16*(1-Math.cos(ph)));
    g.drawImage(f.im,i*s,0,s,H,x-w-.4,Math.sin(ph)*a*4,w+.8,H); x-=w; }}
-  f.el.style.transform='translate('+Math.sin(t*.45+f.p)*2.2+'%,'+Math.sin(t*.75+f.p)*4+'%)'; }}
+  f.el.style.transform='translate('+Math.sin(t*.45+f.p)*7+'%,'+Math.sin(t*.75+f.p)*9+'%)'; }}
  function loop(n){{ if(run&&vis){{ t+=Math.min(.05,(n-last)/1000); F.forEach(draw); }} last=n; requestAnimationFrame(loop); }}
  Promise.all(F.map(function(f){{return f.im.decode();}})).then(function(){{ F.forEach(draw); sc.classList.add('live'); requestAnimationFrame(loop); }});
  new IntersectionObserver(function(e){{vis=e[0].isIntersecting;}}).observe(sc);
