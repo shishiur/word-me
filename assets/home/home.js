@@ -9,23 +9,54 @@ const open=v=>{nav.classList.toggle("open",v);menu.setAttribute("aria-expanded",
 menu.onclick=()=>open(!nav.classList.contains("open"));$$(".links a").forEach(a=>a.addEventListener("click",()=>open(false)));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){open(false);menu.focus()}});addEventListener("scroll",where,{passive:true});where();
 
-/* the story film: it stays on top, and the passage being read decides which scenes play */
-const film=$("#film"),view=$(".view"),beats=$$(".beat"),parts=$$(".part"),tabs=$$(".rail a"),hold=$("#hold");let on=-1,sent="",held=false,VH=0;
-const tell=m=>film.contentWindow&&film.contentWindow.postMessage({film:1,...m},"*");
-const fit=()=>{const w=innerWidth,h=w>820?Math.min(680,Math.max(360,(innerHeight-132)*.6)):Math.min(w*1.02,Math.max(230,(innerHeight-126)*.5));root.style.setProperty("--stage",Math.round(h)+"px");VH=view.offsetHeight;root.style.setProperty("--view",VH+"px");return Math.round(h)};
-const greet=()=>{sent="";tell({theme:root.dataset.theme||"light",stage:fit(),hold:held});read()};
-function read(){const line=76+VH+(innerHeight-76-VH)*.5;let k=0;beats.forEach((b,i)=>{if(b.getBoundingClientRect().top<line)k=i});const b=beats[k],r=b.getBoundingClientRect();
- if(k!==on){if(on>=0)beats[on].classList.remove("on");b.classList.add("on");on=k;const n=parts.indexOf(b.closest(".part"));tabs.forEach((t,j)=>j===n?t.setAttribute("aria-current","true"):t.removeAttribute("aria-current"))}
- parts.forEach((p,j)=>{const q=p.getBoundingClientRect();tabs[j].firstChild.style.setProperty("--p",Math.min(1,Math.max(0,(line-q.top)/q.height)).toFixed(3))});
- // with motion off, or while paused, scrolling through a passage steps through its scenes
- let a=+b.dataset.a,z=+b.dataset.b;if((STILL||held)&&z>a)a=z=Math.min(z,a+Math.floor(Math.max(0,(line-r.top)/r.height)*(z-a+1)));const m=a+"-"+z;if(m!==sent){sent=m;tell({span:[a,z]})}}
-addEventListener("message",e=>{if(e.source===film.contentWindow&&e.data&&e.data.film&&e.data.ready)greet()});
-addEventListener("resize",greet);fit();let due=0;addEventListener("scroll",()=>{if(!due)due=requestAnimationFrame(()=>{due=0;read()})},{passive:true});
-if(STILL)hold.hidden=true;hold.onclick=()=>{held=!held;hold.textContent=held?"Play":"Pause";hold.setAttribute("aria-pressed",held);tell({hold:held});sent="";read()};
+/* The story. One clock runs the pictures and the words. Scrolling moves the clock, and play moves the scroll. */
+const film=$("#film"),track=$(".track"),view=$(".view"),beats=$$(".beat"),parts=$$(".part"),tabs=$$(".rail a"),bars=tabs.map(t=>t.firstChild),playB=$("#play"),startB=$("#start");
+const tell=m=>film.contentWindow&&film.contentWindow.postMessage({film:1,...m},"*"),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),soft=u=>(u=clamp(u,0,1),u*u*u*(u*(u*6-15)+10));
+const GUESS=6,words=beats.map(b=>{const l=[];b.querySelectorAll("p").forEach(p=>{const w=document.createTreeWalker(p,4),t=[];while(w.nextNode())t.push(w.currentNode);t.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(x=>{if(!x.trim()){f.append(x);return}const e=document.createElement("span");e.className="w";e.textContent=x;l.push(e);f.append(e)});n.replaceWith(f)})});return l});
+let ST=[],T0=[],X=[],K=[],KT=[],KY=[],total=0,VH=0,tau=0,vel=0,playing=false,want=false,ready=false,near=false,raf=0,then=0,on=-1,part=-1,said=-1,fresh=-1,off0=0,offT=0,offD=1,lastY=0,loWas=0,wait=0,sent="",Y=0;
+// every passage lasts as long as its scenes, or as long as it takes to read, whichever is longer
+function clock(d){let t=0;ST=[];T0=[];beats.forEach((b,i)=>{const a=+b.dataset.a,z=+b.dataset.b;T0.push(t);let u=0;for(let k=a;k<=z;k++){ST.push(t+u);u+=d[k]}t+=Math.max(u,(words[i].length+4)/2.8+2.4)});T0.push(total=t);$("#mins").textContent=["","one","two","three","four","five","six","seven","eight","nine"][Math.round(total/60)]||Math.round(total/60)}
+clock(Array(+beats[beats.length-1].dataset.b+1).fill(GUESS));
+const fit=()=>{const w=innerWidth,h=w>820?clamp((innerHeight-136)*.6,360,680):Math.min(w*1.02,Math.max(230,(innerHeight-126)*.5));root.style.setProperty("--stage",Math.round(h)+"px");return Math.round(h)};
+// where the page stands at each moment: the line being read sits in the middle of the free space, and a smooth curve joins the points
+function measure(){VH=view.offsetHeight;root.style.setProperty("--view",VH+"px");const y=scrollY,mid=76+VH+(innerHeight-76-VH)*.5,tr=track.getBoundingClientRect(),end=tr.bottom+y-innerHeight,at=w=>{const r=w.getBoundingClientRect();return(r.top+r.bottom)/2+y-mid};
+ KT=[0];KY=[tr.top+y-75];words.forEach((l,i)=>{const a=T0[i]+1.1,z=Math.min(a+l.length/2.8,T0[i+1]-.4);KT.push(a,z);KY.push(at(l[0]),at(l[l.length-1]))});KT.push(total);KY.push(end);
+ const n=KY.length-1;for(let i=1;i<n;i++)KY[i]=Math.min(Math.max(KY[i],KY[i-1]+2),end-2*(n-i));
+ const d=KY.slice(1).map((v,i)=>(v-KY[i])/(KT[i+1]-KT[i]));K=KY.map((_,i)=>i===0?d[0]:i===n?d[n-1]:2*d[i-1]*d[i]/(d[i-1]+d[i]));X=T0.map(yAt)}
+const idx=(A,v)=>{let k=0;while(k<A.length-2&&A[k+1]<=v)k++;return k};
+const yAt=t=>{t=clamp(t,0,total);const i=idx(KT,t),h=KT[i+1]-KT[i],u=(t-KT[i])/h,a=u*u,b=a*u;return(2*b-3*a+1)*KY[i]+(b-2*a+u)*h*K[i]+(3*a-2*b)*KY[i+1]+(b-a)*h*K[i+1]};
+const passage=y=>idx(X,y),tAt=y=>{const i=idx(KY,y);return KT[i]+clamp((y-KY[i])/(KY[i+1]-KY[i]),0,1)*(KT[i+1]-KT[i])};
+const beatAt=t=>{let k=0;while(k<ST.length-1&&ST[k+1]<=t)k++;return k};
+function show(cut){const k=beatAt(tau),a=tau-ST[k],p=idx(T0,Math.min(tau,total-.001)),id=k+":"+a.toFixed(3);if(id!==sent||cut){sent=id;tell({at:[k,STILL?99:a],cut:!!cut})}
+ if(p!==on){if(on>=0){beats[on].classList.remove("on");words[on].forEach(w=>w.classList.remove("said"))}beats[p].classList.add("on");on=p;said=-1;const n=parts.indexOf(beats[p].closest(".part"));if(n!==part){part=n;tabs.forEach((t,j)=>j===n?t.setAttribute("aria-current","true"):t.removeAttribute("aria-current"))}}
+ if(playing){const l=words[p],n=Math.min(l.length,Math.floor(((tau-T0[p])-1.1)*2.8));for(;said<n-1;)l[++said].classList.add("said")}
+ let q=0;parts.forEach((e,j)=>{const m=e.querySelectorAll(".beat").length,a=T0[q],z=T0[q+m];q+=m;bars[j].style.setProperty("--p",clamp((tau-a)/(z-a),0,1).toFixed(4))});playB.style.setProperty("--q",(tau/total).toFixed(4));startB.classList.toggle("off",playing||tau>T0[1]||scrollY>X[1])}
+function frame(n){raf=0;const dt=Math.min(.05,(n-then)/1000||.016);then=n;let cut=false;
+ if(playing){vel+=(1-vel)*(1-Math.exp(-dt*4));tau=Math.min(total,tau+dt*vel);offT+=dt;const y=yAt(tau)+off0*(1-soft(offT/offD));if(Math.abs(scrollY-lastY)>4)return stop();scrollTo({top:y,behavior:"instant"});lastY=scrollY;if(tau>=total)stop()}
+ else if(ready){const y=scrollY,p=passage(y),hi=T0[p+1]-.002,lo=clamp(tAt(y),T0[p],hi),rush=Math.abs(lo-loWas)/dt;loWas=lo;
+  if(STILL){const k=beatAt(Math.min(lo,hi));tau=ST[k]}
+  else if(lo-tau>9||tau-hi>9||fresh>=0&&tau<ST[fresh]+.02&&hi<ST[fresh]){wait+=dt;if(rush<20||wait>.4){const k=beatAt(Math.min(lo,hi));tau=Math.max(ST[k]+.3,Math.min(lo,ST[k]+.3));fresh=k;cut=true;vel=1;wait=0}}
+  else{wait=0;const go=tau<lo?Math.min(4.5,1+(lo-tau)*1.5):tau>hi?-Math.min(4.5,.4+(tau-hi)*1.8):tau<hi?1:0;vel+=(go-vel)*(1-Math.exp(-dt*6));let t=tau+vel*dt;if(tau<=hi&&t>hi)t=hi;if(tau>hi&&t<hi)t=hi;if(t===hi)vel=0;tau=clamp(t,0,total-.002);if(fresh>=0&&tau>ST[fresh]+2.65)fresh=-1}}
+ show(cut);if(near||playing)raf=requestAnimationFrame(frame)}
+const wake=()=>{if(!raf){then=performance.now();raf=requestAnimationFrame(frame)}};
+const face=()=>{const d=tau>=total-.01;[playB,startB].forEach(b=>{b.classList.toggle("playing",playing);b.setAttribute("aria-label",playing?"Pause the story":d?"Play the story again":"Play the story")});track.classList.toggle("telling",playing)};
+function play(){if(playing)return;if(!ready){want=true;track.scrollIntoView({behavior:"smooth"});return}measure();const y=scrollY;if(tau>=total-.05||y<X[0]-innerHeight*.5)tau=0;else if(y>X[X.length-1]+innerHeight*.5)tau=0;if(tau===0){fresh=0;vel=1}off0=y-yAt(tau);offT=0;offD=clamp(Math.abs(off0)/1100,.7,2);lastY=y;playing=true;said=-1;face();wake()}
+function stop(){if(!playing)return;playing=false;vel=1;loWas=tAt(scrollY);face();show();wake()}
+const flip=()=>playing?stop():play();playB.onclick=startB.onclick=flip;$$("[data-play]").forEach(a=>a.addEventListener("click",e=>{if(STILL)return;e.preventDefault();play()}));
+["wheel","touchmove"].forEach(k=>addEventListener(k,()=>stop(),{passive:true}));addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"].includes(e.key))stop()});$$("a[href^='#']").forEach(a=>{if(!a.hasAttribute("data-play"))a.addEventListener("click",()=>stop())});
+const greet=()=>{sent="";tell({theme:root.dataset.theme||"light",stage:fit()});measure();show()};
+addEventListener("message",e=>{const m=e.data;if(e.source!==film.contentWindow||!m||!m.film)return;if(m.ready){clock(m.dur);ready=true;greet();wake();if(want){want=false;play()}}if(m.tap)flip();if(m.user)stop()});
+if(STILL){playB.hidden=true;startB.hidden=true}fit();measure();show();
+let ww=innerWidth,wh=innerHeight;addEventListener("resize",()=>{const phone=innerWidth<=820&&innerWidth===ww&&Math.abs(innerHeight-wh)<140;if(phone)return;ww=innerWidth;wh=innerHeight;greet()});
+new ResizeObserver(()=>{if(!playing)measure()}).observe(document.body);new IntersectionObserver(e=>{near=e[0].isIntersecting;if(near)wake()}).observe(track);
 
-/* eight stages: one panel at a time */
-const st=$$(".stages [role=tab]"),show=(k,f)=>{st.forEach((b,j)=>{b.setAttribute("aria-selected",j===k);b.tabIndex=j===k?0:-1;$("#"+b.getAttribute("aria-controls")).hidden=j!==k});if(f)st[k].focus()};
-st.forEach((b,k)=>{b.onclick=()=>show(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show((k+d+8)%8,1)}}});show(0);
+/* eight stages: one panel at a time, all in one place */
+const st=$$(".stages [role=tab]"),pick=(k,f)=>{st.forEach((b,j)=>{b.setAttribute("aria-selected",j===k);b.tabIndex=j===k?0:-1;const e=$("#"+b.getAttribute("aria-controls"));e.classList.toggle("on",j===k);e.inert=j!==k});if(f)st[k].focus()};
+st.forEach((b,k)=>{b.onclick=()=>pick(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((k+d+8)%8,1)}}});pick(0);
+
+/* one quiet entrance for headings, cards and pictures */
+if(!STILL){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -9% 0px"});
+$$(".about>*,.study>*,.sec .head,.stages .row,.panels,.strands>div,.join>*,.now,.board,.work,.paper>*,.species>*,.course>*,.jobs li,.tools>*,.pubs li,#publications .tally,.help>*,.contact .grid>*").forEach(e=>{e.classList.add("rise");const k=[...e.parentNode.children].indexOf(e);if(e.matches(".study>*,.tools>*,.about>*,.paper>*,.course>*,.contact .grid>*,.strands>div"))e.style.setProperty("--w",(k%3)*110+"ms");io.observe(e)})}
 
 /* copy the address */
 $("#copy").onclick=async()=>{let t="Address copied.";try{await navigator.clipboard.writeText("shishirbhuyian@gmail.com")}catch(e){t="Copying is blocked here. The address is written above."}$("#copied").textContent=t};
@@ -34,20 +65,6 @@ $("#copy").onclick=async()=>{let t="Address copied.";try{await navigator.clipboa
 const tb=$("#theme"),name=()=>tb.setAttribute("aria-label",root.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode");
 const set=t=>{root.dataset.theme=t;$("meta[name=theme-color]").content=t==="dark"?"#0e2529":"#edf1ec";name();greet();try{localStorage.setItem("theme",t)}catch(e){}};
 name();tb.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark",r=tb.getBoundingClientRect();root.style.setProperty("--tx",r.x+r.width/2+"px");root.style.setProperty("--ty",r.y+r.height/2+"px");if(document.startViewTransition&&!STILL)document.startViewTransition(()=>set(t));else set(t)};
-
-/* painted water: the picture is hung so that its waterline meets the page's */
-const NAT={hilsa:1},IMG={},load=k=>IMG[k]||(IMG[k]=Object.assign(new Image,{src:$(`#art img[data-k=${k}]`).src}));
-const SHOALS={hero:{wide:[["hilsa",.7,.45,.2],["hilsa",.9,.34,.12],["hilsa",.88,.56,.13],["rohu",.62,.63,.1],["tengara",.79,.67,.085]],tall:[["hilsa",.33,-1,.4],["tengara",.78,-1,.26]]},
- contact:{wide:[],tall:[]}};
-function fish(q,m,x,y,w,ph,nat){const N=32,iw=m.naturalWidth,ih=m.naturalHeight,h=w*ih/iw,s=iw/N,ww=w/N;for(let i=0;i<N;i++){const u=(nat>0?N-1-i:i)/N,a=Math.pow(Math.max(0,(u-.3)/.7),1.6);q.drawImage(m,i*s,0,s,ih,x-w/2+i*ww,y-h/2+Math.sin(ph-u*3)*a*w*.018,ww+.7,h)}}
-$$(".scene").forEach(sc=>{const cv=sc.querySelector("canvas"),q=cv.getContext("2d"),pic=sc.querySelector(".paint"),set=SHOALS[sc.dataset.shoal];let W,H,wl,sh=[],see=false,t0=0,last=0;
- const size=()=>{W=sc.clientWidth;H=sc.clientHeight;wl=sc.querySelector(".above").offsetHeight;const box=sc.querySelector(".hero>.shell .tally");const cs=getComputedStyle(sc),f=+cs.getPropertyValue("--f"),ar=+cs.getPropertyValue("--ar"),D=Math.min(devicePixelRatio||1,1.5);sc.style.setProperty("--wl",wl+"px");sc.style.setProperty("--ih",Math.ceil(Math.max(W/ar,wl/f+30,W/2/Math.min(+cs.getPropertyValue("--fx"),1-cs.getPropertyValue("--fx"))/ar))+"px");cv.width=W*D;cv.height=H*D;q.setTransform(D,0,0,D,0,0);const tall=W<=820;sh=(tall?set.tall:set.wide).map((a,i)=>({m:load(a[0]),n:NAT[a[0]]||-1,x:a[1]*W,y:a[2]<0&&box?box.offsetTop-62:wl+a[2]*(H-wl),w:a[3]*Math.min(W,tall?460:1800),i}));if(STILL||!see)draw(9)};
- const draw=t=>{q.clearRect(0,0,W,H);sh.forEach(o=>{if(!o.m.naturalWidth)return;const e=STILL?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-.2-o.i*.16)/2.4)),3),x=o.x-o.n*(1-e)*W*.55+Math.sin(t*.22+o.i*1.7)*W*.013;fish(q,o.m,x,o.y+Math.sin(t*.5+o.i*2.1)*7,o.w,t*(3.2+(1-e)*5)+o.i,o.n)})};
- const tick=n=>{if(!see)return;t0+=Math.min(.05,(n-last)/1000||0);last=n;draw(t0);requestAnimationFrame(tick)};
- // the wide layout sets the waterline in svh, so it is cleared before each measurement
- const again=()=>{sc.style.removeProperty("--wl");sc.style.removeProperty("--ih");size()};let ww=innerWidth;addEventListener("resize",()=>{if(innerWidth!==ww||innerWidth>820){ww=innerWidth;again()}});
- again();Promise.all(sh.map(o=>o.m.decode().catch(()=>0))).then(()=>draw(STILL?9:t0));document.fonts.ready.then(again);
- if(!STILL){new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!see){see=v;last=0;requestAnimationFrame(tick)}see=v}).observe(sc);if(sc.id==="home")addEventListener("scroll",()=>{if(scrollY<H)pic.style.setProperty("--px",scrollY*.06+"px")},{passive:true})}});
 
 /* thesis counts: one dot is one sample */
 $("#evRows").innerHTML=[["Fish skin",9],["Viscera-associated basket surface",8],["Washing water",7],["Knife blade",6],["Bowl or tray",5],["Cut flesh",3],["Handler's hand",2]].map((r,j)=>`<li>${r[0]}<small>${r[1]} of 22</small><div class="dots" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i${i<r[1]?` class="on" style="--d:${j*70+i*45}ms"`:""}></i>`).join("")}</div></li>`).join("");

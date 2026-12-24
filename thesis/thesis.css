@@ -1,7 +1,7 @@
 @font-face{font-family:Newsreader;src:url(assets/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Newsreader;src:url(assets/newsreader-latin-wght-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--night:#0b1517;--night-text:#e8eeef;--night-soft:#b9c7ca;--bulb:#ffe2a6;--lamp:#f2ab46;--paper:#eef2f1;--ink:#13202a;--ink-soft:#46555e;--agar:#a3283b;--agar-light:#cf4257;
+:root{--night:#0a2f33;--night-text:#f0f5ec;--night-soft:#c3d5cf;--bulb:#fbdcb4;--lamp:#ef9159;--paper:#fbfbf4;--ink:#0f2f2e;--ink-soft:#3a5653;--agar:#a3283b;--agar-light:#cf4257;
 --display:Newsreader,Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--move:900ms cubic-bezier(.6,.05,.2,1);--gut:max(20px,env(safe-area-inset-left))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
