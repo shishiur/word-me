@@ -1,140 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img">
-<rect width="1200" height="560" fill="#ffffff"/>
-<text x="600" y="30" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#1d2b34">11 wet markets, Sylhet</text>
-<path d="M60.0 52 v-10 H1140.0 v10" fill="none" stroke="#33454f" stroke-width="1.2" opacity=".5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170.0mm" height="83.33mm" viewBox="0 0 170.0 83.33" font-family="Arial, Helvetica, sans-serif">
+<metadata id="rv-data"><![CDATA[{"spec": {"canvas": {"width_mm": 170.0, "height_mm": 83.33, "font_pt": 7.0, "font": "Arial, Helvetica, sans-serif", "background": "#FFFFFF", "stroke_mm": 0.25}, "provenance": "Market count, events per market, surface list and the per-surface recovery percentages supplied by the researcher from their own thesis sampling records. 22 events x 7 surfaces = 154 samples, which matches the stated total.", "show_credits": false, "elements": [{"type": "svgfile", "id": "art", "x": 0, "y": 0, "w": 170.0, "h": 79.33, "path": "/home/user/word-me/assets/figures/src/art/design-art.svg", "license": "original (CC0), drawn for this figure"}, {"type": "text", "id": "t00", "x": 85.0, "y": 2.55, "text": "11 wet markets, Sylhet", "font_pt": 6.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t01", "x": 12.18, "y": 16.77, "text": "F1", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t02", "x": 26.75, "y": 16.77, "text": "F2", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t03", "x": 41.31, "y": 16.77, "text": "F3", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t04", "x": 55.87, "y": 16.77, "text": "F4", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t05", "x": 70.44, "y": 16.77, "text": "F5", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t06", "x": 85.0, "y": 16.77, "text": "F6", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t07", "x": 99.56, "y": 16.77, "text": "F7", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t08", "x": 114.13, "y": 16.77, "text": "F8", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t09", "x": 128.69, "y": 16.77, "text": "F9", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t10", "x": 143.25, "y": 16.77, "text": "F10", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t11", "x": 157.82, "y": 16.77, "text": "F11", "font_pt": 4.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t12", "x": 85.0, "y": 29.3, "text": "2 fish-processing events per market", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t13", "x": 85.0, "y": 37.4, "text": "22 events in all", "font_pt": 5.02, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t14", "x": 18.13, "y": 52.1, "text": "1", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t15", "x": 18.13, "y": 56.95, "text": "Fish skin", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t16", "x": 40.43, "y": 52.1, "text": "2", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t17", "x": 40.43, "y": 56.95, "text": "Cut flesh", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t18", "x": 62.73, "y": 52.1, "text": "3", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t19", "x": 62.73, "y": 56.95, "text": "Knife blade", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t20", "x": 85.03, "y": 52.1, "text": "4", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t21", "x": 85.03, "y": 56.95, "text": "Handler's hand", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t22", "x": 107.33, "y": 52.1, "text": "5", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t23", "x": 107.33, "y": 56.95, "text": "Bowl or tray", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t24", "x": 129.62, "y": 52.1, "text": "6", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t25", "x": 129.62, "y": 56.95, "text": "Washing water", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t26", "x": 151.92, "y": 52.1, "text": "7", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t27", "x": 151.92, "y": 56.95, "text": "Viscera basket", "font_pt": 5.02, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t28", "x": 85.0, "y": 66.98, "text": "7 linked surfaces sampled at each event", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t29", "x": 85.0, "y": 75.79, "text": "22 events × 7 surfaces = 154 samples", "font_pt": 6.02, "color": "#4e6b76", "anchor": "middle", "weight": "bold"}]}, "overrides": {}, "credits": [{"id": "art", "file": "design-art.svg", "license": "original (CC0), drawn for this figure", "author": "", "source": ""}], "generator": "scientific-illustration/render_figure.py"}]]></metadata>
+<rect id="rv-bg" x="0" y="0" width="170.0" height="83.33" fill="#FFFFFF"/>
+<g id="art" class="rv-el" data-type="svgfile" data-box="0.0 0.0 170.0 79.33"><svg x="0.00" y="0.00" width="170.00" height="79.33" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet">
+<rect width="1200" height="560" fill="#ffffff" />
+<path d="M60.0 52 v-10 H1140.0 v10" fill="none" stroke="#33454f" stroke-width="1.2" opacity=".5" />
 <g>
-  <path d="M61.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="65.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M69.0 100 v10 M103.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M73.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="86.0" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F1</text>
-<g>
-  <path d="M163.8 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="167.8" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M171.8 100 v10 M205.8 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M175.8 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="188.8" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F2</text>
-<g>
-  <path d="M266.6 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="270.6" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M274.6 100 v10 M308.6 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M278.6 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="291.6" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F3</text>
-<g>
-  <path d="M369.4 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="373.4" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M377.4 100 v10 M411.4 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M381.4 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="394.4" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F4</text>
-<g>
-  <path d="M472.2 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="476.2" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M480.2 100 v10 M514.2 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M484.2 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="497.2" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F5</text>
-<g>
-  <path d="M575.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="579.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M583.0 100 v10 M617.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M587.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="600.0" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F6</text>
-<g>
-  <path d="M677.8 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="681.8" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M685.8 100 v10 M719.8 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M689.8 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="702.8" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F7</text>
-<g>
-  <path d="M780.6 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="784.6" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M788.6 100 v10 M822.6 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M792.6 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="805.6" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F8</text>
-<g>
-  <path d="M883.4 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="887.4" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M891.4 100 v10 M925.4 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M895.4 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="908.4" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F9</text>
-<g>
-  <path d="M986.2 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="990.2" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M994.2 100 v10 M1028.2 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M998.2 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="1011.2" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F10</text>
-<g>
-  <path d="M1089.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="1093.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M1097.0 100 v10 M1131.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M1101.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45"/>
-</g>
-<text x="1114.0" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5f7681">F11</text>
-<path d="M86.0 140 C86.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M188.8 140 C188.8 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M291.6 140 C291.6 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M394.4 140 C394.4 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M497.2 140 C497.2 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600.0 140 C600.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M702.8 140 C702.8 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M805.6 140 C805.6 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M908.4 140 C908.4 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M1011.2 140 C1011.2 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M1114.0 140 C1114.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<rect x="398" y="194" width="404" height="92" rx="14" fill="#eef4f5" stroke="#33454f" stroke-width="1.3"/>
-<g>
-  <ellipse cx="486" cy="238" rx="36" ry="13" fill="#e2c99c" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M465 236 q10 -9 21 0 q-10 9 -21 0 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.3"/>
-  <path d="M488 236 l9 -3 v6 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M502 230 l16 -7 l3 4 l-17 6 z" fill="#cfd8dd" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M61.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="65.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M69.0 100 v10 M103.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M73.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
 </g>
 <g>
-  <ellipse cx="714" cy="238" rx="36" ry="13" fill="#e2c99c" stroke="#33454f" stroke-width="1.4"/>
-  <path d="M693 236 q10 -9 21 0 q-10 9 -21 0 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.3"/>
-  <path d="M716 236 l9 -3 v6 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M730 230 l16 -7 l3 4 l-17 6 z" fill="#cfd8dd" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M163.8 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="167.8" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M171.8 100 v10 M205.8 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M175.8 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
 </g>
-<text x="600" y="218" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1d2b34">2 fish-processing events per market</text>
-<text x="600" y="274" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#5f7681">22 events in all</text>
-<path d="M600 290 C600 326 128.0 320 128.0 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 285.4 320 285.4 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 442.8 320 442.8 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 600.2 320 600.2 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 757.6 320 757.6 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 915.0 320 915.0 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<path d="M600 290 C600 326 1072.4 320 1072.4 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32"/>
-<circle cx="128.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="128.0" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">1</text>
-<text x="128.0" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Fish skin</text>
-<circle cx="285.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="285.4" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">2</text>
-<text x="285.4" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Cut flesh</text>
-<circle cx="442.8" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="442.8" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">3</text>
-<text x="442.8" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Knife blade</text>
-<circle cx="600.2" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="600.2" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">4</text>
-<text x="600.2" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Handler's hand</text>
-<circle cx="757.6" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="757.6" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">5</text>
-<text x="757.6" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Bowl or tray</text>
-<circle cx="915.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="915.0" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">6</text>
-<text x="915.0" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Washing water</text>
-<circle cx="1072.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5"/>
-<text x="1072.4" y="379" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d2b34">7</text>
-<text x="1072.4" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#1d2b34">Viscera basket</text>
-<path d="M98.0 452 v10 H1102.4 v-10" fill="none" stroke="#33454f" stroke-width="1.2" opacity=".5"/>
-<text x="600" y="484" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1d2b34">7 linked surfaces sampled at each event</text>
-<line x1="60" y1="524" x2="1140" y2="524" stroke="#33454f" stroke-width="1" opacity=".22"/>
-<text x="600" y="547" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#4e6b76">22 events &#215; 7 surfaces = 154 samples</text>
+<g>
+  <path d="M266.6 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="270.6" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M274.6 100 v10 M308.6 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M278.6 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M369.4 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="373.4" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M377.4 100 v10 M411.4 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M381.4 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M472.2 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="476.2" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M480.2 100 v10 M514.2 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M484.2 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M575.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="579.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M583.0 100 v10 M617.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M587.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M677.8 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="681.8" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M685.8 100 v10 M719.8 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M689.8 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M780.6 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="784.6" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M788.6 100 v10 M822.6 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M792.6 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M883.4 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="887.4" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M891.4 100 v10 M925.4 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M895.4 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M986.2 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="990.2" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M994.2 100 v10 M1028.2 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M998.2 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<g>
+  <path d="M1089.0 78 l6 -14 h38 l6 14 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <rect x="1093.0" y="78" width="42" height="22" rx="2.5" fill="#eef4f5" stroke="#33454f" stroke-width="1.4" />
+  <path d="M1097.0 100 v10 M1131.0 100 v10" stroke="#33454f" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M1101.0 88 h26" stroke="#33454f" stroke-width="1.2" opacity=".45" />
+</g>
+<path d="M86.0 140 C86.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M188.8 140 C188.8 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M291.6 140 C291.6 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M394.4 140 C394.4 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M497.2 140 C497.2 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600.0 140 C600.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M702.8 140 C702.8 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M805.6 140 C805.6 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M908.4 140 C908.4 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M1011.2 140 C1011.2 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M1114.0 140 C1114.0 172 600 166 600 192" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<rect x="398" y="194" width="404" height="92" rx="14" fill="#eef4f5" stroke="#33454f" stroke-width="1.3" />
+<g>
+  <ellipse cx="486" cy="238" rx="36" ry="13" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" />
+  <path d="M465 236 q10 -9 21 0 q-10 9 -21 0 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.3" />
+  <path d="M488 236 l9 -3 v6 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round" />
+  <path d="M502 230 l16 -7 l3 4 l-17 6 z" fill="#cfd8dd" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round" />
+</g>
+<g>
+  <ellipse cx="714" cy="238" rx="36" ry="13" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" />
+  <path d="M693 236 q10 -9 21 0 q-10 9 -21 0 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.3" />
+  <path d="M716 236 l9 -3 v6 z" fill="#dfe7ea" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round" />
+  <path d="M730 230 l16 -7 l3 4 l-17 6 z" fill="#cfd8dd" stroke="#33454f" stroke-width="1.2" stroke-linejoin="round" />
+</g>
+<path d="M600 290 C600 326 128.0 320 128.0 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 285.4 320 285.4 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 442.8 320 442.8 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 600.2 320 600.2 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 757.6 320 757.6 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 915.0 320 915.0 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<path d="M600 290 C600 326 1072.4 320 1072.4 352" fill="none" stroke="#33454f" stroke-width="1" opacity=".32" />
+<circle cx="128.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="285.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="442.8" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="600.2" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="757.6" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="915.0" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<circle cx="1072.4" cy="374" r="17" fill="#cfe4e6" stroke="#33454f" stroke-width="1.5" />
+<path d="M98.0 452 v10 H1102.4 v-10" fill="none" stroke="#33454f" stroke-width="1.2" opacity=".5" />
+<line x1="60" y1="524" x2="1140" y2="524" stroke="#33454f" stroke-width="1" opacity=".22" />
+</svg></g><g id="t00" class="rv-el" data-type="text" data-box="85.0 2.55 0 0"><text id="t00.label" class="rv-text" data-raw="11 wet markets, Sylhet" data-width="" data-valign="top" font-size="2.124" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.00" y="4.25">11 wet markets, Sylhet</tspan></text></g><g id="t01" class="rv-el" data-type="text" data-box="12.18 16.77 0 0"><text id="t01.label" class="rv-text" data-raw="F1" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="12.18" y="18.13">F1</tspan></text></g><g id="t02" class="rv-el" data-type="text" data-box="26.75 16.77 0 0"><text id="t02.label" class="rv-text" data-raw="F2" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="26.75" y="18.13">F2</tspan></text></g><g id="t03" class="rv-el" data-type="text" data-box="41.31 16.77 0 0"><text id="t03.label" class="rv-text" data-raw="F3" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="41.31" y="18.13">F3</tspan></text></g><g id="t04" class="rv-el" data-type="text" data-box="55.87 16.77 0 0"><text id="t04.label" class="rv-text" data-raw="F4" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="55.87" y="18.13">F4</tspan></text></g><g id="t05" class="rv-el" data-type="text" data-box="70.44 16.77 0 0"><text id="t05.label" class="rv-text" data-raw="F5" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="70.44" y="18.13">F5</tspan></text></g><g id="t06" class="rv-el" data-type="text" data-box="85.0 16.77 0 0"><text id="t06.label" class="rv-text" data-raw="F6" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="85.00" y="18.13">F6</tspan></text></g><g id="t07" class="rv-el" data-type="text" data-box="99.56 16.77 0 0"><text id="t07.label" class="rv-text" data-raw="F7" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="99.56" y="18.13">F7</tspan></text></g><g id="t08" class="rv-el" data-type="text" data-box="114.13 16.77 0 0"><text id="t08.label" class="rv-text" data-raw="F8" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="114.13" y="18.13">F8</tspan></text></g><g id="t09" class="rv-el" data-type="text" data-box="128.69 16.77 0 0"><text id="t09.label" class="rv-text" data-raw="F9" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="128.69" y="18.13">F9</tspan></text></g><g id="t10" class="rv-el" data-type="text" data-box="143.25 16.77 0 0"><text id="t10.label" class="rv-text" data-raw="F10" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="143.25" y="18.13">F10</tspan></text></g><g id="t11" class="rv-el" data-type="text" data-box="157.82 16.77 0 0"><text id="t11.label" class="rv-text" data-raw="F11" data-width="" data-valign="top" font-size="1.700" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="157.82" y="18.13">F11</tspan></text></g><g id="t12" class="rv-el" data-type="text" data-box="85.0 29.3 0 0"><text id="t12.label" class="rv-text" data-raw="2 fish-processing events per market" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.00" y="30.89">2 fish-processing events per market</tspan></text></g><g id="t13" class="rv-el" data-type="text" data-box="85.0 37.4 0 0"><text id="t13.label" class="rv-text" data-raw="22 events in all" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="85.00" y="38.82">22 events in all</tspan></text></g><g id="t14" class="rv-el" data-type="text" data-box="18.13 52.1 0 0"><text id="t14.label" class="rv-text" data-raw="1" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="18.13" y="53.69">1</tspan></text></g><g id="t15" class="rv-el" data-type="text" data-box="18.13 56.95 0 0"><text id="t15.label" class="rv-text" data-raw="Fish skin" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="18.13" y="58.37">Fish skin</tspan></text></g><g id="t16" class="rv-el" data-type="text" data-box="40.43 52.1 0 0"><text id="t16.label" class="rv-text" data-raw="2" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="40.43" y="53.69">2</tspan></text></g><g id="t17" class="rv-el" data-type="text" data-box="40.43 56.95 0 0"><text id="t17.label" class="rv-text" data-raw="Cut flesh" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="40.43" y="58.37">Cut flesh</tspan></text></g><g id="t18" class="rv-el" data-type="text" data-box="62.73 52.1 0 0"><text id="t18.label" class="rv-text" data-raw="3" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="62.73" y="53.69">3</tspan></text></g><g id="t19" class="rv-el" data-type="text" data-box="62.73 56.95 0 0"><text id="t19.label" class="rv-text" data-raw="Knife blade" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="62.73" y="58.37">Knife blade</tspan></text></g><g id="t20" class="rv-el" data-type="text" data-box="85.03 52.1 0 0"><text id="t20.label" class="rv-text" data-raw="4" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.03" y="53.69">4</tspan></text></g><g id="t21" class="rv-el" data-type="text" data-box="85.03 56.95 0 0"><text id="t21.label" class="rv-text" data-raw="Handler&#x27;s hand" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.03" y="58.37">Handler&#x27;s hand</tspan></text></g><g id="t22" class="rv-el" data-type="text" data-box="107.33 52.1 0 0"><text id="t22.label" class="rv-text" data-raw="5" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="107.33" y="53.69">5</tspan></text></g><g id="t23" class="rv-el" data-type="text" data-box="107.33 56.95 0 0"><text id="t23.label" class="rv-text" data-raw="Bowl or tray" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="107.33" y="58.37">Bowl or tray</tspan></text></g><g id="t24" class="rv-el" data-type="text" data-box="129.62 52.1 0 0"><text id="t24.label" class="rv-text" data-raw="6" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="129.62" y="53.69">6</tspan></text></g><g id="t25" class="rv-el" data-type="text" data-box="129.62 56.95 0 0"><text id="t25.label" class="rv-text" data-raw="Washing water" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="129.62" y="58.37">Washing water</tspan></text></g><g id="t26" class="rv-el" data-type="text" data-box="151.92 52.1 0 0"><text id="t26.label" class="rv-text" data-raw="7" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="151.92" y="53.69">7</tspan></text></g><g id="t27" class="rv-el" data-type="text" data-box="151.92 56.95 0 0"><text id="t27.label" class="rv-text" data-raw="Viscera basket" data-width="" data-valign="top" font-size="1.771" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="151.92" y="58.37">Viscera basket</tspan></text></g><g id="t28" class="rv-el" data-type="text" data-box="85.0 66.98 0 0"><text id="t28.label" class="rv-text" data-raw="7 linked surfaces sampled at each event" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.00" y="68.57">7 linked surfaces sampled at each event</tspan></text></g><g id="t29" class="rv-el" data-type="text" data-box="85.0 75.79 0 0"><text id="t29.label" class="rv-text" data-raw="22 events × 7 surfaces = 154 samples" data-width="" data-valign="top" font-size="2.124" text-anchor="middle" font-weight="bold" fill="#4e6b76"><tspan x="85.00" y="77.49">22 events × 7 surfaces = 154 samples</tspan></text></g>
+
 </svg>

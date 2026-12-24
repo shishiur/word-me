@@ -1,0 +1,360 @@
+{
+ "canvas": {
+  "width_mm": 170,
+  "height_mm": 70,
+  "font_pt": 7.0,
+  "font": "Arial, Helvetica, sans-serif",
+  "background": "#FFFFFF",
+  "stroke_mm": 0.25
+ },
+ "provenance": "Step sequence and all counts supplied by the researcher from their own thesis methods. The enrichment tube and XLD plate are the renderer's built-in line icons; the swab, TSI slant and gel panels were drawn for this figure (CC0). Each icon stands for the step, not for any particular plate, slant or gel.",
+ "show_credits": false,
+ "elements": [
+  {
+   "type": "svgfile",
+   "id": "swab",
+   "x": 14.0,
+   "y": 24.0,
+   "w": 22.0,
+   "h": 22.0,
+   "path": "/home/user/word-me/assets/figures/src/art/swab.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "box",
+   "id": "n0",
+   "x": 21.0,
+   "y": 13.0,
+   "w": 8.0,
+   "h": 8.0,
+   "fill": "#FFFFFF",
+   "stroke": "#2f6470",
+   "radius": 4.0
+  },
+  {
+   "type": "text",
+   "id": "nt0",
+   "x": 25.0,
+   "y": 17.9,
+   "text": "1",
+   "font_pt": 7.5,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#2f6470"
+  },
+  {
+   "type": "text",
+   "id": "lb0",
+   "x": 25.0,
+   "y": 52.0,
+   "text": "Surface swab",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#1d2b34",
+   "w": 34.0
+  },
+  {
+   "type": "text",
+   "id": "nn0",
+   "x": 25.0,
+   "y": 56.4,
+   "text": "sterile swab, one surface",
+   "font_pt": 6.2,
+   "anchor": "middle",
+   "color": "#5f7681",
+   "w": 35.0
+  },
+  {
+   "type": "icon",
+   "id": "broth",
+   "x": 44.0,
+   "y": 24.0,
+   "w": 22.0,
+   "h": 22.0,
+   "icon": "vial",
+   "label_pos": "none",
+   "color": "#2f6470",
+   "accent": "#b8873b",
+   "params": {
+    "level": 0.6
+   }
+  },
+  {
+   "type": "box",
+   "id": "n1",
+   "x": 51.0,
+   "y": 13.0,
+   "w": 8.0,
+   "h": 8.0,
+   "fill": "#FFFFFF",
+   "stroke": "#2f6470",
+   "radius": 4.0
+  },
+  {
+   "type": "text",
+   "id": "nt1",
+   "x": 55.0,
+   "y": 17.9,
+   "text": "2",
+   "font_pt": 7.5,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#2f6470"
+  },
+  {
+   "type": "text",
+   "id": "lb1",
+   "x": 55.0,
+   "y": 52.0,
+   "text": "Enrichment",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#1d2b34",
+   "w": 34.0
+  },
+  {
+   "type": "text",
+   "id": "nn1",
+   "x": 55.0,
+   "y": 56.4,
+   "text": "buffered peptone, then selective broth",
+   "font_pt": 6.2,
+   "anchor": "middle",
+   "color": "#5f7681",
+   "w": 35.0
+  },
+  {
+   "type": "icon",
+   "id": "xld",
+   "x": 74.0,
+   "y": 24.0,
+   "w": 22.0,
+   "h": 22.0,
+   "icon": "petri_dish",
+   "label_pos": "none",
+   "color": "#cf8f84",
+   "accent": "#1d2b34",
+   "params": {
+    "particles": 7
+   }
+  },
+  {
+   "type": "box",
+   "id": "n2",
+   "x": 81.0,
+   "y": 13.0,
+   "w": 8.0,
+   "h": 8.0,
+   "fill": "#FFFFFF",
+   "stroke": "#2f6470",
+   "radius": 4.0
+  },
+  {
+   "type": "text",
+   "id": "nt2",
+   "x": 85.0,
+   "y": 17.9,
+   "text": "3",
+   "font_pt": 7.5,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#2f6470"
+  },
+  {
+   "type": "text",
+   "id": "lb2",
+   "x": 85.0,
+   "y": 52.0,
+   "text": "XLD agar",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#1d2b34",
+   "w": 34.0
+  },
+  {
+   "type": "text",
+   "id": "nn2",
+   "x": 85.0,
+   "y": 56.4,
+   "text": "black-centred colonies picked",
+   "font_pt": 6.2,
+   "anchor": "middle",
+   "color": "#5f7681",
+   "w": 35.0
+  },
+  {
+   "type": "svgfile",
+   "id": "tsi",
+   "x": 104.0,
+   "y": 24.0,
+   "w": 22.0,
+   "h": 22.0,
+   "path": "/home/user/word-me/assets/figures/src/art/tsi.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "box",
+   "id": "n3",
+   "x": 111.0,
+   "y": 13.0,
+   "w": 8.0,
+   "h": 8.0,
+   "fill": "#FFFFFF",
+   "stroke": "#2f6470",
+   "radius": 4.0
+  },
+  {
+   "type": "text",
+   "id": "nt3",
+   "x": 115.0,
+   "y": 17.9,
+   "text": "4",
+   "font_pt": 7.5,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#2f6470"
+  },
+  {
+   "type": "text",
+   "id": "lb3",
+   "x": 115.0,
+   "y": 52.0,
+   "text": "Biochemical screen",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#1d2b34",
+   "w": 34.0
+  },
+  {
+   "type": "text",
+   "id": "nn3",
+   "x": 115.0,
+   "y": 56.4,
+   "text": "TSI slant, SIM and allied tests",
+   "font_pt": 6.2,
+   "anchor": "middle",
+   "color": "#5f7681",
+   "w": 35.0
+  },
+  {
+   "type": "svgfile",
+   "id": "pcr",
+   "x": 134.0,
+   "y": 24.0,
+   "w": 22.0,
+   "h": 22.0,
+   "path": "/home/user/word-me/assets/figures/src/art/gel.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "box",
+   "id": "n4",
+   "x": 141.0,
+   "y": 13.0,
+   "w": 8.0,
+   "h": 8.0,
+   "fill": "#FFFFFF",
+   "stroke": "#2f6470",
+   "radius": 4.0
+  },
+  {
+   "type": "text",
+   "id": "nt4",
+   "x": 145.0,
+   "y": 17.9,
+   "text": "5",
+   "font_pt": 7.5,
+   "weight": "bold",
+   "anchor": "middle",
+   "color": "#2f6470"
+  },
+  {
+   "type": "text",
+   "id": "lb4a",
+   "x": 138.89,
+   "y": 52.0,
+   "text": "invA",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "italic": true,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "lb4b",
+   "x": 145.7,
+   "y": 52.0,
+   "text": "PCR",
+   "font_pt": 7.6,
+   "weight": "bold",
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "nn4",
+   "x": 145.0,
+   "y": 56.4,
+   "text": "284 bp band, read against a ladder",
+   "font_pt": 6.2,
+   "anchor": "middle",
+   "color": "#5f7681",
+   "w": 35.0
+  },
+  {
+   "type": "arrow",
+   "id": "a0",
+   "from": "swab",
+   "to": "broth",
+   "color": "#5f7681",
+   "width_mm": 0.4
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "from": "broth",
+   "to": "xld",
+   "color": "#5f7681",
+   "width_mm": 0.4
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "from": "xld",
+   "to": "tsi",
+   "color": "#5f7681",
+   "width_mm": 0.4
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "from": "tsi",
+   "to": "pcr",
+   "color": "#5f7681",
+   "width_mm": 0.4
+  },
+  {
+   "type": "text",
+   "id": "ttl",
+   "x": 4,
+   "y": 7.0,
+   "font_pt": 8.5,
+   "weight": "bold",
+   "color": "#1d2b34",
+   "text": "From one swabbed surface to one confirmed isolate"
+  },
+  {
+   "type": "text",
+   "id": "cnt",
+   "x": 166,
+   "y": 7.0,
+   "font_pt": 7.0,
+   "anchor": "end",
+   "color": "#5f7681",
+   "text": "154 samples \u2192 62 presumptive \u2192 40 confirmed"
+  }
+ ]
+}

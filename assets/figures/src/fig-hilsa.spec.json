@@ -1,0 +1,260 @@
+{
+ "canvas": {
+  "width_mm": 170,
+  "height_mm": 68.0,
+  "font_pt": 7.0,
+  "font": "Arial, Helvetica, sans-serif",
+  "background": "#FFFFFF",
+  "stroke_mm": 0.25
+ },
+ "provenance": "Sites, marker, length and the four-haplotype result supplied by the researcher. Panel A is a schematic of the two sampling areas, not a georeferenced map. In panel C the circles are drawn equal because haplotype frequencies were not supplied; a haplotype network normally sizes them by frequency, so that gap is marked [? ] rather than filled with a guess. Tick marks stand for mutational steps and their number is schematic. The haplotype frequencies are still outstanding and are tracked here rather than printed on the figure.",
+ "show_credits": false,
+ "elements": [
+  {
+   "type": "text",
+   "id": "pl0",
+   "x": 4.0,
+   "y": 9.0,
+   "text": "A",
+   "font_pt": 9.5,
+   "weight": "bold",
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "pt0",
+   "x": 10.5,
+   "y": 9.0,
+   "text": "Sampling locations",
+   "font_pt": 8.0,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "pl1",
+   "x": 61.0,
+   "y": 9.0,
+   "text": "B",
+   "font_pt": 9.5,
+   "weight": "bold",
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "pt1",
+   "x": 67.5,
+   "y": 9.0,
+   "text": "DNA marker",
+   "font_pt": 8.0,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "pl2",
+   "x": 118.0,
+   "y": 9.0,
+   "text": "C",
+   "font_pt": 9.5,
+   "weight": "bold",
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "pt2",
+   "x": 124.5,
+   "y": 9.0,
+   "text": "Haplotype network",
+   "font_pt": 8.0,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "svgfile",
+   "id": "map",
+   "x": 5.0,
+   "y": 15.0,
+   "w": 26.0,
+   "h": 42.0,
+   "path": "/home/user/word-me/assets/figures/src/art/map.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "box",
+   "id": "mk1_ld",
+   "x": 19.0,
+   "y": 26.955,
+   "w": 14.0,
+   "h": 0.25,
+   "fill": "#5f7681",
+   "stroke": "#5f7681"
+  },
+  {
+   "type": "text",
+   "id": "mk1",
+   "x": 33.0,
+   "y": 28.075,
+   "text": "Hakaluki Haor",
+   "font_pt": 6.8,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "box",
+   "id": "mk2_ld",
+   "x": 23.16,
+   "y": 41.13,
+   "w": 9.84,
+   "h": 0.25,
+   "fill": "#5f7681",
+   "stroke": "#5f7681"
+  },
+  {
+   "type": "text",
+   "id": "mk2",
+   "x": 33.0,
+   "y": 42.25,
+   "text": "Surma River",
+   "font_pt": 6.8,
+   "color": "#1d2b34"
+  },
+  {
+   "type": "text",
+   "id": "mnote",
+   "x": 4.0,
+   "y": 62.0,
+   "w": 48.0,
+   "font_pt": 6.0,
+   "color": "#5f7681",
+   "text": "Schematic. Not to scale and not georeferenced."
+  },
+  {
+   "type": "svgfile",
+   "id": "helix",
+   "x": 61.0,
+   "y": 15.0,
+   "w": 48,
+   "h": 13,
+   "path": "/home/user/word-me/assets/figures/src/art/helix.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "text",
+   "id": "mka",
+   "x": 85.0,
+   "y": 33.0,
+   "anchor": "middle",
+   "font_pt": 6.8,
+   "color": "#1d2b34",
+   "text": "cytochrome b, 1,114 bp"
+  },
+  {
+   "type": "text",
+   "id": "hap",
+   "x": 61.0,
+   "y": 41.0,
+   "font_pt": 6.8,
+   "color": "#1d2b34",
+   "text": "4 haplotypes"
+  },
+  {
+   "type": "svgfile",
+   "id": "net",
+   "x": 122.0,
+   "y": 14.0,
+   "w": 40,
+   "h": 40,
+   "path": "/home/user/word-me/assets/figures/src/art/network.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "text",
+   "id": "ncap",
+   "x": 142.0,
+   "y": 58.0,
+   "anchor": "middle",
+   "font_pt": 6.8,
+   "color": "#1d2b34",
+   "text": "one connected population"
+  },
+  {
+   "type": "text",
+   "id": "nnote",
+   "x": 118.0,
+   "y": 62.0,
+   "w": 48.0,
+   "font_pt": 6.0,
+   "color": "#5f7681",
+   "text": "Circles are drawn equal. Ticks are mutational steps."
+  },
+  {
+   "type": "arrow",
+   "id": "ar1",
+   "color": "#5f7681",
+   "width_mm": 0.4,
+   "from": [
+    54.0,
+    26.0
+   ],
+   "to": [
+    59.5,
+    26.0
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "ar2",
+   "color": "#5f7681",
+   "width_mm": 0.4,
+   "from": [
+    110.0,
+    26.0
+   ],
+   "to": [
+    116.0,
+    26.0
+   ]
+  },
+  {
+   "type": "box",
+   "id": "hb0",
+   "x": 61.0,
+   "y": 43.5,
+   "w": 30,
+   "h": 3.0,
+   "fill": "#6aa89b",
+   "stroke": "#6aa89b",
+   "radius": 1.0
+  },
+  {
+   "type": "box",
+   "id": "hb1",
+   "x": 61.0,
+   "y": 47.7,
+   "w": 30,
+   "h": 3.0,
+   "fill": "#8fb6d8",
+   "stroke": "#8fb6d8",
+   "radius": 1.0
+  },
+  {
+   "type": "box",
+   "id": "hb2",
+   "x": 61.0,
+   "y": 51.9,
+   "w": 30,
+   "h": 3.0,
+   "fill": "#e5c58c",
+   "stroke": "#e5c58c",
+   "radius": 1.0
+  },
+  {
+   "type": "box",
+   "id": "hb3",
+   "x": 61.0,
+   "y": 56.1,
+   "w": 30,
+   "h": 3.0,
+   "fill": "#b9bdbd",
+   "stroke": "#b9bdbd",
+   "radius": 1.0
+  }
+ ]
+}
