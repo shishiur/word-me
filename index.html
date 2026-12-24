@@ -164,6 +164,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
 /* Post-defence thesis and professional support */
 .hero-milestone{margin-top:20px;font:400 .72rem var(--mono);color:var(--text-3);letter-spacing:.015em}
 .status-kicker{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:8px}.defended-mark{display:block;font-family:var(--display);font-size:2.05rem;line-height:1;color:var(--teal-soft);margin-bottom:22px}.defended-status{padding-bottom:2px}
+.thesis-walk{position:relative;display:block;margin-top:54px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-strong);background:#070d0f}.thesis-walk img{width:100%;height:clamp(360px,34vw,420px);object-fit:cover;object-position:50% 62%;transition:transform .8s ease}.thesis-walk:hover img{transform:scale(1.03)}.thesis-walk::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,13,.94),rgba(5,11,13,.35) 48%,transparent 75%)}.thesis-walk-copy{position:absolute;z-index:1;left:28px;right:28px;bottom:24px;display:block}.thesis-walk-copy strong{display:block;font-family:var(--display);font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;color:#fff}.thesis-walk:hover strong{text-decoration:underline;text-underline-offset:.2em}.thesis-walk-copy>span{display:block;margin-top:6px;color:#d2dddc;font-size:.95rem;max-width:640px}.thesis-walk:focus-visible{outline:3px solid var(--teal);outline-offset:4px}@media(prefers-reduced-motion:reduce){.thesis-walk img{transition:none}}
 .thesis-metrics{margin-top:54px;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}.thesis-metrics>div{padding:22px 18px 24px 0}.thesis-metrics>div+div{border-left:1px solid var(--line);padding-left:18px}.thesis-metrics strong{display:block;font-family:var(--display);font-size:1.75rem;line-height:1;color:var(--teal-soft);margin-bottom:9px}.thesis-metrics span{display:block;color:var(--text-2);font-size:.77rem;line-height:1.45}
 .thesis-results-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:54px}.thesis-results-grid article{border-top:1px solid var(--line-strong);padding-top:25px}.thesis-results-grid h3{font-family:var(--display);font-size:1.35rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:19px}.matrix-bars>div{display:grid;grid-template-columns:minmax(150px,1.35fr) minmax(120px,1fr) 58px;gap:15px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.matrix-bars span{color:var(--text-2);font-size:.82rem}.matrix-bars i{display:block;height:5px;background:linear-gradient(90deg,var(--teal),var(--blue));width:var(--value);min-width:7px;border-radius:8px}.matrix-bars strong{font:500 .76rem var(--mono);color:#dbe6e5;text-align:right}.result-note,.evidence-boundary p{color:var(--text-2);font-size:.87rem;line-height:1.72}.result-note{margin-top:15px}.evidence-boundary p+p{margin-top:13px}
 .support-bridge{background:rgba(10,23,29,.58)}.support-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:86px;align-items:start}.support-layout .section-heading.side p:last-of-type{color:var(--text-2);margin-top:15px;line-height:1.72}.support-btn{margin-top:24px}.support-tracks{border-top:1px solid var(--line-strong)}.support-tracks article{padding:28px 0;border-bottom:1px solid var(--line)}.support-tracks h3{font-family:var(--display);font-size:1.28rem;margin-bottom:10px}.support-tracks article>p:last-child{color:var(--text-2);font-size:.9rem;line-height:1.75}.support-tracks .creative-track{opacity:.9}.support-integrity{padding:18px 0;color:var(--text-3);font-size:.78rem;line-height:1.65}.support-integrity strong{color:#d9e5e3;font-weight:600}
@@ -189,7 +190,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
 .ev-steps>div:last-child strong{color:var(--teal)}
 .ev-rows{display:grid;gap:2px;margin-top:8px}
 #evMethodRows .ev-m.on{background:rgba(61,201,190,.62);box-shadow:none}
-#evMethodRows .ev-m.on:hover,#evMethodRows .ev-m.on:focus-visible{background:var(--teal);
+#evMethodRows .ev-m.on:hover{background:var(--teal);
  outline:2px solid var(--teal-soft);outline-offset:2px}
 .ev-row{display:grid;grid-template-columns:230px auto auto;justify-content:start;
  column-gap:26px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
@@ -251,8 +252,8 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
  border-radius:1px}
 .ev-tl-open{position:absolute;top:0;bottom:0;left:38%;right:0;border-radius:8px;
  background:linear-gradient(90deg,rgba(61,201,190,0) 0%,rgba(61,201,190,.8) 72%,var(--teal) 100%)}
-.ev-tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.ev-tl-head b{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;color:var(--sand);
+.ev-tl-head{position:relative}
+.ev-tl-head b{position:absolute;right:0;top:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;color:var(--sand);
  font-weight:500}
 .ev-tracks{display:grid;gap:0}
 .ev-track{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;
@@ -622,6 +623,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     </aside>
   </div>
 
+  <div class="shell">
+    <a class="thesis-walk" href="thesis/">
+      <img src="thesis/assets/station-1280.webp" width="1280" height="720" loading="lazy" alt="">
+      <span class="thesis-walk-copy"><strong>Walk through the study</strong><span>Explore the seven sampled surfaces, the culture plates and the resistance results. Scene is AI-generated.</span></span>
+    </a>
+  </div>
+
   <div class="shell thesis-metrics" aria-label="Undergraduate thesis key results">
     <div><strong>11</strong><span>Wet markets</span></div>
     <div><strong>22</strong><span>Processing events</span></div>
@@ -654,7 +662,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
 
   <div class="shell ev" id="evChain" aria-label="From 154 samples to 40 confirmed isolates">
     <div class="ev-head">
-      <h3>From 154 swabs to 40 confirmed isolates.</h3>
+      <h3>From 154 samples to 40 confirmed isolates.</h3>
       <p class="ev-sub">four stages</p>
     </div>
     <div class="ev-steps">
@@ -665,19 +673,18 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     </div>
     <p class="ev-note">All 40 biochemically compatible isolates went on to be confirmed by <em>invA</em> PCR,
       so none was lost at the PCR stage. The 22 that fell away did so earlier, between the 62 XLD candidates
-      and the biochemical screen. The 40 are 26.0% of the 154 samples.</p>
+      and the biochemical screen.</p>
   </div>
 
-  <div class="shell ev" id="evMatrix" aria-label="Presumptive detection by matrix, one mark per processing event">
+  <div class="shell ev" id="evMatrix" aria-label="Presumptive detection by matrix, one mark per sample">
     <div class="ev-head">
       <h3>Every mark is one sample.</h3>
       <p class="ev-sub">154 marks &#183; 40 lit</p>
     </div>
     <div class="ev-rows" id="evRows"></div>
-    <p class="ev-note">Each mark is one of the 22 fish-processing events, and a lit mark is an event where
-      that matrix was presumptive at the culture and biochemical stage. These are event-level presumptive
-      findings, not confirmed isolates, and they do not show how bacteria moved between sources. Every one
-      of the 22 events yielded at least one biochemically compatible matrix.</p>
+    <p class="ev-note">Each mark is one sample: one matrix at one of the 22 processing events. A lit mark was
+      presumptive at the culture and biochemical stage. Lit marks are grouped at the left of each row, not
+      placed at their actual event, and they do not show how bacteria moved between sources.</p>
   </div>
 
   <div class="shell ev" id="evAst" aria-label="Antimicrobial resistance among the 40 confirmed isolates">
@@ -758,7 +765,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     <div class="ev-sp" id="evSpMarks" role="img"
          aria-label="165 marks, 35 of them shaded for threatened species"></div>
     <div class="ev-basin" id="evBasins"></div>
-    <p class="ev-note">A shaded mark is a species carrying a threatened IUCN status. The three systems do
+    <p class="ev-note">The 35 shaded marks are species listed as Vulnerable (15), Endangered (12) or Critically Endangered (8). The three systems do
       not add up to 165: many species occur in more than one of them, so each bar is that system's own
       count and the total is the species recorded anywhere. Counts come from the comparative wetland study
       in <i>Limnological Review</i>, 2025.</p>
@@ -773,16 +780,14 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       <div class="ev-hcard"><strong>1,114 bp</strong>
         <span>of mitochondrial cytochrome <i>b</i> in <i>Tenualosa ilisha</i>, the marker the diversity analysis was read from.</span></div>
       <div class="ev-hcard"><strong>4</strong>
-        <span>haplotypes recovered, resolving as one connected population rather than separate stocks.</span>
-        <div class="ev-dots"><i></i><u></u><i></i><u></u><i></i><u></u><i></i></div></div>
+        <span>haplotypes, from 11 polymorphic sites. The paper finds no deep subdivision between the two waters.</span>
+        <div class="ev-dots"><i></i><i></i><i></i><i></i></div></div>
       <div class="ev-hcard"><strong>2</strong>
         <span>sampling waters: the Hakaluki Haor and the Surma River.</span></div>
     </div>
-    <p class="ev-note">The four circles are drawn the same size on purpose. In a haplotype network the
-      size of a circle means how often that haplotype was found, and those frequencies, along with the
-      number of fish sampled at each site, are not reported here. Drawing them unequal would assert
-      something nobody measured. From the ecosystem services and hilsa genetics study in
-      <i>Oceans</i>, 2026.</p>
+    <p class="ev-note">The circles count the haplotypes. They do not show how common each one was or how
+      they are related. The paper reads the pattern as consistent with one connected population, and does so
+      cautiously because the sample was small. From the hilsa study in <i>Oceans</i>, 2026.</p>
   </div>
 
   <div class="shell ev" id="evCredit" aria-label="What the contribution was on each paper">
@@ -791,8 +796,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       <p class="ev-sub">three papers, as listed</p>
     </div>
     <div class="ev-cred" id="evCredRows"></div>
-    <p class="ev-note">Each paper's roles are reproduced as they are listed above, in the authors' own
-      wording. The two wetland papers describe similar work in different terms, so nothing has been
+    <p class="ev-note">Each paper's roles are reproduced as they are listed above. The two wetland papers describe similar work in different terms, so nothing has been
       renamed to make the rows line up.</p>
   </div>
 </section>
@@ -833,7 +837,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
 
   <div class="shell ev" id="evExp" aria-label="Roles on a timeline from 2023">
     <div class="ev-head">
-      <h3>Four roles, three years, one place at the centre.</h3>
+      <h3>Four roles since 2023.</h3>
       <p class="ev-sub">2023 to now</p>
     </div>
     <div class="ev-tl">
@@ -885,7 +889,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     </div>
     <div class="ev-rows" id="evMethodRows"></div>
     <p class="ev-note">Each mark stands for one technique, tool or analysis named in the five lists above,
-      counted as written. Hover or focus a mark to read it. The count says how wide the work has been, not
+      counted as written. Hover over a mark, or tap it, to read its name. The count says how wide the work has been, not
       how deep any one method goes.</p>
   </div>
 </section>
@@ -1284,9 +1288,18 @@ updateJourneyRail();
   if(mr) mr.innerHTML=MET.map(function(g){
     tot+=g[1].length;
     var m=g[1].map(function(n){
-      return '<i class="ev-m on" tabindex="0" title="'+n+'" style="--d:'+((k++)*11)+'ms"></i>';}).join('');
+      return '<i class="ev-m on" data-n="'+n+'" style="--d:'+((k++)*11)+'ms"></i>';}).join('');
     return '<div class="ev-row"><span class="ev-nm">'+g[0]+'</span><span class="ev-marks">'+m+
-      '</span><span class="ev-ct"><b>'+g[1].length+'</b> named</span></div>';}).join('');
+      '</span><span class="ev-ct" data-c="'+g[1].length+'"><b>'+g[1].length+'</b> named</span></div>';}).join('');
+  if(mr){
+    var reset=function(){[].forEach.call(mr.querySelectorAll('.ev-ct'),function(c){
+      c.innerHTML='<b>'+c.dataset.c+'</b> named';});};
+    ['pointerover','click'].forEach(function(ev){mr.addEventListener(ev,function(e){
+      var m=e.target.closest('.ev-m'); if(!m) return; reset();
+      var b=document.createElement('b'); b.textContent=m.dataset.n;
+      var c=m.closest('.ev-row').querySelector('.ev-ct'); c.textContent=''; c.appendChild(b);});});
+    mr.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse') reset();});
+  }
 
   var ROLES=[
    ['Research Assistant','Pathfinder Research &amp; Consultancy Center',23.0,76.5,false],
