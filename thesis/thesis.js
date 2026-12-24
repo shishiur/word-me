@@ -115,7 +115,7 @@
   var sieve = dots('sieve', 154), steps = all('[data-step]'); fill(sieve, 40);
   steps.forEach(function (b) { b.addEventListener('click', function () { var s = STEP[b.dataset.step]; press(steps, b); fill(sieve, s[0]); document.getElementById('sieve-note').innerHTML = s[1]; }); });
 
-  var AST = { AMP: [24, 'of 40 isolates resisted ampicillin (60%).'], TE: [20, 'of 40 isolates resisted tetracycline (50%).'], MDR: [14, 'of 40 isolates were multidrug resistant (35%).'] };
+  var AST = { AMP: [24, 'of 40 isolates resisted ampicillin (60%).'], TE: [20, 'of 40 isolates resisted tetracycline (50%).'], MDR: [14, 'of 40 isolates had a MAR index of 0.333 or higher.'] };
   var mh = inline('mh'), ast = dots('ast', 40), pick = all('[data-ast]');
   function showAst(k) {
     fill(ast, AST[k][0]); document.getElementById('ast-n').innerHTML = '<b>' + AST[k][0] + '</b> ' + AST[k][1];
