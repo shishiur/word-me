@@ -1,0 +1,193 @@
+{
+ "canvas": {
+  "width_mm": 170.0,
+  "height_mm": 69.17,
+  "font_pt": 7.0,
+  "font": "Arial, Helvetica, sans-serif",
+  "background": "#FFFFFF",
+  "stroke_mm": 0.25
+ },
+ "provenance": "Species counts and threatened count supplied by the researcher from their own three-basin inventory. The three habitat vignettes are schematic drawings, not maps or photographs, and carry no measured geometry.",
+ "show_credits": false,
+ "elements": [
+  {
+   "type": "svgfile",
+   "id": "art",
+   "x": 0,
+   "y": 0,
+   "w": 170.0,
+   "h": 65.17,
+   "path": "/home/user/word-me/assets/figures/src/art/wetlands-art.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "text",
+   "id": "t00",
+   "x": 85.0,
+   "y": 61.97,
+   "text": "165 species in total across the three systems \u00b7 35 threatened",
+   "font_pt": 5.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t01",
+   "x": 7.08,
+   "y": 2.8,
+   "text": "A",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t02",
+   "x": 28.33,
+   "y": 40.35,
+   "text": "Sundarbans",
+   "font_pt": 7.63,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t03",
+   "x": 28.33,
+   "y": 44.31,
+   "text": "mangrove delta",
+   "font_pt": 5.62,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t04",
+   "x": 28.33,
+   "y": 48.62,
+   "text": "104",
+   "font_pt": 18.47,
+   "color": "#4e6b76",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t05",
+   "x": 28.33,
+   "y": 55.48,
+   "text": "fish species",
+   "font_pt": 5.22,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t06",
+   "x": 63.75,
+   "y": 2.8,
+   "text": "B",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t07",
+   "x": 85.0,
+   "y": 40.35,
+   "text": "Meghna basin",
+   "font_pt": 7.63,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t08",
+   "x": 85.0,
+   "y": 44.31,
+   "text": "river basin",
+   "font_pt": 5.62,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t09",
+   "x": 85.0,
+   "y": 48.62,
+   "text": "95",
+   "font_pt": 18.47,
+   "color": "#4e6b76",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t10",
+   "x": 85.0,
+   "y": 55.48,
+   "text": "fish species",
+   "font_pt": 5.22,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t11",
+   "x": 120.42,
+   "y": 2.8,
+   "text": "C",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t12",
+   "x": 141.67,
+   "y": 40.35,
+   "text": "Sylhet haors",
+   "font_pt": 7.63,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "x": 141.67,
+   "y": 44.31,
+   "text": "seasonal floodplain",
+   "font_pt": 5.62,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "x": 141.67,
+   "y": 48.62,
+   "text": "81",
+   "font_pt": 18.47,
+   "color": "#4e6b76",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t15",
+   "x": 141.67,
+   "y": 55.48,
+   "text": "fish species",
+   "font_pt": 5.22,
+   "color": "#5f7681",
+   "anchor": "middle"
+  }
+ ]
+}
