@@ -107,3 +107,23 @@ if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 }
   map.addEventListener('mouseleave', clear);
   map.addEventListener('focusout', (e) => { if (!map.contains(e.relatedTarget)) clear(); });
 })();
+
+/* ---- the chain: step in view drives the stage ---- */
+(() => {
+  const track = document.querySelector('.chain-track');
+  if (!track) return;
+  document.documentElement.classList.add('has-js');
+  const steps = [...track.querySelectorAll('.chain-step')];
+  const shots = [...track.querySelectorAll('.chain-shot')];
+  const show = (i) => {
+    shots.forEach(s => s.classList.toggle('is-on', +s.dataset.i === i));
+    steps.forEach(s => s.classList.toggle('is-on', +s.dataset.i === i));
+  };
+  show(0);
+  const io = new IntersectionObserver((entries) => {
+    const hit = entries.filter(e => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (hit) show(+hit.target.dataset.i);
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.5, 1] });
+  steps.forEach(s => io.observe(s));
+})();

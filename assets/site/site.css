@@ -251,3 +251,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 .surface-read .pct{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--chalk);line-height:1}
 @media(max-width:760px){.spot{--d:34px!important}.spot i{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.spot{transition:none}}
+
+/* ---------- the chain (scroll sequence) ---------- */
+.chain{padding:clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);border-top:1px solid var(--line-soft)}
+.chain-track{margin-top:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:start}
+.chain-stage{position:sticky;top:calc((100vh - min(68vh,560px))/2);aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line-soft)}
+.chain-shot{position:absolute;inset:0;margin:0}
+.chain-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.chain-steps{list-style:none;margin:0;padding:0;counter-reset:ch}
+.chain-step{padding:clamp(1.2rem,3vw,2rem) 0;border-top:1px solid var(--line-soft)}
+.chain-step:first-child{border-top:0}
+.chain-step h3{counter-increment:ch;font-size:clamp(1.25rem,2.3vw,1.8rem);letter-spacing:-.02em;margin:0 0 .6rem}
+.chain-step h3::before{content:counter(ch,decimal-leading-zero);display:block;font-family:var(--body);font-size:.78rem;letter-spacing:.14em;color:var(--jade);margin-bottom:.5rem}
+.chain-step p{margin:0;color:var(--silt);max-width:46ch}
+/* with JS: one shot at a time, driven by the step in view */
+.has-js .chain-stage{aspect-ratio:auto;height:min(68vh,560px)}
+.has-js .chain-shot{opacity:0;transition:opacity .5s ease}
+.has-js .chain-shot.is-on{opacity:1}
+.has-js .chain-step{min-height:52vh;display:flex;flex-direction:column;justify-content:center;opacity:.42;transition:opacity .35s ease}
+.has-js .chain-step.is-on{opacity:1}
+@media(max-width:900px){
+  .chain-track{grid-template-columns:1fr;gap:1.2rem}
+  .chain-stage{position:static;aspect-ratio:4/3}
+  .has-js .chain-stage{position:sticky;top:76px;height:40vh}
+  .has-js .chain-step{min-height:auto;padding:1.4rem 0;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.has-js .chain-shot,.has-js .chain-step{transition:none}}
+
+/* ---------- gel band ---------- */
+.gel-band{margin:clamp(2.5rem,6vw,5rem) 0 0;padding-bottom:clamp(2.5rem,6vw,4.5rem);background:#04161a;color:#e8f1ef;border-top:1px solid #0d2f36}
+.gel-scroll{width:100vw;margin-left:calc(50% - 50vw);overflow-x:auto;overscroll-behavior-x:contain}
+.gel-inner{position:relative;min-width:860px;line-height:0}
+.gel-inner>img{width:100%;height:auto;display:block}
+.gel-rule{position:absolute;left:6.8%;width:77.8%;top:67.5%;height:1px;background:linear-gradient(to right,rgba(240,180,41,0),#f0b429 14%,#f0b429 86%,rgba(240,180,41,0));box-shadow:0 0 12px rgba(240,180,41,.5)}
+.gel-call{position:absolute;left:7.4%;top:57%;transform:translateY(-50%);margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.6vw,2.4rem);letter-spacing:-.02em;color:#f0b429;line-height:1;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.gel-h{margin:clamp(1.8rem,4vw,2.8rem) 0 .9rem;color:#fff;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.025em;max-width:20ch}
+.gel-p{color:#bcd3d0;max-width:62ch;margin:0}
+.gel-credit{margin:1.2rem 0 0;font-size:.8rem;color:#7fa09c;max-width:62ch}
+.gel-hint{display:none;margin:.7rem auto 0;max-width:var(--wrap,1180px);padding:0 var(--gut,24px);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#7fa09c}
+@media(max-width:900px){.gel-hint{display:block}}
