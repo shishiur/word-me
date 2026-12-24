@@ -188,6 +188,9 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
 .ev-steps span{display:block;margin-top:9px;font-size:.83rem;line-height:1.5;color:var(--muted,#8fa3a8)}
 .ev-steps>div:last-child strong{color:var(--teal)}
 .ev-rows{display:grid;gap:2px;margin-top:8px}
+#evMethodRows .ev-m.on{background:rgba(61,201,190,.62);box-shadow:none}
+#evMethodRows .ev-m.on:hover,#evMethodRows .ev-m.on:focus-visible{background:var(--teal);
+ outline:2px solid var(--teal-soft);outline-offset:2px}
 .ev-row{display:grid;grid-template-columns:230px auto auto;justify-content:start;
  column-gap:26px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .ev-row .ev-nm{font-size:.88rem}
@@ -215,6 +218,60 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
  .ev-row{grid-template-columns:1fr;gap:5px;justify-content:stretch}}
 @media(prefers-reduced-motion:reduce){.js .ev-m{opacity:1;transform:none}
  .js .ev-ring{stroke-dashoffset:var(--o)}.js .ev.in .ev-m,.js .ev.in .ev-ring{transition:none}}
+
+
+/* ===== evidence illustrations, part 2 ===== */
+.ev-works{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 22px}
+.ev-w{width:54px;height:68px;border-radius:7px;border:1px solid var(--line);
+ background:rgba(244,247,246,.04);display:flex;align-items:flex-end;justify-content:center;
+ padding-bottom:7px;font-family:var(--mono);font-size:.64rem;color:var(--muted,#8fa3a8)}
+.ev-w.h{border-color:rgba(61,201,190,.5);background:rgba(61,201,190,.13);color:var(--teal-soft)}
+.ev-w.i10{border-color:var(--teal);background:rgba(61,201,190,.3);color:var(--text,#f4f7f6);
+ box-shadow:0 0 14px -5px rgba(61,201,190,.85)}
+.ev-key{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:4px}
+.ev-key span{display:flex;align-items:center;gap:8px;font-size:.81rem;color:var(--muted,#8fa3a8)}
+.ev-key i{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);
+ background:rgba(244,247,246,.04)}
+.ev-key i.h{border-color:rgba(61,201,190,.5);background:rgba(61,201,190,.13)}
+.ev-key i.i10{border-color:var(--teal);background:rgba(61,201,190,.3)}
+.ev-tl{display:grid;gap:2px}
+.ev-tl-axis{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:end;
+ padding-bottom:7px;border-bottom:1px solid var(--line-strong)}
+.ev-tl-years{display:grid;grid-template-columns:repeat(4,1fr);flex:1;font-family:var(--mono);
+ font-size:.7rem;letter-spacing:.07em;color:var(--muted,#8fa3a8)}
+.ev-tl-row{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;
+ padding:13px 0;border-bottom:1px solid var(--line)}
+.ev-tl-row .ev-nm{font-size:.88rem;line-height:1.4}
+.ev-tl-row .ev-nm small{display:block;color:var(--muted,#8fa3a8);font-size:.78rem;margin-top:3px}
+.ev-tl-track{position:relative;height:16px;border-radius:8px;background:rgba(244,247,246,.05)}
+.ev-tl-fill{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--teal);
+ left:var(--l);width:var(--w);box-shadow:0 0 14px -5px rgba(61,201,190,.9)}
+.ev-tl-now{position:absolute;top:-7px;bottom:-7px;right:-1px;width:2px;background:var(--sand);
+ border-radius:1px}
+.ev-tl-open{position:absolute;top:0;bottom:0;left:38%;right:0;border-radius:8px;
+ background:linear-gradient(90deg,rgba(61,201,190,0) 0%,rgba(61,201,190,.8) 72%,var(--teal) 100%)}
+.ev-tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ev-tl-head b{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;color:var(--sand);
+ font-weight:500}
+.ev-tracks{display:grid;gap:0}
+.ev-track{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;
+ padding:16px 0;border-top:1px solid var(--line)}
+.ev-track>span:first-child{font-family:var(--mono);font-size:.71rem;letter-spacing:.075em;
+ text-transform:uppercase;color:var(--teal)}
+.ev-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ev-chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.82rem}
+.ev-arw{color:var(--muted,#8fa3a8);font-size:.8rem}
+.js .ev-w,.js .ev-chip{opacity:0;transform:translateY(7px)}
+.js .ev.in .ev-w,.js .ev.in .ev-chip{opacity:1;transform:none;
+ transition:opacity .35s ease var(--d),transform .35s cubic-bezier(.2,.8,.3,1) var(--d)}
+.js .ev-tl-fill{transform:scaleX(0);transform-origin:left}
+.js .ev.in .ev-tl-fill{transform:none;transition:transform .85s cubic-bezier(.3,0,.2,1) var(--d)}
+@media(max-width:900px){
+ .ev-tl-axis,.ev-tl-row{grid-template-columns:1fr;gap:9px}
+ .ev-track{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){
+ .js .ev-w,.js .ev-chip{opacity:1;transform:none}.js .ev-tl-fill{transform:none}
+ .js .ev.in .ev-w,.js .ev.in .ev-chip,.js .ev.in .ev-tl-fill{transition:none}}
 
 </style>
 <script type="application/ld+json">
@@ -498,6 +555,16 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       <p>In a current project on developing local probiotics for pabda (<em>Ompok pabda</em>) aquaculture, I am involved in culture-based screening of gut-associated bacterial candidates, including bile-salt and simulated gastric-tolerance assays, bacterial growth measurements (OD600) and stress-tolerance assessment. These are preliminary candidate-screening steps, not proof of probiotic efficacy in fish.</p>
     </div>
   </div>
+
+  <div class="shell ev" id="evTracks" aria-label="The three axes the research path moved along">
+    <div class="ev-head">
+      <h3>Three axes moved at once.</h3>
+      <p class="ev-sub">eight stages</p>
+    </div>
+    <div class="ev-tracks" id="evTrackRows"></div>
+    <p class="ev-note">The eight stages above are one path read three ways. Each row is the sequence
+      printed at the head of this section, laid out so the three can be compared step by step.</p>
+  </div>
 </section>
 
 <section class="section current" id="current">
@@ -680,6 +747,25 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       </article>
     </div>
   </div>
+
+  <div class="shell ev" id="evExp" aria-label="Roles on a timeline from 2023">
+    <div class="ev-head">
+      <h3>Four roles, three years, one place at the centre.</h3>
+      <p class="ev-sub">2023 to now</p>
+    </div>
+    <div class="ev-tl">
+      <div class="ev-tl-axis"><span></span>
+        <div class="ev-tl-head">
+          <div class="ev-tl-years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+          <b>NOW</b>
+        </div>
+      </div>
+      <div id="evTlRows"></div>
+    </div>
+    <p class="ev-note">Bars run between the years printed above. The instructor role is listed as current
+      with no start date given, so it is drawn open at the left rather than guessed at. 60+ students were
+      taught across research design, literature review, scientific writing and academic presentation.</p>
+  </div>
 </section>
 
 <section class="section methods" id="methods">
@@ -707,6 +793,17 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
       </article>
     </div>
     <div class="computational-line"><span>Additional computational experience</span><p>RCSB PDB, PubChem, Discovery Studio, Chimera, Open Babel, PyRx, AutoDock Vina, PyMOL, GROMACS, RMSD, RMSF, radius of gyration, hydrogen bonds and MM/GBSA.</p></div>
+  </div>
+
+  <div class="shell ev" id="evMethods" aria-label="Every method named on this page, one mark each">
+    <div class="ev-head">
+      <h3>Every mark is one named method.</h3>
+      <p class="ev-sub">48 methods &#183; 5 domains</p>
+    </div>
+    <div class="ev-rows" id="evMethodRows"></div>
+    <p class="ev-note">Each mark stands for one technique, tool or analysis named in the five lists above,
+      counted as written. Hover or focus a mark to read it. The count says how wide the work has been, not
+      how deep any one method goes.</p>
   </div>
 </section>
 
@@ -782,6 +879,29 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--text-3);font-
     </div>
 
     <a class="inline-link scholar-link" href="https://scholar.google.com/citations?user=TPRfbZ8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile <svg class="inline-icon"><use href="#i-arrow"></use></svg></a>
+  </div>
+
+  <div class="shell ev" id="evPubs" aria-label="How the six works carry sixty-eight citations">
+    <div class="ev-head">
+      <h3>Six works, sixty-eight citations.</h3>
+      <p class="ev-sub">Google Scholar &#183; synced 20 Dec 2026</p>
+    </div>
+    <div class="ev-steps">
+      <div><strong>6</strong><span>Scholarly works</span></div>
+      <div><strong>68</strong><span>Citations</span></div>
+      <div><strong>4</strong><span>h-index</span></div>
+      <div><strong>3</strong><span>i10-index</span></div>
+    </div>
+    <div class="ev-works" id="evWorks"></div>
+    <div class="ev-key">
+      <span><i class="i10"></i>at least 10 citations (3 works)</span>
+      <span><i class="h"></i>at least 4 citations (4 works, the three above included)</span>
+      <span><i></i>the remaining works</span>
+    </div>
+    <p class="ev-note">An h-index of 4 means four of the six works have at least four citations each. An
+      i10-index of 3 means three have at least ten. Those two numbers are what Scholar publishes, so the
+      blocks are ordered by what the indices imply, not labelled with individual papers: the per-paper
+      counts are not in the synced data. The 68 citations are the profile total.</p>
   </div>
 </section>
 
@@ -1028,6 +1148,69 @@ updateJourneyRail();
     {rootMargin:'-10% 0px -10% 0px'});
   ['evChain','evMatrix','evAst'].forEach(function(id){
     var el=document.getElementById(id); if(el) io.observe(el);});
+})();
+</script>
+
+
+<script>
+(function(){
+  var d=0, h=function(id){return document.getElementById(id);};
+  var w=h('evWorks');
+  if(w) w.innerHTML=[1,2,3,4,5,6].map(function(n,i){
+    var c = i<3 ? ' i10' : (i<4 ? ' h' : '');
+    return '<div class="ev-w'+c+'" style="--d:'+(i*60)+'ms">0'+n+'</div>';}).join('');
+
+  var MET=[
+   ['Wet lab &amp; AMR',['Fish and environmental sampling','Selective culture',
+    'Biochemical characterization','Conventional invA PCR','Agarose gel electrophoresis',
+    'Kirby-Bauer AST','MDR and MAR analysis']],
+   ['Genetics &amp; bioinformatics',['BioEdit','NCBI BLAST','GenBank','DnaSP v6','MEGA11',
+    'Haplotype and nucleotide diversity','FST','Tajima\u2019s D','K2P','Neighbor Joining',
+    'Bootstrap interpretation']],
+   ['Ecology &amp; field research',['Fish biodiversity assessment','IUCN conservation analysis',
+    'Ecosystem services','Household surveys','Questionnaires','FGD','KII','PRA',
+    'Stakeholder interpretation','Livelihood context']],
+   ['Data &amp; GIS',['SPSS','QGIS','Excel','Research maps','Comparative analysis',
+    'Structured data presentation']],
+   ['Computational',['RCSB PDB','PubChem','Discovery Studio','Chimera','Open Babel','PyRx',
+    'AutoDock Vina','PyMOL','GROMACS','RMSD','RMSF','Radius of gyration','Hydrogen bonds',
+    'MM/GBSA']]];
+  var mr=h('evMethodRows'), k=0, tot=0;
+  if(mr) mr.innerHTML=MET.map(function(g){
+    tot+=g[1].length;
+    var m=g[1].map(function(n){
+      return '<i class="ev-m on" tabindex="0" title="'+n+'" style="--d:'+((k++)*11)+'ms"></i>';}).join('');
+    return '<div class="ev-row"><span class="ev-nm">'+g[0]+'</span><span class="ev-marks">'+m+
+      '</span><span class="ev-ct"><b>'+g[1].length+'</b> named</span></div>';}).join('');
+
+  var ROLES=[
+   ['Research Assistant','Pathfinder Research &amp; Consultancy Center',23.0,76.5,false],
+   ['Research Instructor','Pathfinder Research &amp; Consultancy Center &#183; current, start date not given',null,null,true],
+   ['Research &amp; Program Development Officer','IAAS Bangladesh, Sylhet Agricultural University',0,50,false],
+   ['Chief Executive Officer','Biotech Club, Sylhet Agricultural University',50,50,false]];
+  var tl=h('evTlRows');
+  if(tl) tl.innerHTML=ROLES.map(function(r,i){
+    var bar = r[4]
+      ? '<span class="ev-tl-open" title="current; start date not given"></span>'
+      : '<span class="ev-tl-fill" style="--l:'+r[2]+'%;--w:'+r[3]+'%;--d:'+(i*110)+'ms"></span>';
+    return '<div class="ev-tl-row"><span class="ev-nm">'+r[0]+'<small>'+r[1]+'</small></span>'+
+      '<span class="ev-tl-track">'+bar+'<span class="ev-tl-now"></span></span></div>';}).join('');
+
+  var TRK=[['Biological scale',['Molecule','Population','Ecosystem','Community','Host, microbe and environment']],
+           ['Methods',['In silico','Genetics','Ecology','Field research','Microbiology and AMR']],
+           ['Thinking',['Mechanism','Evidence integration','Systems thinking','Feasibility','Convergence']]];
+  var tr=h('evTrackRows'), c=0;
+  if(tr) tr.innerHTML=TRK.map(function(t){
+    var chips=t[1].map(function(x,j){
+      return (j?'<span class="ev-arw">&#8594;</span>':'')+
+        '<span class="ev-chip" style="--d:'+((c++)*55)+'ms">'+x+'</span>';}).join('');
+    return '<div class="ev-track"><span>'+t[0]+'</span><span class="ev-chips">'+chips+'</span></div>';}).join('');
+
+  var io=new IntersectionObserver(function(es,ob){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target);}});},
+    {rootMargin:'-8% 0px -8% 0px'});
+  ['evPubs','evMethods','evExp','evTracks'].forEach(function(id){
+    var el=h(id); if(el) io.observe(el);});
 })();
 </script>
 
