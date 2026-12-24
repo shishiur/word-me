@@ -1,0 +1,82 @@
+// Home page: theme, motion, live 3D scenes, Scholar sync.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params || {}); };
+
+/* ---- theme ---- */
+const skin = {
+  set(v, save) {
+    document.documentElement.dataset.skin = v;
+    $('meta[name=theme-color]').content = v === 'day' ? '#eef3f1' : '#05171b';
+    $('#skin')?.setAttribute('aria-label', v === 'day' ? 'Switch to dark theme' : 'Switch to light theme');
+    if (save) try { localStorage.setItem('skin', v); } catch (e) {}
+  }
+};
+let saved = null; try { saved = localStorage.getItem('skin'); } catch (e) {}
+skin.set(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night'));
+$('#skin')?.addEventListener('click', () => {
+  const v = document.documentElement.dataset.skin === 'day' ? 'night' : 'day';
+  skin.set(v, true); track('theme_toggle', { skin: v });
+});
+
+/* ---- analytics on outbound links ---- */
+$$('[data-ev]').forEach(a => a.addEventListener('click', () => track(a.dataset.ev, { link: a.getAttribute('href') })));
+
+/* ---- Scholar metrics ---- */
+fetch('data/scholar.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || d.status !== 'ok') return;
+  const m = d.metrics || {};
+  const put = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.textContent = v; };
+  put('mWorks', m.works); put('mCites', m.citations_display || m.citations); put('mH', m.h_index);
+  const when = d.last_updated_utc ? new Date(d.last_updated_utc).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+  if (when) put('mWhen', 'Google Scholar, synced ' + when);
+  // citation counts on the publication list
+  (d.articles || []).forEach(a => {
+    const row = $$('.pub').find(p => p.dataset.cid === a.citation_id);
+    if (row && a.citations) row.querySelector('.cites').textContent = a.citations + (a.citations === 1 ? ' citation' : ' citations');
+  });
+}).catch(() => {});
+
+/* ---- 3D ---- */
+let engine = null, live = false;
+const stages = new Map();
+
+function wire(host, stage) {
+  const group = host.dataset.steps && document.getElementById(host.dataset.steps);
+  if (!group) return;
+  const btns = $$('button', group);
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    stage.go(i); btns.forEach((o, j) => o.setAttribute('aria-pressed', String(i === j)));
+    track('scene_step', { scene: host.dataset.scene, step: b.textContent.trim() });
+  }));
+  btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === (+host.dataset.step || 0))));
+}
+
+async function boot() {
+  try { engine = await import('./atlas3d.js'); } catch (e) { return; }
+  if (!engine.supported()) return;
+  live = true;
+  $('#motion')?.removeAttribute('hidden');
+  for (const host of $$('.stage[data-scene]')) {
+    const build = engine.scenes[host.dataset.scene];
+    if (!build) continue;
+    const s = new engine.Stage(host, build, {
+      step: +host.dataset.step || 0,
+      fov: +host.dataset.fov || 30,
+      sway: host.dataset.sway ? +host.dataset.sway : undefined
+    });
+    stages.set(host.dataset.scene, s);
+    wire(host, s);
+  }
+}
+
+let stopped = false;
+$('#motion')?.addEventListener('click', () => {
+  stopped = !stopped;
+  engine.setPaused(stopped);
+  $('#motion').setAttribute('aria-pressed', String(stopped));
+  $('#motion').setAttribute('aria-label', stopped ? 'Resume scene motion' : 'Pause scene motion');
+  track('motion_toggle', { paused: stopped });
+});
+
+if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 }); else addEventListener('load', boot);
