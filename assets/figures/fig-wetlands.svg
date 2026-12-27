@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170.0mm" height="69.17mm" viewBox="0 0 170.0 69.17" font-family="Arial, Helvetica, sans-serif">
+<metadata id="rv-data"><![CDATA[{"spec": {"canvas": {"width_mm": 170.0, "height_mm": 69.17, "font_pt": 7.0, "font": "Arial, Helvetica, sans-serif", "background": "#FFFFFF", "stroke_mm": 0.25}, "provenance": "Species counts and threatened count supplied by the researcher from their own three-basin inventory. The three habitat vignettes are schematic drawings, not maps or photographs, and carry no measured geometry.", "show_credits": false, "elements": [{"type": "svgfile", "id": "art", "x": 0, "y": 0, "w": 170.0, "h": 65.17, "path": "/home/user/word-me/assets/figures/src/art/wetlands-art.svg", "license": "original (CC0), drawn for this figure"}, {"type": "text", "id": "t00", "x": 85.0, "y": 61.97, "text": "165 species in total across the three systems · 35 threatened", "font_pt": 5.82, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t01", "x": 7.08, "y": 2.8, "text": "A", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t02", "x": 28.33, "y": 40.35, "text": "Sundarbans", "font_pt": 7.63, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t03", "x": 28.33, "y": 44.31, "text": "mangrove delta", "font_pt": 5.62, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t04", "x": 28.33, "y": 48.62, "text": "104", "font_pt": 18.47, "color": "#4e6b76", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t05", "x": 28.33, "y": 55.48, "text": "fish species", "font_pt": 5.22, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t06", "x": 63.75, "y": 2.8, "text": "B", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t07", "x": 85.0, "y": 40.35, "text": "Meghna basin", "font_pt": 7.63, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t08", "x": 85.0, "y": 44.31, "text": "river basin", "font_pt": 5.62, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t09", "x": 85.0, "y": 48.62, "text": "95", "font_pt": 18.47, "color": "#4e6b76", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t10", "x": 85.0, "y": 55.48, "text": "fish species", "font_pt": 5.22, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t11", "x": 120.42, "y": 2.8, "text": "C", "font_pt": 5.62, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t12", "x": 141.67, "y": 40.35, "text": "Sylhet haors", "font_pt": 7.63, "color": "#1d2b34", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t13", "x": 141.67, "y": 44.31, "text": "seasonal floodplain", "font_pt": 5.62, "color": "#5f7681", "anchor": "middle"}, {"type": "text", "id": "t14", "x": 141.67, "y": 48.62, "text": "81", "font_pt": 18.47, "color": "#4e6b76", "anchor": "middle", "weight": "bold"}, {"type": "text", "id": "t15", "x": 141.67, "y": 55.48, "text": "fish species", "font_pt": 5.22, "color": "#5f7681", "anchor": "middle"}]}, "overrides": {}, "credits": [{"id": "art", "file": "wetlands-art.svg", "license": "original (CC0), drawn for this figure", "author": "", "source": ""}], "generator": "scientific-illustration/render_figure.py"}]]></metadata>
+<rect id="rv-bg" x="0" y="0" width="170.0" height="69.17" fill="#FFFFFF"/>
+<g id="art" class="rv-el" data-type="svgfile" data-box="0.0 0.0 170.0 65.17"><svg x="0.00" y="0.00" width="170.00" height="65.17" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet">
+  <rect width="1200" height="460" fill="#ffffff" />
+  <line x1="400" y1="18" x2="400" y2="412" stroke="#33454f" stroke-width="1" opacity=".16" />
+  <line x1="800" y1="18" x2="800" y2="412" stroke="#33454f" stroke-width="1" opacity=".16" />
+
+  <g>
+    <circle cx="50" cy="26" r="13" fill="none" stroke="#33454f" stroke-width="1.6" />
+    <g>
+  <rect x="60" y="196" width="280" height="60" fill="#cfe4e6" />
+  <line x1="60" y1="196" x2="340" y2="196" stroke="#33454f" stroke-width="1.3" />
+  <ellipse cx="122" cy="121.92" rx="34.96" ry="21.16" fill="#9fbf92" stroke="#33454f" stroke-width="1.6" />
+  <ellipse cx="103.6" cy="137.12" rx="20.240000000000002" ry="12.88" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <ellipse cx="141.32" cy="136.2" rx="18.400000000000002" ry="11.96" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <path d="M122 140.8 V206" stroke="#33454f" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M99.0 212 C99.92 179.44 115.56 172.07999999999998 122 168.4" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M145.0 212 C144.08 179.44 128.44 172.07999999999998 122 168.4" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M110.96 210 C110.96 186.8 118.32 181.28 122 179.44" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <path d="M133.04 210 C133.04 186.8 125.68 181.28 122 179.44" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <ellipse cx="200" cy="107.11999999999999" rx="42.56" ry="25.76" fill="#9fbf92" stroke="#33454f" stroke-width="1.6" />
+  <ellipse cx="177.6" cy="124.32" rx="24.64" ry="15.680000000000001" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <ellipse cx="223.52" cy="123.19999999999999" rx="22.400000000000002" ry="14.560000000000002" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <path d="M200 128.79999999999998 V206" stroke="#33454f" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M172.0 212 C173.12 175.84 192.16 166.88 200 162.4" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M228.0 212 C226.88 175.84 207.84 166.88 200 162.4" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M186.56 210 C186.56 184.8 195.52 178.07999999999998 200 175.84" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <path d="M213.44 210 C213.44 184.8 204.48 178.07999999999998 200 175.84" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <ellipse cx="280" cy="126.36000000000001" rx="32.68" ry="19.78" fill="#9fbf92" stroke="#33454f" stroke-width="1.6" />
+  <ellipse cx="262.8" cy="140.96" rx="18.919999999999998" ry="12.04" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <ellipse cx="298.06" cy="140.10000000000002" rx="17.2" ry="11.18" fill="#9fbf92" stroke="#33454f" stroke-width="1.5" />
+  <path d="M280 144.4 V206" stroke="#33454f" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M258.5 212 C259.36 180.52 273.98 173.64 280 170.2" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M301.5 212 C300.64 180.52 286.02 173.64 280 170.2" stroke="#33454f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M269.68 210 C269.68 187.4 276.56 182.24 280 180.52" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <path d="M290.32 210 C290.32 187.4 283.44 182.24 280 180.52" stroke="#33454f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  <path d="M78 234 q16 -5 32 0 M244 244 q16 -5 32 0" stroke="#33454f" stroke-width="1.2" fill="none" opacity=".4" />
+</g>
+    </g>
+
+  <g>
+    <circle cx="450" cy="26" r="13" fill="none" stroke="#33454f" stroke-width="1.6" />
+    <g>
+  <path d="M460 160 h280 v26 q-70 8 -140 4 t-140 4 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <path d="M460 190 q70 -8 140 -4 t140 -4 v62 q-70 8 -140 4 t-140 4 z" fill="#cfe4e6" />
+  <path d="M460 190 q70 -8 140 -4 t140 -4" stroke="#33454f" stroke-width="1.4" fill="none" />
+  <path d="M460 252 q70 8 140 4 t140 4 v18 h-280 z" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" stroke-linejoin="round" />
+  <ellipse cx="612" cy="221" rx="56" ry="13" fill="#e2c99c" stroke="#33454f" stroke-width="1.4" />
+  <path d="M478 252 v-19 M486 253 v-26 M494 253 v-15 M502 253 v-22" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M700 257 v-20 M708 257 v-27 M716 256 v-16" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M496 206 q16 -5 32 0 M668 240 q16 -5 32 0 M520 238 q12 -4 24 0" stroke="#33454f" stroke-width="1.2" fill="none" opacity=".45" />
+</g>
+    </g>
+
+  <g>
+    <circle cx="850" cy="26" r="13" fill="none" stroke="#33454f" stroke-width="1.6" />
+    <g>
+  <path d="M860 198 q34 -17 76 -9 q44 -20 92 -5 q40 -13 112 1 v13 h-280 z" fill="#c2cdd5" stroke="#33454f" stroke-width="1.1" opacity=".85" />
+  <rect x="860" y="198" width="280" height="58" fill="#cfe4e6" />
+  <line x1="860" y1="198" x2="1140" y2="198" stroke="#33454f" stroke-width="1.4" />
+  <ellipse cx="906" cy="138" rx="19" ry="12" fill="#9fbf92" stroke="#33454f" stroke-width="1.4" /><ellipse cx="891" cy="151" rx="13" ry="9" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><ellipse cx="921" cy="152" rx="12" ry="8" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><path d="M906 198 v-56" stroke="#33454f" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M906 168.88 l-17 -15 M906 157.68 l16 -14 M906 178.96 l-12 -10 M906 147.6 l-12 -11 M906 142 l11 -10" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M889 153.88 l-9 -7 M922 143.68 l9 -7" stroke="#33454f" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <path d="M906 199 v22.400000000000002" stroke="#4e6b76" stroke-width="2" opacity=".32" stroke-linecap="round" />
+  <path d="M906 210.76 l-11 10 M906 215.24 l10 9" stroke="#4e6b76" stroke-width="1.2" opacity=".28" fill="none" stroke-linecap="round" />
+  <ellipse cx="966" cy="118" rx="19" ry="12" fill="#9fbf92" stroke="#33454f" stroke-width="1.4" /><ellipse cx="951" cy="131" rx="13" ry="9" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><ellipse cx="981" cy="132" rx="12" ry="8" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><path d="M966 198 v-76" stroke="#33454f" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M966 158.48 l-17 -15 M966 143.28 l16 -14 M966 172.16 l-12 -10 M966 129.6 l-12 -11 M966 122 l11 -10" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M949 143.48 l-9 -7 M982 129.28 l9 -7" stroke="#33454f" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <path d="M966 199 v30.400000000000002" stroke="#4e6b76" stroke-width="2" opacity=".32" stroke-linecap="round" />
+  <path d="M966 214.96 l-11 10 M966 221.04 l10 9" stroke="#4e6b76" stroke-width="1.2" opacity=".28" fill="none" stroke-linecap="round" />
+  <ellipse cx="1032" cy="132" rx="19" ry="12" fill="#9fbf92" stroke="#33454f" stroke-width="1.4" /><ellipse cx="1017" cy="145" rx="13" ry="9" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><ellipse cx="1047" cy="146" rx="12" ry="8" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><path d="M1032 198 v-62" stroke="#33454f" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M1032 165.76 l-17 -15 M1032 153.36 l16 -14 M1032 176.92 l-12 -10 M1032 142.2 l-12 -11 M1032 136 l11 -10" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M1015 150.76 l-9 -7 M1048 139.36 l9 -7" stroke="#33454f" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <path d="M1032 199 v24.8" stroke="#4e6b76" stroke-width="2" opacity=".32" stroke-linecap="round" />
+  <path d="M1032 212.02 l-11 10 M1032 216.98 l10 9" stroke="#4e6b76" stroke-width="1.2" opacity=".28" fill="none" stroke-linecap="round" />
+  <ellipse cx="1096" cy="150" rx="19" ry="12" fill="#9fbf92" stroke="#33454f" stroke-width="1.4" /><ellipse cx="1081" cy="163" rx="13" ry="9" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><ellipse cx="1111" cy="164" rx="12" ry="8" fill="#9fbf92" stroke="#33454f" stroke-width="1.3" /><path d="M1096 198 v-44" stroke="#33454f" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M1096 175.12 l-17 -15 M1096 166.32 l16 -14 M1096 183.04 l-12 -10 M1096 158.4 l-12 -11 M1096 154 l11 -10" stroke="#33454f" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M1079 160.12 l-9 -7 M1112 152.32 l9 -7" stroke="#33454f" stroke-width="1.2" fill="none" stroke-linecap="round" />
+  <path d="M1096 199 v17.6" stroke="#4e6b76" stroke-width="2" opacity=".32" stroke-linecap="round" />
+  <path d="M1096 208.24 l-11 10 M1096 211.76 l10 9" stroke="#4e6b76" stroke-width="1.2" opacity=".28" fill="none" stroke-linecap="round" />
+  <path d="M876 246 q16 -5 32 0 M1052 250 q16 -5 32 0" stroke="#33454f" stroke-width="1.2" fill="none" opacity=".35" />
+</g>
+    </g>
+  <line x1="60" y1="426" x2="1140" y2="426" stroke="#33454f" stroke-width="1" opacity=".22" />
+  </svg></g><g id="t00" class="rv-el" data-type="text" data-box="85.0 61.97 0 0"><text id="t00.label" class="rv-text" data-raw="165 species in total across the three systems · 35 threatened" data-width="" data-valign="top" font-size="2.053" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="85.00" y="63.61">165 species in total across the three systems · 35 threatened</tspan></text></g><g id="t01" class="rv-el" data-type="text" data-box="7.08 2.8 0 0"><text id="t01.label" class="rv-text" data-raw="A" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="7.08" y="4.39">A</tspan></text></g><g id="t02" class="rv-el" data-type="text" data-box="28.33 40.35 0 0"><text id="t02.label" class="rv-text" data-raw="Sundarbans" data-width="" data-valign="top" font-size="2.692" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="28.33" y="42.50">Sundarbans</tspan></text></g><g id="t03" class="rv-el" data-type="text" data-box="28.33 44.31 0 0"><text id="t03.label" class="rv-text" data-raw="mangrove delta" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="28.33" y="45.90">mangrove delta</tspan></text></g><g id="t04" class="rv-el" data-type="text" data-box="28.33 48.62 0 0"><text id="t04.label" class="rv-text" data-raw="104" data-width="" data-valign="top" font-size="6.516" text-anchor="middle" font-weight="bold" fill="#4e6b76"><tspan x="28.33" y="53.83">104</tspan></text></g><g id="t05" class="rv-el" data-type="text" data-box="28.33 55.48 0 0"><text id="t05.label" class="rv-text" data-raw="fish species" data-width="" data-valign="top" font-size="1.842" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="28.33" y="56.95">fish species</tspan></text></g><g id="t06" class="rv-el" data-type="text" data-box="63.75 2.8 0 0"><text id="t06.label" class="rv-text" data-raw="B" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="63.75" y="4.39">B</tspan></text></g><g id="t07" class="rv-el" data-type="text" data-box="85.0 40.35 0 0"><text id="t07.label" class="rv-text" data-raw="Meghna basin" data-width="" data-valign="top" font-size="2.692" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="85.00" y="42.50">Meghna basin</tspan></text></g><g id="t08" class="rv-el" data-type="text" data-box="85.0 44.31 0 0"><text id="t08.label" class="rv-text" data-raw="river basin" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="85.00" y="45.90">river basin</tspan></text></g><g id="t09" class="rv-el" data-type="text" data-box="85.0 48.62 0 0"><text id="t09.label" class="rv-text" data-raw="95" data-width="" data-valign="top" font-size="6.516" text-anchor="middle" font-weight="bold" fill="#4e6b76"><tspan x="85.00" y="53.83">95</tspan></text></g><g id="t10" class="rv-el" data-type="text" data-box="85.0 55.48 0 0"><text id="t10.label" class="rv-text" data-raw="fish species" data-width="" data-valign="top" font-size="1.842" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="85.00" y="56.95">fish species</tspan></text></g><g id="t11" class="rv-el" data-type="text" data-box="120.42 2.8 0 0"><text id="t11.label" class="rv-text" data-raw="C" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="120.42" y="4.39">C</tspan></text></g><g id="t12" class="rv-el" data-type="text" data-box="141.67 40.35 0 0"><text id="t12.label" class="rv-text" data-raw="Sylhet haors" data-width="" data-valign="top" font-size="2.692" text-anchor="middle" font-weight="bold" fill="#1d2b34"><tspan x="141.67" y="42.50">Sylhet haors</tspan></text></g><g id="t13" class="rv-el" data-type="text" data-box="141.67 44.31 0 0"><text id="t13.label" class="rv-text" data-raw="seasonal floodplain" data-width="" data-valign="top" font-size="1.983" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="141.67" y="45.90">seasonal floodplain</tspan></text></g><g id="t14" class="rv-el" data-type="text" data-box="141.67 48.62 0 0"><text id="t14.label" class="rv-text" data-raw="81" data-width="" data-valign="top" font-size="6.516" text-anchor="middle" font-weight="bold" fill="#4e6b76"><tspan x="141.67" y="53.83">81</tspan></text></g><g id="t15" class="rv-el" data-type="text" data-box="141.67 55.48 0 0"><text id="t15.label" class="rv-text" data-raw="fish species" data-width="" data-valign="top" font-size="1.842" text-anchor="middle" font-weight="normal" fill="#5f7681"><tspan x="141.67" y="56.95">fish species</tspan></text></g>
+
+</svg>

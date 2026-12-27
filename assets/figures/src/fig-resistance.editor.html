@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure Editor</title>
+<style>
+  :root { --bg:#f4f5f7; --panel:#ffffff; --ink:#1d2330; --muted:#667085; --line:#d9dde3; --accent:#0072B2; --sel:#E69F00; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui, "Segoe UI", Arial, sans-serif; }
+  body { display:grid; grid-template-columns: 1fr 280px; grid-template-rows: auto 1fr; height:100vh; }
+  header { grid-column: 1 / 3; display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header .title { font-weight:600; margin-right:10px; }
+  button, select, input[type=number] { font:inherit; padding:5px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  .sep { width:1px; height:22px; background:var(--line); margin:0 4px; }
+  #stage { overflow:auto; position:relative; display:flex; align-items:flex-start; justify-content:center; padding:24px; }
+  #paper { background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.12); position:relative; }
+  #paper svg { display:block; }
+  aside { background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:12px; }
+  aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:14px 0 6px; }
+  aside h3:first-child { margin-top:0; }
+  .row { display:flex; gap:6px; align-items:center; margin:5px 0; flex-wrap:wrap; }
+  .row label { min-width:62px; color:var(--muted); }
+  #selid { font-family:Consolas, monospace; background:#f2f4f7; padding:3px 6px; border-radius:4px; word-break:break-all; }
+  #list { font-family:Consolas, monospace; font-size:12px; max-height:260px; overflow:auto; border:1px solid var(--line); border-radius:6px; }
+  #list div { padding:3px 6px; cursor:pointer; border-bottom:1px solid #f0f0f0; }
+  #list div:hover { background:#f5f8fc; } #list div.on { background:#fff4dc; }
+  #ph { color:#C0392B; font-size:12px; }
+  .hint { color:var(--muted); font-size:12px; }
+  #editbox { position:absolute; display:none; z-index:5; font:inherit; border:2px solid var(--sel); border-radius:4px; padding:4px; min-width:160px; background:#fff; }
+  .rv-selected { outline: 1.5px dashed var(--sel); outline-offset: 1px; }
+  #drop { position:fixed; inset:0; background:rgba(0,114,178,.12); border:3px dashed var(--accent); display:none; align-items:center; justify-content:center; font-size:20px; z-index:10; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows:auto 1fr auto; } aside { border-left:0; border-top:1px solid var(--line); max-height:40vh; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="title" id="docname">Figure Editor</span>
+  <button id="open">Open SVG…</button>
+  <span class="sep"></span>
+  <button id="undo" title="Ctrl+Z">Undo</button>
+  <button id="redo" title="Ctrl+Y">Redo</button>
+  <span class="sep"></span>
+  <button id="addtext">Add text</button>
+  <button id="del" title="Delete key">Hide selected</button>
+  <label class="hint"><input type="checkbox" id="snap" checked> snap 0.5 mm</label>
+  <span class="sep"></span>
+  <button id="zout">−</button><span id="zlabel" class="hint">100%</span><button id="zin">+</button><button id="zfit">Fit</button>
+  <span class="sep"></span>
+  <button class="primary" id="save">Save SVG</button>
+  <select id="dpi"><option>300</option><option selected>600</option><option>1200</option></select>
+  <button id="png">PNG</button>
+  <button id="copyedits" title="Copy edits as JSON to paste back to Claude">Copy edits</button>
+  <input type="file" id="file" accept=".svg,image/svg+xml" hidden>
+</header>
+<div id="stage"><div id="paper"></div><textarea id="editbox" rows="3"></textarea></div>
+<aside>
+  <h3>Selection</h3>
+  <div class="row"><span id="selid">nothing selected</span></div>
+  <div class="row"><label>Colour</label><input type="color" id="c_main" value="#56B4E9"><span class="hint">main</span>
+    <input type="color" id="c_acc" value="#E69F00"><span class="hint">accent</span></div>
+  <div class="row"><label>Text size</label><button id="fminus">A−</button><button id="fplus">A+</button><span id="fsize" class="hint"></span></div>
+  <div class="row"><label>Nudge</label><button data-n="-1,0">←</button><button data-n="1,0">→</button><button data-n="0,-1">↑</button><button data-n="0,1">↓</button></div>
+  <div class="row"><button id="resetsel">Reset this element</button></div>
+  <p class="hint">Click an element to select it; click a label to select just the label (Shift+click for its parent). Drag to move. Double-click text to retype it. Arrow keys nudge (Shift = 2 mm). Arrows follow the elements they connect.</p>
+  <h3>Placeholders to fill</h3>
+  <div id="ph">none</div>
+  <h3>Elements</h3>
+  <div id="list"></div>
+  <h3>Round-trip</h3>
+  <p class="hint">“Save SVG” stores your edits inside the file. Give that SVG back to Claude: re-rendering with <code>--keep-edits</code> keeps your manual changes while Claude changes the content.</p>
+</aside>
+<div id="drop">Drop an SVG to edit</div>
+<script>
+const PAYLOAD = {"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"170.0mm\" height=\"125.0mm\" viewBox=\"0 0 170.0 125.0\" font-family=\"Arial, Helvetica, sans-serif\">\n<metadata id=\"rv-data\"><![CDATA[{\"spec\": {\"canvas\": {\"width_mm\": 170, \"height_mm\": 125.0, \"font_pt\": 6.8, \"font\": \"Arial, Helvetica, sans-serif\", \"background\": \"#FFFFFF\", \"stroke_mm\": 0.2}, \"provenance\": \"Resistance percentages supplied by the researcher from their own thesis AST results on 40 invA-confirmed Salmonella isolates. Counts are those percentages x 40; each is an exact whole number, consistent with 40 as the denominator. Counts sum to 96 across 40 isolates because an isolate may be resistant to several agents. Abbreviations and the classes of AMP, AMC, CTX, CAZ and TE follow the CLSI M100 glossary; the classes of SXT, CIP, C and IPM are standard class names not read from CLSI directly and should be checked against the thesis methods. The susceptibility method and breakpoint standard were not supplied and are marked [? ].\", \"show_credits\": false, \"elements\": [{\"type\": \"box\", \"id\": \"g0\", \"x\": 45.9, \"y\": 29.5, \"w\": 0.2, \"h\": 80.0, \"fill\": \"#5f7681\", \"stroke\": \"#5f7681\"}, {\"type\": \"text\", \"id\": \"gt0\", \"x\": 46.0, \"y\": 28.0, \"text\": \"0\", \"font_pt\": 6.0, \"anchor\": \"middle\", \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"g15\", \"x\": 63.4, \"y\": 29.5, \"w\": 0.2, \"h\": 80.0, \"fill\": \"#dde5e8\", \"stroke\": \"#dde5e8\"}, {\"type\": \"text\", \"id\": \"gt15\", \"x\": 63.5, \"y\": 28.0, \"text\": \"15\", \"font_pt\": 6.0, \"anchor\": \"middle\", \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"g30\", \"x\": 80.9, \"y\": 29.5, \"w\": 0.2, \"h\": 80.0, \"fill\": \"#dde5e8\", \"stroke\": \"#dde5e8\"}, {\"type\": \"text\", \"id\": \"gt30\", \"x\": 81.0, \"y\": 28.0, \"text\": \"30\", \"font_pt\": 6.0, \"anchor\": \"middle\", \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"g45\", \"x\": 98.4, \"y\": 29.5, \"w\": 0.2, \"h\": 80.0, \"fill\": \"#dde5e8\", \"stroke\": \"#dde5e8\"}, {\"type\": \"text\", \"id\": \"gt45\", \"x\": 98.5, \"y\": 28.0, \"text\": \"45\", \"font_pt\": 6.0, \"anchor\": \"middle\", \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"g60\", \"x\": 115.9, \"y\": 29.5, \"w\": 0.2, \"h\": 80.0, \"fill\": \"#dde5e8\", \"stroke\": \"#dde5e8\"}, {\"type\": \"text\", \"id\": \"gt60\", \"x\": 116.0, \"y\": 28.0, \"text\": \"60\", \"font_pt\": 6.0, \"anchor\": \"middle\", \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_amp\", \"x\": 46.0, \"y\": 31.0, \"w\": 70.0, \"h\": 5.0, \"fill\": \"#2f6470\", \"stroke\": \"#2f6470\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_amp\", \"x\": 4.0, \"y\": 34.4, \"text\": \"AMP\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_amp\", \"x\": 14.0, \"y\": 34.4, \"text\": \"Ampicillin\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_amp\", \"x\": 119.0, \"y\": 34.4, \"text\": \"60 % (24 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_amp\", \"x\": 142.0, \"y\": 34.4, \"text\": \"\u03b2-lactam (penicillin)\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_te\", \"x\": 46.0, \"y\": 40.0, \"w\": 58.333333333333336, \"h\": 5.0, \"fill\": \"#6d9a5c\", \"stroke\": \"#6d9a5c\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_te\", \"x\": 4.0, \"y\": 43.4, \"text\": \"TE\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_te\", \"x\": 14.0, \"y\": 43.4, \"text\": \"Tetracycline\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_te\", \"x\": 119.0, \"y\": 43.4, \"text\": \"50 % (20 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_te\", \"x\": 142.0, \"y\": 43.4, \"text\": \"Tetracycline\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_sxt\", \"x\": 46.0, \"y\": 49.0, \"w\": 43.75, \"h\": 5.0, \"fill\": \"#b8873b\", \"stroke\": \"#b8873b\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_sxt\", \"x\": 4.0, \"y\": 52.4, \"text\": \"SXT\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_sxt\", \"x\": 14.0, \"y\": 52.4, \"text\": \"Trimethoprim\u2013sulfamethoxazole\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_sxt\", \"x\": 119.0, \"y\": 52.4, \"text\": \"37.5 % (15 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_sxt\", \"x\": 142.0, \"y\": 52.4, \"text\": \"Folate antagonist\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_ctx\", \"x\": 46.0, \"y\": 58.0, \"w\": 29.166666666666668, \"h\": 5.0, \"fill\": \"#2f6470\", \"stroke\": \"#2f6470\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_ctx\", \"x\": 4.0, \"y\": 61.4, \"text\": \"CTX\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_ctx\", \"x\": 14.0, \"y\": 61.4, \"text\": \"Cefotaxime\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_ctx\", \"x\": 119.0, \"y\": 61.4, \"text\": \"25 % (10 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_ctx\", \"x\": 142.0, \"y\": 61.4, \"text\": \"\u03b2-lactam (cephem)\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_cip\", \"x\": 46.0, \"y\": 67.0, \"w\": 23.333333333333336, \"h\": 5.0, \"fill\": \"#7a6a92\", \"stroke\": \"#7a6a92\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_cip\", \"x\": 4.0, \"y\": 70.4, \"text\": \"CIP\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_cip\", \"x\": 14.0, \"y\": 70.4, \"text\": \"Ciprofloxacin\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_cip\", \"x\": 119.0, \"y\": 70.4, \"text\": \"20 % (8 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_cip\", \"x\": 142.0, \"y\": 70.4, \"text\": \"Fluoroquinolone\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_amc\", \"x\": 46.0, \"y\": 76.0, \"w\": 20.416666666666668, \"h\": 5.0, \"fill\": \"#2f6470\", \"stroke\": \"#2f6470\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_amc\", \"x\": 4.0, \"y\": 79.4, \"text\": \"AMC\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_amc\", \"x\": 14.0, \"y\": 79.4, \"text\": \"Amoxicillin\u2013clavulanate\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_amc\", \"x\": 119.0, \"y\": 79.4, \"text\": \"17.5 % (7 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_amc\", \"x\": 142.0, \"y\": 79.4, \"text\": \"\u03b2-lactam + inhibitor\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_chl\", \"x\": 46.0, \"y\": 85.0, \"w\": 17.5, \"h\": 5.0, \"fill\": \"#8a8f97\", \"stroke\": \"#8a8f97\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_chl\", \"x\": 4.0, \"y\": 88.4, \"text\": \"C\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_chl\", \"x\": 14.0, \"y\": 88.4, \"text\": \"Chloramphenicol\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_chl\", \"x\": 119.0, \"y\": 88.4, \"text\": \"15 % (6 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_chl\", \"x\": 142.0, \"y\": 88.4, \"text\": \"Phenicol\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_caz\", \"x\": 46.0, \"y\": 94.0, \"w\": 14.583333333333334, \"h\": 5.0, \"fill\": \"#2f6470\", \"stroke\": \"#2f6470\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_caz\", \"x\": 4.0, \"y\": 97.4, \"text\": \"CAZ\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_caz\", \"x\": 14.0, \"y\": 97.4, \"text\": \"Ceftazidime\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_caz\", \"x\": 119.0, \"y\": 97.4, \"text\": \"12.5 % (5 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_caz\", \"x\": 142.0, \"y\": 97.4, \"text\": \"\u03b2-lactam (cephem)\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"box\", \"id\": \"bar_ipm\", \"x\": 46.0, \"y\": 103.0, \"w\": 2.916666666666667, \"h\": 5.0, \"fill\": \"#2f6470\", \"stroke\": \"#2f6470\", \"radius\": 0.5}, {\"type\": \"text\", \"id\": \"ab_ipm\", \"x\": 4.0, \"y\": 106.4, \"text\": \"IPM\", \"font_pt\": 7.5, \"weight\": \"bold\", \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"nm_ipm\", \"x\": 14.0, \"y\": 106.4, \"text\": \"Imipenem\", \"font_pt\": 6.8, \"color\": \"#1d2b34\", \"w\": 30.0}, {\"type\": \"text\", \"id\": \"vl_ipm\", \"x\": 119.0, \"y\": 106.4, \"text\": \"2.5 % (1 of 40)\", \"font_pt\": 6.5, \"color\": \"#1d2b34\"}, {\"type\": \"text\", \"id\": \"cl_ipm\", \"x\": 142.0, \"y\": 106.4, \"text\": \"\u03b2-lactam (carbapenem)\", \"font_pt\": 6.0, \"color\": \"#5f7681\"}, {\"type\": \"text\", \"id\": \"title_a\", \"x\": 4, \"y\": 7.5, \"font_pt\": 9.0, \"weight\": \"bold\", \"color\": \"#1d2b34\", \"text\": \"Resistance in 40 confirmed\"}, {\"type\": \"text\", \"id\": \"title_b\", \"x\": 47.2, \"y\": 7.5, \"font_pt\": 9.0, \"weight\": \"bold\", \"italic\": true, \"color\": \"#1d2b34\", \"text\": \"Salmonella\"}, {\"type\": \"text\", \"id\": \"title_c\", \"x\": 65.4, \"y\": 7.5, \"font_pt\": 9.0, \"weight\": \"bold\", \"color\": \"#1d2b34\", \"text\": \"isolates from a wet-market fish chain\"}, {\"type\": \"text\", \"id\": \"sub_a\", \"x\": 4, \"y\": 12.4, \"font_pt\": 6.5, \"italic\": true, \"color\": \"#5f7681\", \"text\": \"invA\"}, {\"type\": \"text\", \"id\": \"sub_b\", \"x\": 9.0, \"y\": 12.4, \"font_pt\": 6.5, \"color\": \"#5f7681\", \"text\": \"PCR confirmed all 40 isolates.\"}, {\"type\": \"text\", \"id\": \"sub_c\", \"x\": 4, \"y\": 16.6, \"font_pt\": 6.5, \"color\": \"#5f7681\", \"w\": 160, \"text\": \"Each bar is the percentage of those 40 resistant to that agent, with the count beside it. Ordered by resistance and coloured by class. An isolate may be resistant to several agents, so the counts do not sum to 40.\"}, {\"type\": \"text\", \"id\": \"method\", \"x\": 4, \"y\": 24.6, \"font_pt\": 6.5, \"color\": \"#b8873b\", \"w\": 160, \"text\": \"[? susceptibility method (disc diffusion or MIC), the breakpoint standard and edition used, and whether intermediate isolates are counted as resistant]\"}, {\"type\": \"text\", \"id\": \"axlab\", \"x\": 86.83333333333334, \"y\": 114.0, \"font_pt\": 6.5, \"color\": \"#1d2b34\", \"anchor\": \"middle\", \"text\": \"Isolates resistant (% of 40)\"}, {\"type\": \"text\", \"id\": \"foot\", \"x\": 4, \"y\": 119.5, \"font_pt\": 6.0, \"color\": \"#5f7681\", \"w\": 162, \"text\": \"AMP ampicillin \u00b7 TE tetracycline \u00b7 SXT trimethoprim\u2013sulfamethoxazole \u00b7 CTX cefotaxime \u00b7 CIP ciprofloxacin \u00b7 AMC amoxicillin\u2013clavulanate \u00b7 C chloramphenicol \u00b7 CAZ ceftazidime \u00b7 IPM imipenem.\"}]}, \"overrides\": {}, \"credits\": [], \"generator\": \"scientific-illustration/render_figure.py\"}]]><\/metadata>\n<rect id=\"rv-bg\" x=\"0\" y=\"0\" width=\"170.0\" height=\"125.0\" fill=\"#FFFFFF\"/>\n<g id=\"g0\" class=\"rv-el\" data-type=\"box\" data-box=\"45.9 29.5 0.2 80.0\"><rect class=\"rv-fill\" x=\"45.90\" y=\"29.50\" width=\"0.20\" height=\"80.00\" rx=\"1.50\" fill=\"#5f7681\" stroke=\"#5f7681\" stroke-width=\"0.20\"/><\/g><g id=\"gt0\" class=\"rv-el\" data-type=\"text\" data-box=\"46.0 28.0 0 0\"><text id=\"gt0.label\" class=\"rv-text\" data-raw=\"0\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"46.00\" y=\"29.69\">0<\/tspan><\/text><\/g><g id=\"g15\" class=\"rv-el\" data-type=\"box\" data-box=\"63.4 29.5 0.2 80.0\"><rect class=\"rv-fill\" x=\"63.40\" y=\"29.50\" width=\"0.20\" height=\"80.00\" rx=\"1.50\" fill=\"#dde5e8\" stroke=\"#dde5e8\" stroke-width=\"0.20\"/><\/g><g id=\"gt15\" class=\"rv-el\" data-type=\"text\" data-box=\"63.5 28.0 0 0\"><text id=\"gt15.label\" class=\"rv-text\" data-raw=\"15\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"63.50\" y=\"29.69\">15<\/tspan><\/text><\/g><g id=\"g30\" class=\"rv-el\" data-type=\"box\" data-box=\"80.9 29.5 0.2 80.0\"><rect class=\"rv-fill\" x=\"80.90\" y=\"29.50\" width=\"0.20\" height=\"80.00\" rx=\"1.50\" fill=\"#dde5e8\" stroke=\"#dde5e8\" stroke-width=\"0.20\"/><\/g><g id=\"gt30\" class=\"rv-el\" data-type=\"text\" data-box=\"81.0 28.0 0 0\"><text id=\"gt30.label\" class=\"rv-text\" data-raw=\"30\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"81.00\" y=\"29.69\">30<\/tspan><\/text><\/g><g id=\"g45\" class=\"rv-el\" data-type=\"box\" data-box=\"98.4 29.5 0.2 80.0\"><rect class=\"rv-fill\" x=\"98.40\" y=\"29.50\" width=\"0.20\" height=\"80.00\" rx=\"1.50\" fill=\"#dde5e8\" stroke=\"#dde5e8\" stroke-width=\"0.20\"/><\/g><g id=\"gt45\" class=\"rv-el\" data-type=\"text\" data-box=\"98.5 28.0 0 0\"><text id=\"gt45.label\" class=\"rv-text\" data-raw=\"45\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"98.50\" y=\"29.69\">45<\/tspan><\/text><\/g><g id=\"g60\" class=\"rv-el\" data-type=\"box\" data-box=\"115.9 29.5 0.2 80.0\"><rect class=\"rv-fill\" x=\"115.90\" y=\"29.50\" width=\"0.20\" height=\"80.00\" rx=\"1.50\" fill=\"#dde5e8\" stroke=\"#dde5e8\" stroke-width=\"0.20\"/><\/g><g id=\"gt60\" class=\"rv-el\" data-type=\"text\" data-box=\"116.0 28.0 0 0\"><text id=\"gt60.label\" class=\"rv-text\" data-raw=\"60\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"116.00\" y=\"29.69\">60<\/tspan><\/text><\/g><g id=\"bar_amp\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 31.0 70.0 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"31.00\" width=\"70.00\" height=\"5.00\" rx=\"0.50\" fill=\"#2f6470\" stroke=\"#2f6470\" stroke-width=\"0.20\"/><\/g><g id=\"ab_amp\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 34.4 0 0\"><text id=\"ab_amp.label\" class=\"rv-text\" data-raw=\"AMP\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"36.52\">AMP<\/tspan><\/text><\/g><g id=\"nm_amp\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 34.4 0 0\"><text id=\"nm_amp.label\" class=\"rv-text\" data-raw=\"Ampicillin\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"36.32\">Ampicillin<\/tspan><\/text><\/g><g id=\"vl_amp\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 34.4 0 0\"><text id=\"vl_amp.label\" class=\"rv-text\" data-raw=\"60 % (24 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"36.23\">60 % (24 of 40)<\/tspan><\/text><\/g><g id=\"cl_amp\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 34.4 0 0\"><text id=\"cl_amp.label\" class=\"rv-text\" data-raw=\"\u03b2-lactam (penicillin)\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"36.09\">\u03b2-lactam (penicillin)<\/tspan><\/text><\/g><g id=\"bar_te\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 40.0 58.333333333333336 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"40.00\" width=\"58.33\" height=\"5.00\" rx=\"0.50\" fill=\"#6d9a5c\" stroke=\"#6d9a5c\" stroke-width=\"0.20\"/><\/g><g id=\"ab_te\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 43.4 0 0\"><text id=\"ab_te.label\" class=\"rv-text\" data-raw=\"TE\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"45.52\">TE<\/tspan><\/text><\/g><g id=\"nm_te\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 43.4 0 0\"><text id=\"nm_te.label\" class=\"rv-text\" data-raw=\"Tetracycline\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"45.32\">Tetracycline<\/tspan><\/text><\/g><g id=\"vl_te\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 43.4 0 0\"><text id=\"vl_te.label\" class=\"rv-text\" data-raw=\"50 % (20 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"45.23\">50 % (20 of 40)<\/tspan><\/text><\/g><g id=\"cl_te\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 43.4 0 0\"><text id=\"cl_te.label\" class=\"rv-text\" data-raw=\"Tetracycline\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"45.09\">Tetracycline<\/tspan><\/text><\/g><g id=\"bar_sxt\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 49.0 43.75 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"49.00\" width=\"43.75\" height=\"5.00\" rx=\"0.50\" fill=\"#b8873b\" stroke=\"#b8873b\" stroke-width=\"0.20\"/><\/g><g id=\"ab_sxt\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 52.4 0 0\"><text id=\"ab_sxt.label\" class=\"rv-text\" data-raw=\"SXT\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"54.52\">SXT<\/tspan><\/text><\/g><g id=\"nm_sxt\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 52.4 0 0\"><text id=\"nm_sxt.label\" class=\"rv-text\" data-raw=\"Trimethoprim\u2013sulfamethoxazole\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"54.32\">Trimethoprim\u2013sulfamethoxazole<\/tspan><\/text><\/g><g id=\"vl_sxt\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 52.4 0 0\"><text id=\"vl_sxt.label\" class=\"rv-text\" data-raw=\"37.5 % (15 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"54.23\">37.5 % (15 of 40)<\/tspan><\/text><\/g><g id=\"cl_sxt\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 52.4 0 0\"><text id=\"cl_sxt.label\" class=\"rv-text\" data-raw=\"Folate antagonist\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"54.09\">Folate antagonist<\/tspan><\/text><\/g><g id=\"bar_ctx\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 58.0 29.166666666666668 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"58.00\" width=\"29.17\" height=\"5.00\" rx=\"0.50\" fill=\"#2f6470\" stroke=\"#2f6470\" stroke-width=\"0.20\"/><\/g><g id=\"ab_ctx\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 61.4 0 0\"><text id=\"ab_ctx.label\" class=\"rv-text\" data-raw=\"CTX\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"63.52\">CTX<\/tspan><\/text><\/g><g id=\"nm_ctx\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 61.4 0 0\"><text id=\"nm_ctx.label\" class=\"rv-text\" data-raw=\"Cefotaxime\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"63.32\">Cefotaxime<\/tspan><\/text><\/g><g id=\"vl_ctx\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 61.4 0 0\"><text id=\"vl_ctx.label\" class=\"rv-text\" data-raw=\"25 % (10 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"63.23\">25 % (10 of 40)<\/tspan><\/text><\/g><g id=\"cl_ctx\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 61.4 0 0\"><text id=\"cl_ctx.label\" class=\"rv-text\" data-raw=\"\u03b2-lactam (cephem)\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"63.09\">\u03b2-lactam (cephem)<\/tspan><\/text><\/g><g id=\"bar_cip\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 67.0 23.333333333333336 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"67.00\" width=\"23.33\" height=\"5.00\" rx=\"0.50\" fill=\"#7a6a92\" stroke=\"#7a6a92\" stroke-width=\"0.20\"/><\/g><g id=\"ab_cip\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 70.4 0 0\"><text id=\"ab_cip.label\" class=\"rv-text\" data-raw=\"CIP\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"72.52\">CIP<\/tspan><\/text><\/g><g id=\"nm_cip\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 70.4 0 0\"><text id=\"nm_cip.label\" class=\"rv-text\" data-raw=\"Ciprofloxacin\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"72.32\">Ciprofloxacin<\/tspan><\/text><\/g><g id=\"vl_cip\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 70.4 0 0\"><text id=\"vl_cip.label\" class=\"rv-text\" data-raw=\"20 % (8 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"72.23\">20 % (8 of 40)<\/tspan><\/text><\/g><g id=\"cl_cip\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 70.4 0 0\"><text id=\"cl_cip.label\" class=\"rv-text\" data-raw=\"Fluoroquinolone\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"72.09\">Fluoroquinolone<\/tspan><\/text><\/g><g id=\"bar_amc\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 76.0 20.416666666666668 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"76.00\" width=\"20.42\" height=\"5.00\" rx=\"0.50\" fill=\"#2f6470\" stroke=\"#2f6470\" stroke-width=\"0.20\"/><\/g><g id=\"ab_amc\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 79.4 0 0\"><text id=\"ab_amc.label\" class=\"rv-text\" data-raw=\"AMC\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"81.52\">AMC<\/tspan><\/text><\/g><g id=\"nm_amc\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 79.4 0 0\"><text id=\"nm_amc.label\" class=\"rv-text\" data-raw=\"Amoxicillin\u2013clavulanate\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"81.32\">Amoxicillin\u2013clavulanate<\/tspan><\/text><\/g><g id=\"vl_amc\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 79.4 0 0\"><text id=\"vl_amc.label\" class=\"rv-text\" data-raw=\"17.5 % (7 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"81.23\">17.5 % (7 of 40)<\/tspan><\/text><\/g><g id=\"cl_amc\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 79.4 0 0\"><text id=\"cl_amc.label\" class=\"rv-text\" data-raw=\"\u03b2-lactam + inhibitor\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"81.09\">\u03b2-lactam + inhibitor<\/tspan><\/text><\/g><g id=\"bar_chl\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 85.0 17.5 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"85.00\" width=\"17.50\" height=\"5.00\" rx=\"0.50\" fill=\"#8a8f97\" stroke=\"#8a8f97\" stroke-width=\"0.20\"/><\/g><g id=\"ab_chl\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 88.4 0 0\"><text id=\"ab_chl.label\" class=\"rv-text\" data-raw=\"C\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"90.52\">C<\/tspan><\/text><\/g><g id=\"nm_chl\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 88.4 0 0\"><text id=\"nm_chl.label\" class=\"rv-text\" data-raw=\"Chloramphenicol\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"90.32\">Chloramphenicol<\/tspan><\/text><\/g><g id=\"vl_chl\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 88.4 0 0\"><text id=\"vl_chl.label\" class=\"rv-text\" data-raw=\"15 % (6 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"90.23\">15 % (6 of 40)<\/tspan><\/text><\/g><g id=\"cl_chl\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 88.4 0 0\"><text id=\"cl_chl.label\" class=\"rv-text\" data-raw=\"Phenicol\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"90.09\">Phenicol<\/tspan><\/text><\/g><g id=\"bar_caz\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 94.0 14.583333333333334 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"94.00\" width=\"14.58\" height=\"5.00\" rx=\"0.50\" fill=\"#2f6470\" stroke=\"#2f6470\" stroke-width=\"0.20\"/><\/g><g id=\"ab_caz\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 97.4 0 0\"><text id=\"ab_caz.label\" class=\"rv-text\" data-raw=\"CAZ\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"99.52\">CAZ<\/tspan><\/text><\/g><g id=\"nm_caz\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 97.4 0 0\"><text id=\"nm_caz.label\" class=\"rv-text\" data-raw=\"Ceftazidime\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"99.32\">Ceftazidime<\/tspan><\/text><\/g><g id=\"vl_caz\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 97.4 0 0\"><text id=\"vl_caz.label\" class=\"rv-text\" data-raw=\"12.5 % (5 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"99.23\">12.5 % (5 of 40)<\/tspan><\/text><\/g><g id=\"cl_caz\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 97.4 0 0\"><text id=\"cl_caz.label\" class=\"rv-text\" data-raw=\"\u03b2-lactam (cephem)\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"99.09\">\u03b2-lactam (cephem)<\/tspan><\/text><\/g><g id=\"bar_ipm\" class=\"rv-el\" data-type=\"box\" data-box=\"46.0 103.0 2.916666666666667 5.0\"><rect class=\"rv-fill\" x=\"46.00\" y=\"103.00\" width=\"2.92\" height=\"5.00\" rx=\"0.50\" fill=\"#2f6470\" stroke=\"#2f6470\" stroke-width=\"0.20\"/><\/g><g id=\"ab_ipm\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 106.4 0 0\"><text id=\"ab_ipm.label\" class=\"rv-text\" data-raw=\"IPM\" data-width=\"\" data-valign=\"top\" font-size=\"2.646\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"108.52\">IPM<\/tspan><\/text><\/g><g id=\"nm_ipm\" class=\"rv-el\" data-type=\"text\" data-box=\"14.0 106.4 0 0\"><text id=\"nm_ipm.label\" class=\"rv-text\" data-raw=\"Imipenem\" data-width=\"30.0\" data-valign=\"top\" font-size=\"2.399\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"14.00\" y=\"108.32\">Imipenem<\/tspan><\/text><\/g><g id=\"vl_ipm\" class=\"rv-el\" data-type=\"text\" data-box=\"119.0 106.4 0 0\"><text id=\"vl_ipm.label\" class=\"rv-text\" data-raw=\"2.5 % (1 of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"119.00\" y=\"108.23\">2.5 % (1 of 40)<\/tspan><\/text><\/g><g id=\"cl_ipm\" class=\"rv-el\" data-type=\"text\" data-box=\"142.0 106.4 0 0\"><text id=\"cl_ipm.label\" class=\"rv-text\" data-raw=\"\u03b2-lactam (carbapenem)\" data-width=\"\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"142.00\" y=\"108.09\">\u03b2-lactam (carbapenem)<\/tspan><\/text><\/g><g id=\"title_a\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 7.5 0 0\"><text id=\"title_a.label\" class=\"rv-text\" data-raw=\"Resistance in 40 confirmed\" data-width=\"\" data-valign=\"top\" font-size=\"3.175\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"4.00\" y=\"10.04\">Resistance in 40 confirmed<\/tspan><\/text><\/g><g id=\"title_b\" class=\"rv-el\" data-type=\"text\" data-box=\"47.2 7.5 0 0\"><text id=\"title_b.label\" class=\"rv-text\" data-raw=\"Salmonella\" data-width=\"\" data-valign=\"top\" font-size=\"3.175\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\" font-style=\"italic\"><tspan x=\"47.20\" y=\"10.04\">Salmonella<\/tspan><\/text><\/g><g id=\"title_c\" class=\"rv-el\" data-type=\"text\" data-box=\"65.4 7.5 0 0\"><text id=\"title_c.label\" class=\"rv-text\" data-raw=\"isolates from a wet-market fish chain\" data-width=\"\" data-valign=\"top\" font-size=\"3.175\" text-anchor=\"start\" font-weight=\"bold\" fill=\"#1d2b34\"><tspan x=\"65.40\" y=\"10.04\">isolates from a wet-market fish chain<\/tspan><\/text><\/g><g id=\"sub_a\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 12.4 0 0\"><text id=\"sub_a.label\" class=\"rv-text\" data-raw=\"invA\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\" font-style=\"italic\"><tspan x=\"4.00\" y=\"14.23\">invA<\/tspan><\/text><\/g><g id=\"sub_b\" class=\"rv-el\" data-type=\"text\" data-box=\"9.0 12.4 0 0\"><text id=\"sub_b.label\" class=\"rv-text\" data-raw=\"PCR confirmed all 40 isolates.\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"9.00\" y=\"14.23\">PCR confirmed all 40 isolates.<\/tspan><\/text><\/g><g id=\"sub_c\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 16.6 0 0\"><text id=\"sub_c.label\" class=\"rv-text\" data-raw=\"Each bar is the percentage of those 40 resistant to that agent, with the count beside it. Ordered by resistance and coloured by class. An isolate may be resistant to several agents, so the counts do not sum to 40.\" data-width=\"160\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"4.00\" y=\"18.43\">Each bar is the percentage of those 40 resistant to that agent, with the count beside it. Ordered by resistance and coloured<\/tspan><tspan x=\"4.00\" y=\"21.14\">by class. An isolate may be resistant to several agents, so the counts do not sum to 40.<\/tspan><\/text><\/g><g id=\"method\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 24.6 0 0\"><text id=\"method.label\" class=\"rv-text\" data-raw=\"[? susceptibility method (disc diffusion or MIC), the breakpoint standard and edition used, and whether intermediate isolates are counted as resistant]\" data-width=\"160\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#b8873b\"><tspan x=\"4.00\" y=\"26.43\"><tspan fill=\"#C0392B\" font-weight=\"bold\">[?\u00a0susceptibility\u00a0method\u00a0(disc\u00a0diffusion\u00a0or\u00a0MIC),\u00a0the\u00a0breakpoint\u00a0standard\u00a0and\u00a0edition\u00a0used,\u00a0and\u00a0whether\u00a0intermediate\u00a0isolates\u00a0are\u00a0counted\u00a0as\u00a0resistant]<\/tspan><\/tspan><\/text><\/g><g id=\"axlab\" class=\"rv-el\" data-type=\"text\" data-box=\"86.83333333333334 114.0 0 0\"><text id=\"axlab.label\" class=\"rv-text\" data-raw=\"Isolates resistant (% of 40)\" data-width=\"\" data-valign=\"top\" font-size=\"2.293\" text-anchor=\"middle\" font-weight=\"normal\" fill=\"#1d2b34\"><tspan x=\"86.83\" y=\"115.83\">Isolates resistant (% of 40)<\/tspan><\/text><\/g><g id=\"foot\" class=\"rv-el\" data-type=\"text\" data-box=\"4.0 119.5 0 0\"><text id=\"foot.label\" class=\"rv-text\" data-raw=\"AMP ampicillin \u00b7 TE tetracycline \u00b7 SXT trimethoprim\u2013sulfamethoxazole \u00b7 CTX cefotaxime \u00b7 CIP ciprofloxacin \u00b7 AMC amoxicillin\u2013clavulanate \u00b7 C chloramphenicol \u00b7 CAZ ceftazidime \u00b7 IPM imipenem.\" data-width=\"162\" data-valign=\"top\" font-size=\"2.117\" text-anchor=\"start\" font-weight=\"normal\" fill=\"#5f7681\"><tspan x=\"4.00\" y=\"121.19\">AMP ampicillin \u00b7 TE tetracycline \u00b7 SXT trimethoprim\u2013sulfamethoxazole \u00b7 CTX cefotaxime \u00b7 CIP ciprofloxacin \u00b7 AMC amoxicillin\u2013clavulanate \u00b7 C<\/tspan><tspan x=\"4.00\" y=\"123.69\">chloramphenicol \u00b7 CAZ ceftazidime \u00b7 IPM imipenem.<\/tspan><\/text><\/g>\n\n<\/svg>\n", "name": "amr"};
+const PT = 0.3528;
+const $ = s => document.querySelector(s);
+let svg = null, meta = {spec:null, overrides:{}, credits:[]}, sel = null, zoom = 1, docName = "figure";
+const undoStack = [], redoStack = [];
+
+// ---------- load ----------
+function load(text, name) {
+  $('#paper').innerHTML = text;
+  svg = $('#paper svg');
+  if (!svg) { alert('Not an SVG'); return; }
+  docName = name || 'figure';
+  $('#docname').textContent = docName + '.svg';
+  const m = svg.querySelector('metadata#rv-data');
+  meta = {spec:null, overrides:{}, credits:[]};
+  if (m) { try { meta = JSON.parse(m.textContent); meta.overrides = meta.overrides || {}; } catch(e) { console.warn(e); } }
+  // plain SVGs (not made by render_figure.py): make top-level shapes selectable
+  if (!svg.querySelector('.rv-el')) {
+    let i = 0;
+    for (const ch of [...svg.children]) {
+      if (['defs','metadata','style','title','desc'].includes(ch.tagName)) continue;
+      ch.classList.add('rv-el'); if (!ch.id) ch.id = 'el' + (i++);
+    }
+  }
+  undoStack.length = 0; redoStack.length = 0;
+  updateArrows();
+  fit(); refreshList(); refreshPlaceholders(); select(null);
+}
+
+// ---------- geometry helpers (mirror render_figure.py) ----------
+function svgPoint(evt) {
+  const p = svg.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function getT(el) {
+  const t = el.getAttribute('transform') || '';
+  const m = t.match(/translate\(\s*([-\d.e]+)[ ,]+([-\d.e]+)\s*\)/);
+  return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+}
+function setT(el, dx, dy) {
+  const t = (el.getAttribute('transform') || '').replace(/translate\([^)]*\)\s*/, '').trim();
+  el.setAttribute('transform', `translate(${dx.toFixed(2)},${dy.toFixed(2)}) ${t}`.trim());
+}
+function boxOf(id) {
+  if (id.includes(',') && !document.getElementById(id)) { const [x,y] = id.split(',').map(Number); return [x,y,0,0]; }
+  const g = svg.getElementById ? svg.getElementById(id) : document.getElementById(id);
+  if (!g || !g.dataset.box) return null;
+  const [x,y,w,h] = g.dataset.box.split(' ').map(Number); const [dx,dy] = getT(g);
+  return [x+dx, y+dy, w, h];
+}
+function clip(cx, cy, bx, by, bw, bh, tx, ty, gap) {
+  const dx = tx-cx, dy = ty-cy; if (!dx && !dy) return [cx, cy];
+  const sx = dx ? (bw/2)/Math.abs(dx) : Infinity, sy = dy ? (bh/2)/Math.abs(dy) : Infinity, s = Math.min(sx, sy), L = Math.hypot(dx, dy);
+  return [cx+dx*s+dx/L*gap, cy+dy*s+dy/L*gap];
+}
+function arrowGeom(a, b, curve, route, gap) {
+  const [ax,ay,aw,ah] = a, [bx,by,bw,bh] = b, acx=ax+aw/2, acy=ay+ah/2, bcx=bx+bw/2, bcy=by+bh/2;
+  let d, tip, lab, ang;
+  if (route === 'elbow') {
+    const [sx,sy] = aw ? clip(acx,acy,ax,ay,aw,ah,bcx,acy,gap) : [acx,acy];
+    const [ex,ey] = bw ? clip(bcx,bcy,bx,by,bw,bh,bcx,acy,gap) : [bcx,bcy];
+    d = `M${sx},${sy} L${ex},${sy} L${ex},${ey}`;
+    ang = Math.abs(ey-sy) > 1e-6 ? Math.atan2(ey-sy, 0) : (ex > sx ? 0 : Math.PI);
+    lab = [(sx+ex)/2, sy]; tip = [ex, ey];
+  } else {
+    const [sx,sy] = aw ? clip(acx,acy,ax,ay,aw,ah,bcx,bcy,gap) : [acx,acy];
+    const [ex,ey] = bw ? clip(bcx,bcy,bx,by,bw,bh,acx,acy,gap) : [bcx,bcy];
+    const L = Math.hypot(ex-sx, ey-sy) || 1, nx = -(ey-sy)/L, ny = (ex-sx)/L;
+    if (curve) {
+      const qx = (sx+ex)/2+nx*curve*L, qy = (sy+ey)/2+ny*curve*L;
+      d = `M${sx},${sy} Q${qx},${qy} ${ex},${ey}`; ang = Math.atan2(ey-qy, ex-qx);
+      lab = [0.25*sx+0.5*qx+0.25*ex, 0.25*sy+0.5*qy+0.25*ey];
+    } else { d = `M${sx},${sy} L${ex},${ey}`; ang = Math.atan2(ey-sy, ex-sx); lab = [(sx+ex)/2, (sy+ey)/2]; }
+    tip = [ex, ey];
+  }
+  return {d, tip, lab, ang};
+}
+function headPath(tip, ang, s) {
+  const [x,y] = tip;
+  return `M${x},${y} L${x-s*Math.cos(ang-0.42)},${y-s*Math.sin(ang-0.42)} L${x-s*Math.cos(ang+0.42)},${y-s*Math.sin(ang+0.42)} Z`;
+}
+function updateArrows() {
+  for (const g of svg.querySelectorAll('.rv-arrow')) {
+    const a = boxOf(g.dataset.from), b = boxOf(g.dataset.to); if (!a || !b) continue;
+    const curve = parseFloat(g.dataset.curve||0), route = g.dataset.route, gap = parseFloat(g.dataset.gap||1), sw = parseFloat(g.dataset.sw||0.4);
+    const G = arrowGeom(a, b, curve, route, gap);
+    g.querySelector('.rv-line').setAttribute('d', G.d);
+    g.querySelector('.rv-head').setAttribute('d', headPath(G.tip, G.ang, sw*4.2));
+    const h2 = g.querySelector('.rv-head2');
+    if (h2) { const G2 = arrowGeom(b, a, -curve, route, gap); h2.setAttribute('d', headPath(G2.tip, G2.ang, sw*4.2)); }
+    const t = g.querySelector('text.rv-text');
+    if (t) {
+      const old = t.dataset.anchor ? t.dataset.anchor.split(',').map(Number) : null;
+      if (!old) { t.dataset.anchor = G.lab.join(','); continue; }  // first call (on load) records the renderer's anchor
+      const ddx = G.lab[0]-old[0], ddy = G.lab[1]-old[1];
+      for (const sp of t.querySelectorAll('tspan')) { sp.setAttribute('x', (+sp.getAttribute('x')+ddx).toFixed(2)); sp.setAttribute('y', (+sp.getAttribute('y')+ddy).toFixed(2)); }
+      t.dataset.anchor = G.lab.join(',');
+    }
+  }
+}
+
+// ---------- text ----------
+function wrapText(text, widthMM, sizeMM) {
+  const out = [];
+  for (let para of String(text).split('\n')) {
+    para = para.replace(/\[\?[^\]]*\]/g, m => m.replace(/ /g, ' '));
+    if (!widthMM) { out.push(para); continue; }
+    const maxc = Math.max(4, Math.floor(widthMM / (0.55*sizeMM))); let cur = '';
+    for (const w of para.split(' ')) { if (cur && cur.length+1+w.length > maxc) { out.push(cur); cur = w; } else cur = cur ? cur+' '+w : w; }
+    out.push(cur);
+  }
+  return out;
+}
+function setText(t, text) {
+  const spans = [...t.querySelectorAll('tspan')];
+  const x = spans.length ? +spans[0].getAttribute('x') : +(t.getAttribute('x')||0);
+  const size = +t.getAttribute('font-size'), lh = size*1.18, valign = t.dataset.valign || 'top';
+  const lines = wrapText(text, parseFloat(t.dataset.width) || null, size);
+  let y0;
+  if (spans.length) {
+    const fy = +spans[0].getAttribute('y'), n0 = spans.length;
+    // recover the anchor y used by the renderer, then lay out again
+    const anchorY = valign === 'middle' ? fy + (n0-1)*lh/2 - size*0.35 : valign === 'bottom' ? fy + (n0-1)*lh : fy - size*0.8;
+    y0 = valign === 'middle' ? anchorY - (lines.length-1)*lh/2 + size*0.35 : valign === 'bottom' ? anchorY - (lines.length-1)*lh : anchorY + size*0.8;
+  } else { y0 = +(t.getAttribute('y')||0); }
+  t.textContent = '';
+  lines.forEach((ln, i) => {
+    const sp = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+    sp.setAttribute('x', x.toFixed(2)); sp.setAttribute('y', (y0+i*lh).toFixed(2)); sp.textContent = ln;
+    if (/\[\?[^\]]*\]/.test(ln)) sp.setAttribute('fill', '#C0392B');
+    t.appendChild(sp);
+  });
+  t.dataset.raw = text;
+}
+
+// ---------- overrides ----------
+function ov(id) { return meta.overrides[id] || (meta.overrides[id] = {}); }
+function snapshot() { undoStack.push({html: svg.outerHTML, ov: JSON.stringify(meta.overrides), sel: sel && sel.id}); if (undoStack.length > 100) undoStack.shift(); redoStack.length = 0; }
+function restore(st) {
+  const name = docName, keepMeta = meta;
+  $('#paper').innerHTML = st.html; svg = $('#paper svg'); meta = keepMeta; meta.overrides = JSON.parse(st.ov);
+  applyZoom(); refreshList(); refreshPlaceholders(); select(st.sel ? document.getElementById(st.sel) : null);
+}
+$('#undo').onclick = () => { if (!undoStack.length) return; redoStack.push({html: svg.outerHTML, ov: JSON.stringify(meta.overrides), sel: sel && sel.id}); restore(undoStack.pop()); };
+$('#redo').onclick = () => { if (!redoStack.length) return; undoStack.push({html: svg.outerHTML, ov: JSON.stringify(meta.overrides), sel: sel && sel.id}); restore(redoStack.pop()); };
+
+// ---------- selection ----------
+function selectable(target, parentOnly) {
+  if (!parentOnly) { const t = target.closest('text.rv-text'); if (t && t.id) return t; }
+  return target.closest('.rv-el');
+}
+function select(el) {
+  svg && svg.querySelectorAll('.rv-selected').forEach(e => e.classList.remove('rv-selected'));
+  sel = el;
+  if (el) el.classList.add('rv-selected');
+  $('#selid').textContent = el ? el.id + (el.dataset.type ? '  (' + el.dataset.type + ')' : el.tagName === 'text' ? '  (text)' : '') : 'nothing selected';
+  $('#fsize').textContent = el && el.tagName === 'text' ? (+el.getAttribute('font-size')/PT).toFixed(1) + ' pt' : '';
+  document.querySelectorAll('#list div').forEach(d => d.classList.toggle('on', el && d.dataset.id === el.id));
+}
+function refreshList() {
+  const L = $('#list'); L.innerHTML = '';
+  for (const g of svg.querySelectorAll('.rv-el, text.rv-text')) {
+    if (!g.id) continue;
+    const d = document.createElement('div'); d.dataset.id = g.id;
+    d.textContent = (g.tagName === 'text' ? '  ↳ ' : '') + g.id + (g.style.display === 'none' ? '  (hidden)' : '');
+    d.onclick = () => select(g); L.appendChild(d);
+  }
+}
+function refreshPlaceholders() {
+  const found = [];
+  for (const t of svg.querySelectorAll('text')) { const m = (t.textContent||'').match(/\[\?[^\]]*\]/g); if (m && t.style.display !== 'none') found.push(`${t.id||'text'}: ${m.join(' ')}`); }
+  $('#ph').innerHTML = found.length ? found.map(s => `<div>${s.replace(/</g,'&lt;')}</div>`).join('') : '<span class="hint">none</span>';
+}
+
+// ---------- drag ----------
+let drag = null;
+$('#paper').addEventListener('pointerdown', e => {
+  if (!svg || e.button !== 0) return;
+  const el = selectable(e.target, e.shiftKey);
+  if (!el || el.classList.contains('rv-arrow')) { select(el || null); return; }
+  select(el); snapshot();
+  const p = svgPoint(e), [dx, dy] = getT(el);
+  drag = {el, x0: p.x, y0: p.y, dx0: dx, dy0: dy, moved: false};
+  $('#paper').setPointerCapture(e.pointerId);
+});
+$('#paper').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = svgPoint(e); let dx = drag.dx0 + p.x - drag.x0, dy = drag.dy0 + p.y - drag.y0;
+  if ($('#snap').checked) { dx = Math.round(dx*2)/2; dy = Math.round(dy*2)/2; }
+  setT(drag.el, dx, dy); drag.moved = true; updateArrows();
+});
+$('#paper').addEventListener('pointerup', e => {
+  if (!drag) return;
+  if (drag.moved) { const [dx, dy] = getT(drag.el); Object.assign(ov(drag.el.id), {dx: +dx.toFixed(2), dy: +dy.toFixed(2)}); syncAdded(drag.el); }
+  else undoStack.pop();
+  drag = null;
+});
+
+// ---------- text editing ----------
+$('#paper').addEventListener('dblclick', e => {
+  // pointer capture (set on pointerdown for dragging) retargets click/dblclick to #paper itself,
+  // so find the text under the pointer instead of trusting e.target
+  const hit = document.elementFromPoint(e.clientX, e.clientY) || e.target;
+  const t = (hit.closest && hit.closest('text')) || e.target.closest('text'); if (!t) return;
+  e.preventDefault();
+  const box = $('#editbox'), r = t.getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
+  box.style.left = (r.left - s.left + $('#stage').scrollLeft) + 'px'; box.style.top = (r.top - s.top + $('#stage').scrollTop - 4) + 'px';
+  box.style.display = 'block'; box.value = t.dataset.raw ?? t.textContent; box.focus(); box.select();
+  box.onkeydown = ev => {
+    if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); commit(); }
+    if (ev.key === 'Escape') { box.style.display = 'none'; }
+  };
+  box.onblur = commit;
+  function commit() {
+    if (box.style.display === 'none') return;
+    box.style.display = 'none';
+    if (box.value === (t.dataset.raw ?? t.textContent)) return;
+    snapshot(); setText(t, box.value);
+    if (t.id) { ov(t.id).text = box.value; syncAdded(t); }
+    refreshPlaceholders();
+  }
+});
+
+// ---------- tools ----------
+function lighten(hex, f) { const n = parseInt(hex.slice(1), 16); let r=n>>16, g=(n>>8)&255, b=n&255; r=Math.round(r+(255-r)*f); g=Math.round(g+(255-g)*f); b=Math.round(b+(255-b)*f); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1).toUpperCase(); }
+$('#c_main').oninput = e => {
+  if (!sel) return; const c = e.target.value;
+  if (!$('#c_main').dataset.snap) { snapshot(); $('#c_main').dataset.snap = 1; }
+  if (sel.tagName === 'text') { sel.setAttribute('fill', c); ov(sel.id).color = c; return; }
+  const paint = sel.querySelectorAll('.rv-paint');
+  if (paint.length) {
+    paint.forEach(p => { if (p.getAttribute('fill') && p.getAttribute('fill') !== 'none') p.setAttribute('fill', lighten(c, 0.35)); else p.setAttribute('stroke', c); });
+    ov(sel.id).color = c;
+  } else {
+    const f = sel.querySelectorAll('.rv-fill'); (f.length ? f : sel.querySelectorAll('rect,circle,ellipse,path,polygon')).forEach(p => p.setAttribute('fill', c));
+    ov(sel.id).fill = c;
+  }
+};
+$('#c_main').onchange = () => { delete $('#c_main').dataset.snap; };
+$('#c_acc').oninput = e => {
+  if (!sel) return; const c = e.target.value;
+  if (!$('#c_acc').dataset.snap) { snapshot(); $('#c_acc').dataset.snap = 1; }
+  sel.querySelectorAll('.rv-accent').forEach(p => p.setAttribute('fill', c)); ov(sel.id).accent = c;
+};
+$('#c_acc').onchange = () => { delete $('#c_acc').dataset.snap; };
+function fontStep(k) {
+  if (!sel) return; const ts = sel.tagName === 'text' ? [sel] : [...sel.querySelectorAll('text')]; if (!ts.length) return;
+  snapshot();
+  for (const t of ts) { const s = Math.max(4*PT, +t.getAttribute('font-size') + k*0.5*PT); t.setAttribute('font-size', s.toFixed(3)); setText(t, t.dataset.raw ?? t.textContent); if (t.id) ov(t.id).font_pt = +(s/PT).toFixed(1); }
+  select(sel);
+}
+$('#fplus').onclick = () => fontStep(1); $('#fminus').onclick = () => fontStep(-1);
+function nudge(x, y) { if (!sel || sel.classList.contains('rv-arrow')) return; snapshot(); const [dx, dy] = getT(sel); setT(sel, dx+x, dy+y); Object.assign(ov(sel.id), {dx: +(dx+x).toFixed(2), dy: +(dy+y).toFixed(2)}); updateArrows(); syncAdded(sel); }
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.n.split(',').map(Number); nudge(x*0.5, y*0.5); });
+$('#del').onclick = () => { if (!sel) return; snapshot(); sel.style.display = 'none'; ov(sel.id).hidden = true; refreshList(); refreshPlaceholders(); select(null); };
+$('#resetsel').onclick = () => {
+  if (!sel) return; snapshot(); setT(sel, 0, 0); delete meta.overrides[sel.id]; updateArrows();
+  alert('Position reset. Colour/text changes are undone fully the next time Claude re-renders the figure.');
+};
+$('#addtext').onclick = () => {
+  snapshot();
+  const vb = svg.viewBox.baseVal, id = 'note' + Date.now().toString(36);
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('id', id); g.setAttribute('class', 'rv-el'); g.dataset.type = 'text'; g.dataset.box = `${vb.width/2} ${vb.height/2} 0 0`;
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('id', id + '.label'); t.setAttribute('class', 'rv-text'); t.setAttribute('font-size', (7*PT).toFixed(3)); t.setAttribute('fill', '#222222');
+  t.dataset.valign = 'top'; t.dataset.width = '';
+  const sp = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); sp.setAttribute('x', vb.width/2); sp.setAttribute('y', vb.height/2 + 7*PT*0.8); sp.textContent = 'New text';
+  t.appendChild(sp); g.appendChild(t); svg.appendChild(g);
+  (meta.overrides.__added__ = meta.overrides.__added__ || []).push({type: 'text', id, x: vb.width/2, y: vb.height/2, text: 'New text'});
+  refreshList(); select(t);
+};
+function syncAdded(el) {  // keep elements added in the editor in sync inside overrides.__added__
+  const list = meta.overrides.__added__; if (!list) return;
+  const gid = el.tagName === 'text' ? el.id.replace(/\.label$/, '') : el.id;
+  const rec = list.find(r => r.id === gid); if (!rec) return;
+  const g = document.getElementById(gid); const [dx, dy] = getT(g);
+  const t = g.querySelector('text'); rec.text = t.dataset.raw ?? t.textContent; rec.dx = dx; rec.dy = dy;
+}
+
+// ---------- zoom ----------
+function applyZoom() {
+  if (!svg) return; const vb = svg.viewBox.baseVal; const pxPerMM = 3.7795 * zoom;
+  svg.setAttribute('width', (vb.width*pxPerMM).toFixed(1)); svg.setAttribute('height', (vb.height*pxPerMM).toFixed(1));
+  $('#zlabel').textContent = Math.round(zoom*100) + '%';
+}
+function fit() { if (!svg) return; const vb = svg.viewBox.baseVal, s = $('#stage'); zoom = Math.max(0.2, Math.min((s.clientWidth-60)/(vb.width*3.7795), (s.clientHeight-60)/(vb.height*3.7795))); applyZoom(); }
+$('#zin').onclick = () => { zoom *= 1.25; applyZoom(); }; $('#zout').onclick = () => { zoom /= 1.25; applyZoom(); }; $('#zfit').onclick = fit;
+
+// ---------- save / export ----------
+function cleanSVG() {
+  const c = svg.cloneNode(true);
+  c.querySelectorAll('.rv-selected').forEach(e => e.classList.remove('rv-selected'));
+  const vb = svg.viewBox.baseVal; c.setAttribute('width', vb.width + 'mm'); c.setAttribute('height', vb.height + 'mm');
+  let m = c.querySelector('metadata#rv-data');
+  if (!m) { m = document.createElementNS('http://www.w3.org/2000/svg', 'metadata'); m.id = 'rv-data'; c.insertBefore(m, c.firstChild); }
+  meta.generator = meta.generator || 'scientific-illustration/editor';
+  m.textContent = 'RV_META';
+  const json = JSON.stringify(meta).replace(/]]>/g, ']]\\u003e');
+  const s = new XMLSerializer().serializeToString(c)
+    .replace(/<metadata([^>]*)id="rv-data"([^>]*)>RV_META<\/metadata>/, () => `<metadata id="rv-data"><![CDATA[${json}]]></metadata>`);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + s;
+}
+async function saveBlob(blob, filename, types) {
+  if (window.showSaveFilePicker) {
+    try { const h = await showSaveFilePicker({suggestedName: filename, types}); const w = await h.createWritable(); await w.write(blob); await w.close(); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('#save').onclick = () => saveBlob(new Blob([cleanSVG()], {type: 'image/svg+xml'}), docName + '.svg', [{description: 'SVG', accept: {'image/svg+xml': ['.svg']}}]);
+$('#png').onclick = () => {
+  const dpi = +$('#dpi').value, vb = svg.viewBox.baseVal, W = Math.round(vb.width/25.4*dpi), H = Math.round(vb.height/25.4*dpi);
+  const img = new Image(); const url = URL.createObjectURL(new Blob([cleanSVG()], {type: 'image/svg+xml'}));
+  img.onload = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+    cv.toBlob(b => saveBlob(b, `${docName}_${dpi}dpi.png`, [{description: 'PNG', accept: {'image/png': ['.png']}}]), 'image/png'); };
+  img.src = url;
+};
+$('#copyedits').onclick = async () => {
+  const txt = JSON.stringify(meta.overrides, null, 1);
+  try { await navigator.clipboard.writeText(txt); alert('Edits copied. Paste them to Claude, or save the SVG and give Claude the file.'); }
+  catch (e) { prompt('Copy these edits:', txt); }
+};
+
+// ---------- keyboard / files ----------
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); $('#undo').click(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); $('#redo').click(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#save').click(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); $('#del').click(); }
+  else if (e.key.startsWith('Arrow') && sel) { e.preventDefault(); const s = e.shiftKey ? 2 : 0.5; nudge(e.key === 'ArrowLeft' ? -s : e.key === 'ArrowRight' ? s : 0, e.key === 'ArrowUp' ? -s : e.key === 'ArrowDown' ? s : 0); }
+  else if (e.key === 'Escape') select(null);
+});
+$('#open').onclick = () => $('#file').click();
+$('#file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, f.name.replace(/\.svg$/i, ''))); };
+window.addEventListener('dragover', e => { e.preventDefault(); $('#drop').style.display = 'flex'; });
+window.addEventListener('dragleave', e => { if (e.target === $('#drop')) $('#drop').style.display = 'none'; });
+window.addEventListener('drop', e => { e.preventDefault(); $('#drop').style.display = 'none'; const f = e.dataTransfer.files[0]; if (f) f.text().then(t => load(t, f.name.replace(/\.svg$/i, ''))); });
+window.addEventListener('resize', () => {});
+if (PAYLOAD) load(PAYLOAD.svg, PAYLOAD.name);
+</script>
+</body>
+</html>

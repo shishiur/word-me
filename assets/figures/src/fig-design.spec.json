@@ -1,0 +1,342 @@
+{
+ "canvas": {
+  "width_mm": 170.0,
+  "height_mm": 83.33,
+  "font_pt": 7.0,
+  "font": "Arial, Helvetica, sans-serif",
+  "background": "#FFFFFF",
+  "stroke_mm": 0.25
+ },
+ "provenance": "Market count, events per market, surface list and the per-surface recovery percentages supplied by the researcher from their own thesis sampling records. 22 events x 7 surfaces = 154 samples, which matches the stated total.",
+ "show_credits": false,
+ "elements": [
+  {
+   "type": "svgfile",
+   "id": "art",
+   "x": 0,
+   "y": 0,
+   "w": 170.0,
+   "h": 79.33,
+   "path": "/home/user/word-me/assets/figures/src/art/design-art.svg",
+   "license": "original (CC0), drawn for this figure"
+  },
+  {
+   "type": "text",
+   "id": "t00",
+   "x": 85.0,
+   "y": 2.55,
+   "text": "11 wet markets, Sylhet",
+   "font_pt": 6.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t01",
+   "x": 12.18,
+   "y": 16.77,
+   "text": "F1",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t02",
+   "x": 26.75,
+   "y": 16.77,
+   "text": "F2",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t03",
+   "x": 41.31,
+   "y": 16.77,
+   "text": "F3",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t04",
+   "x": 55.87,
+   "y": 16.77,
+   "text": "F4",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t05",
+   "x": 70.44,
+   "y": 16.77,
+   "text": "F5",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t06",
+   "x": 85.0,
+   "y": 16.77,
+   "text": "F6",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t07",
+   "x": 99.56,
+   "y": 16.77,
+   "text": "F7",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t08",
+   "x": 114.13,
+   "y": 16.77,
+   "text": "F8",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t09",
+   "x": 128.69,
+   "y": 16.77,
+   "text": "F9",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t10",
+   "x": 143.25,
+   "y": 16.77,
+   "text": "F10",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t11",
+   "x": 157.82,
+   "y": 16.77,
+   "text": "F11",
+   "font_pt": 4.82,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t12",
+   "x": 85.0,
+   "y": 29.3,
+   "text": "2 fish-processing events per market",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t13",
+   "x": 85.0,
+   "y": 37.4,
+   "text": "22 events in all",
+   "font_pt": 5.02,
+   "color": "#5f7681",
+   "anchor": "middle"
+  },
+  {
+   "type": "text",
+   "id": "t14",
+   "x": 18.13,
+   "y": 52.1,
+   "text": "1",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t15",
+   "x": 18.13,
+   "y": 56.95,
+   "text": "Fish skin",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t16",
+   "x": 40.43,
+   "y": 52.1,
+   "text": "2",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t17",
+   "x": 40.43,
+   "y": 56.95,
+   "text": "Cut flesh",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t18",
+   "x": 62.73,
+   "y": 52.1,
+   "text": "3",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t19",
+   "x": 62.73,
+   "y": 56.95,
+   "text": "Knife blade",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t20",
+   "x": 85.03,
+   "y": 52.1,
+   "text": "4",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t21",
+   "x": 85.03,
+   "y": 56.95,
+   "text": "Handler's hand",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t22",
+   "x": 107.33,
+   "y": 52.1,
+   "text": "5",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t23",
+   "x": 107.33,
+   "y": 56.95,
+   "text": "Bowl or tray",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t24",
+   "x": 129.62,
+   "y": 52.1,
+   "text": "6",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t25",
+   "x": 129.62,
+   "y": 56.95,
+   "text": "Washing water",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t26",
+   "x": 151.92,
+   "y": 52.1,
+   "text": "7",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t27",
+   "x": 151.92,
+   "y": 56.95,
+   "text": "Viscera basket",
+   "font_pt": 5.02,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t28",
+   "x": 85.0,
+   "y": 66.98,
+   "text": "7 linked surfaces sampled at each event",
+   "font_pt": 5.62,
+   "color": "#1d2b34",
+   "anchor": "middle",
+   "weight": "bold"
+  },
+  {
+   "type": "text",
+   "id": "t29",
+   "x": 85.0,
+   "y": 75.79,
+   "text": "22 events \u00d7 7 surfaces = 154 samples",
+   "font_pt": 6.02,
+   "color": "#4e6b76",
+   "anchor": "middle",
+   "weight": "bold"
+  }
+ ]
+}
